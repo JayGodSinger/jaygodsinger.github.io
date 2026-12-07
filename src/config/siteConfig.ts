@@ -116,8 +116,8 @@ export const siteConfig: SiteConfig = {
 		logo: {
 			type: "image",
 			// 建议将赛博头像裁剪为小尺寸放入 assets/images/logo/
-			value: "assets/images/logo/light.png",
-			valueDark: "assets/images/logo/dark.png",
+			value: "assets/images/logo.png",
+			valueDark: "assets/images/logo.png",
 			alt: "Jay🍀神",
 		},
 		// 导航栏标题
