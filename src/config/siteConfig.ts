@@ -42,13 +42,13 @@ const pages = resolvePageToggles({
 
 export const siteConfig: SiteConfig = {
 	// 站点标题
-	title: "Firefly",
+	title: "Jay神-云歌手",
 
 	// 站点副标题
-	subtitle: "Demo site",
+	subtitle: "AIGC：AI编程、AI音乐、AI影视短剧",
 
 	// 站点 URL
-	site_url: "https://firefly.cuteleaf.cn",
+	site_url: "https://jaygodsinger.github.io",
 
 	// 站点描述
 	description:
@@ -56,13 +56,13 @@ export const siteConfig: SiteConfig = {
 
 	// 站点关键词
 	keywords: [
-		"Firefly",
-		"Fuwari",
-		"Astro",
+		"AIGC",
+		"AI编程",
+		"AI音乐",
+		"AI影视短剧",
 		"ACGN",
 		"博客",
 		"技术博客",
-		"静态博客",
 	],
 
 	// 主题色
