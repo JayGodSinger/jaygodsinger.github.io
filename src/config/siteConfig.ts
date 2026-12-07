@@ -20,9 +20,9 @@ const pages = resolvePageToggles({
 	// 动态页面开关
 	dynamic: true,
 	// 项目展示页开关
-	projects: true,
+	projects: true,       // 适合展示 AI 音乐 MV、3D 教学平台等项目
 	// 相册页面开关
-	gallery: true,
+	gallery: true,        // 存放 AI 影视短剧、数字人截图等
 	// 书签导航页面开关
 	booknav: true,
 	// 哔哩哔哩追番页面开关
@@ -52,7 +52,7 @@ export const siteConfig: SiteConfig = {
 
 	// 站点描述
 	description:
-		"Firefly 是一款基于 Astro 框架和 Fuwari 模板开发的清新美观且现代化个人博客主题模板，专为技术爱好者和内容创作者设计。该主题融合了现代 Web 技术栈，提供了丰富的功能模块和高度可定制的界面，让您能够轻松打造出专业且美观的个人博客网站。",
+		"Jay神-云歌手的博客 | 探索 AIGC 边界：AI 编程、AI 音乐、AI 影视短剧与 3D 互动教学。",
 
 	// 站点关键词
 	keywords: [
@@ -60,15 +60,18 @@ export const siteConfig: SiteConfig = {
 		"AI编程",
 		"AI音乐",
 		"AI影视短剧",
-		"ACGN",
-		"博客",
+		"MetaHuman",
+		"UE5",
+		"Blender",
+		"3D互动教学",
+		"GeoLibre",
 		"技术博客",
 	],
 
-	// 主题色
+	// 主题色（280 为赛博紫，贴合霓虹头像；165 为原青绿）
 	themeColor: {
 		// 主题色的默认色相，范围从 0 到 360。例如：红色：0，青色：200，蓝绿色：250，粉色：345
-		hue: 165,
+		hue: 280,
 		// 默认模式："light" 亮色，"dark" 暗色，"system" 跟随系统
 		defaultMode: "system",
 	},
@@ -81,12 +84,12 @@ export const siteConfig: SiteConfig = {
 	// 网站Card样式配置
 	card: {
 		// 是否开启卡片边框和阴影，开启后让网站更有立体感
-		border: false,
+		border: true,        // 开启边框阴影，增强赛博立体感
 		// 是否让卡片风格跟随主题色相
-		followTheme: false,
+		followTheme: true,   // 跟随主题色相
 	},
 
-	// Favicon 配置
+	// Favicon 配置（请确认 public/favicon/ 下实际文件名）
 	// 如果启用了OpenGraph图片功能，数组中需要包含png格式的favicon图标
 	favicon: [
 		{
@@ -112,18 +115,19 @@ export const siteConfig: SiteConfig = {
 		// 使用 Astro 图标库时不需要设置 valueDark，图标会自动跟随主题亮暗色切换
 		logo: {
 			type: "image",
-			value: "assets/images/logo/firefly-light.png",
-			valueDark: "assets/images/logo/firefly-dark.png",
-			alt: "🍀",
+			// 建议将赛博头像裁剪为小尺寸放入 assets/images/logo/
+			value: "assets/images/logo/light.png",
+			valueDark: "assets/images/logo/dark.png",
+			alt: "Jay🍀神",
 		},
 		// 导航栏标题
-		title: "Firefly Blog",
+		title: "Jay神-云歌手",
 		// 全宽导航栏，导航栏是否占满屏幕宽度
 		widthFull: false,
 		// 导航菜单对齐方式，left：左对齐，center：居中
 		menuAlign: "center",
 		// 导航栏图标和标题是否跟随主题色
-		followTheme: false,
+		followTheme: true,   // 导航栏跟随赛博主题色
 		// 导航栏模式navbarMode：
 		// "static"：不固定，随页面滚动消失
 		// "fixed"：固定在顶部常显
@@ -134,6 +138,7 @@ export const siteConfig: SiteConfig = {
 	// 站点开始日期，用于统计运行天数
 	siteStartDate: "2025-01-01",
 
+	// 站点时区
 	// 站点时区（IANA 时区字符串），用于格式化bangumi、rss里的构建日期时间等等..
 	// 示例："Asia/Shanghai", "UTC", 如果为空，则按照构建服务器的时区进行时区转换
 	timezone: "Asia/Shanghai",
@@ -245,7 +250,7 @@ export const siteConfig: SiteConfig = {
 		// 是否显示随机文章推荐
 		randomPosts: true,
 		// OpenGraph图片功能，注意开启后要渲染很长时间，不建议本地调试的时候开启
-		generateOgImages: true,
+		generateOgImages: false,
 		// 沉浸阅读配置：电脑端文章详情页右下角按钮，进入后只留文章卡片+左侧目录
 		immersiveReading: {
 			// 总开关：false 则不显示按钮
@@ -262,7 +267,7 @@ export const siteConfig: SiteConfig = {
 	// ── Bilibili配置 ──────────────────────────────────
 	bilibili: {
 		// 你的 Bilibili 用户 UID
-		uid: "38932988",
+		uid: "470685480",
 	},
 
 	// ── 番组计划bangumi配置 ──────────────────────────────────
@@ -314,7 +319,7 @@ export const siteConfig: SiteConfig = {
 		// MyAnimeList 用户名（列表需为公开状态，私密列表无法读取）
 		username: "cuteleaf",
 		// MyAnimeList Client ID，在 https://myanimelist.net/apiconfig 注册免费应用后获取
-		clientId: "	0ef34371450f9c6c809deaadec6aa8f3",
+		clientId: "0ef34371450f9c6c809deaadec6aa8f3",
 		// MAL API 地址
 		apiUrl: "https://api.myanimelist.net/v2",
 		// 动画条目详情页地址，末尾需要带 /
