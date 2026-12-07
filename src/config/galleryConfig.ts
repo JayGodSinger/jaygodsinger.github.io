@@ -16,7 +16,7 @@ export const galleryConfig: GalleryConfig = {
 		// passwordHint: 密码提示，设置后在输入密码错误时显示（可选，需配合password使用）
 		// 每添加一个数组项就相当于添加了一个相册，记得在 public/gallery/ 目录下创建对应的子目录并放入图片
 		{
-			id: "firefly-2026",
+			id: "2026-life",
 			name: "可爱流萤",
 			description: "飞萤之火自无梦的长夜亮起，绽放在终竟的明天。",
 			location: "崩坏：星穹铁道",
@@ -24,15 +24,22 @@ export const galleryConfig: GalleryConfig = {
 			tags: ["崩坏星穹铁道", "流萤"],
 		},
 		{
-			id: "encrypted-test",
-			name: "加密相册示例",
-			description:
-				"这是一个加密相册的示例，设置了访问密码，只有输入正确的密码才能查看相册内容。",
-			location: "崩坏：星穹铁道",
+			id: "2026-music",
+			name: "音乐专辑",
+			description: "音乐专辑",
+			location: "音乐专辑",
+			date: "2026-01-01",
+			tags: ["音乐", "歌曲"],
+		},
+		{
+			id: "encrypted",
+			name: "加密相册",
+			description: "只有输入正确的密码才能查看相册。",
+			location: "音乐专辑",
 			date: "2026-02-01",
-			tags: ["加密相册", "示例"],
+			tags: ["加密相册", "音乐", "歌曲"],
 			password: "123456",
-			passwordHint: "示例密码123456",
+			passwordHint: "",
 		},
 	],
 

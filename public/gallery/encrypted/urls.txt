@@ -1,0 +1,45 @@
+# 每行一个图片 URL，支持 jpg/png/webp/avif/gif后缀
+# # 号开头的行为注释，空行会被忽略
+# 示例：
+http://p1.music.126.net/i2mzZFYxxsqnU5JcAAc8DA==/109951173979799745.jpg
+http://p1.music.126.net/ZHkAbvxXZXI3rClNA5R9rQ==/109951174155003446.jpg
+http://p1.music.126.net/su-gt_y06JPNErkSCD2NgQ==/109951174135141853.jpg
+http://p1.music.126.net/M5I57EA6ebc-sYEJbgp__Q==/109951174118624681.jpg
+http://p1.music.126.net/iiBXhZFYQhqi4uOOFbYNQQ==/109951174299757412.jpg
+http://p1.music.126.net/okzoLFZDZzU_nMhmTzo-tQ==/109951174275964522.jpg
+http://p1.music.126.net/5vHxJKz-zr6MU2O5llSBrg==/109951174241657568.jpg
+http://p1.music.126.net/HCrHTkLtHAFQAq5BNORKAQ==/109951174229742389.jpg
+http://p1.music.126.net/sUlA7N2FOrYFgU97IwKoRA==/109951174214872356.jpg
+http://p1.music.126.net/QT4FgrH9xc-Uz-9UJwgvKw==/109951174195413255.jpg
+http://p1.music.126.net/sEIPLqKLUd4jhRaAMafBSQ==/109951174190466653.jpg
+http://p1.music.126.net/x3orLyFyT6OfloNQmllgog==/109951174182002088.jpg
+http://p1.music.126.net/mBt733PlHCzcDXEj_afM7g==/109951174179918783.jpg
+http://p1.music.126.net/YyBE1ENxjNPuEo3wgHRgdA==/109951174180898183.jpg
+http://p1.music.126.net/NSCGexLLU_rSeKV4GSRWMw==/109951174170810710.jpg
+http://p1.music.126.net/JZPbR6F1fKe9Y-t0PM4x3Q==/109951174174625035.jpg
+http://p1.music.126.net/3VLofsoi-hofvs7_mNpuqw==/109951174167654438.jpg
+http://p1.music.126.net/9l-GwPYKZexOvk5WYF-wxA==/109951174160366362.jpg
+http://p1.music.126.net/0m2ep2EKNNPapYJYs--dSw==/109951174117995323.jpg
+http://p1.music.126.net/rcPOJYhN0z93LrgwYtF99w==/109951174138963642.jpg
+http://p1.music.126.net/c4xzDC3MGXF7zHJX8kJMYA==/109951174135302526.jpg
+http://p1.music.126.net/dKzUf_GKywf7GVZ0UT00Xw==/109951174134753051.jpg
+http://p1.music.126.net/FUK4uuO_VRx50sFT42ROjg==/109951174127805029.jpg
+http://p1.music.126.net/vSj-RTcL5kJqD5qq0Ktg-A==/109951174127762669.jpg
+http://p1.music.126.net/nfjgmTGySaeY1gmFH1is-w==/109951174127773439.jpg
+http://p1.music.126.net/hO1a_5DNp6kdnZOieebL-A==/109951174127726193.jpg
+http://p1.music.126.net/FHU5oxUoLiM2GKQi02DP-Q==/109951174127627774.jpg
+http://p1.music.126.net/mMGr9ehbB4cy_35rM7UL-w==/109951174123262278.jpg
+http://p1.music.126.net/WZOCujEmjsHSX5X8-i4fRA==/109951174123262279.jpg
+http://p1.music.126.net/Ah2UEajcEmd_7dnlI-2vvQ==/109951174118621205.jpg
+http://p1.music.126.net/0ME2m32AQyj9o18qZ1N2ew==/109951174102384784.jpg
+http://p1.music.126.net/rTLttk8K1IXVnL4V-x8YhA==/109951174086213168.jpg
+http://p1.music.126.net/9_J-nAbQhjVcfmoFB2SbBg==/109951174081952862.jpg
+http://p1.music.126.net/NUPGwqRLgtDLTh39NozHyg==/109951174073905793.jpg
+http://p1.music.126.net/c3Whm-QOscvJ1oNbQaF2lQ==/109951174058911306.jpg
+http://p1.music.126.net/cXSwYoaLC94rEcSedum7gw==/109951174052909945.jpg
+http://p1.music.126.net/T7mkkn9T3WMWPq9aszwrSg==/109951174032863590.jpg
+http://p1.music.126.net/olsPAfSxhX6TcBziPAF27g==/109951174026768935.jpg
+http://p1.music.126.net/2FgljE8FHffhjzivl_NagA==/109951174021410721.jpg
+http://p1.music.126.net/O1iA78LoI6VtUlOpw46vDw==/109951174015207876.jpg
+http://p1.music.126.net/D2CBw6aXxZFtvNoJX36WKg==/109951174009217530.jpg
+http://p1.music.126.net/ChGw3ZgzQzQEhvpQ5GFAmw==/109951173995989946.jpg
