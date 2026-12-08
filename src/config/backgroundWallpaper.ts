@@ -108,7 +108,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 				{
 					name: "Sponsor",
 					icon: "material-symbols:favorite",
-					url: "https://blog.cuteleaf.cn/sponsor/",
+					url: "https://jaygodsinger.github.io/sponsor/",
 				},
 				{
 					name: "RSS",
