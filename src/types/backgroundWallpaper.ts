@@ -3,6 +3,11 @@ export type FullscreenWallpaperLayout = "classic" | "hero";
 export type BackgroundWallpaperConfig = {
 	mode: "banner" | "fullscreen" | "overlay" | "none"; // 壁纸模式：banner横幅模式、fullscreen全屏壁纸、overlay全屏透明覆盖模式或none纯色背景
 	playerEnable?: boolean; // 是否启用背景视频播放，默认false
+	// Three.js 3D 背景效果：启用后用 3D 动画替代图片壁纸，src 中配置的图片将被忽略
+	threejs?: {
+		enable?: boolean; // 是否启用 3D 背景，默认 false
+		color?: string; // 线框颜色，默认跟随主题青色 "#00ffff"
+	};
 	src:
 		| string
 		| string[]

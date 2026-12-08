@@ -1,0 +1,85 @@
+---
+// Three.js 3D 背景效果：替代图片壁纸，渲染旋转的线框圆环结
+// 用法：在 backgroundWallpaper.ts 中设置 threejs.enable: true
+interface Props {
+	/** 线框颜色，默认跟随主题青色 */
+	color?: string;
+}
+
+const { color = "#00ffff" } = Astro.props;
+---
+
+<div id="three-background" class="absolute inset-0" data-color={color}></div>
+
+<style>
+	#three-background {
+		z-index: 5;
+		pointer-events: none; /* 不阻挡页面交互，保留旋转由脚本驱动 */
+	}
+</style>
+
+<script>
+	import * as THREE from "three";
+
+	function initThreeBackground() {
+		const container = document.getElementById("three-background");
+		if (!container || container.childElementCount > 0) return;
+
+		const color = (container as HTMLElement).dataset.color || "#00ffff";
+
+		const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+		// 限制像素比保证性能
+		renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+		renderer.setSize(container.clientWidth, container.clientHeight);
+		container.appendChild(renderer.domElement);
+
+		const scene = new THREE.Scene();
+		scene.background = new THREE.Color("#050505");
+
+		const camera = new THREE.PerspectiveCamera(
+			75,
+			container.clientWidth / container.clientHeight,
+			0.1,
+			100,
+		);
+		camera.position.z = 5;
+
+		const mesh = new THREE.Mesh(
+			new THREE.TorusKnotGeometry(1, 0.3, 100, 16),
+			new THREE.MeshBasicMaterial({ color, wireframe: true }),
+		);
+		mesh.rotation.x = Math.PI / 4;
+		scene.add(mesh);
+
+		// 响应容器尺寸变化
+		const observer = new ResizeObserver(() => {
+			const width = container.clientWidth;
+			const height = container.clientHeight;
+			if (width === 0 || height === 0) return;
+			camera.aspect = width / height;
+			camera.updateProjectionMatrix();
+			renderer.setSize(width, height);
+		});
+		observer.observe(container);
+
+		// 页面不可见时暂停渲染，节省性能
+		let running = true;
+		document.addEventListener("visibilitychange", () => {
+			running = !document.hidden;
+			if (running) animate();
+		});
+
+		function animate() {
+			if (!running) return;
+			requestAnimationFrame(animate);
+			// 缓慢自转，替代 OrbitControls 的 autoRotate
+			mesh.rotation.y += 0.002;
+			mesh.rotation.x += 0.001;
+			renderer.render(scene, camera);
+		}
+		animate();
+	}
+
+	initThreeBackground();
+	document.addEventListener("astro:page-load", initThreeBackground);
+</script>

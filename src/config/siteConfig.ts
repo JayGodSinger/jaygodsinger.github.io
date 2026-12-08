@@ -116,8 +116,8 @@ export const siteConfig: SiteConfig = {
 		logo: {
 			type: "image",
 			// 建议将赛博头像裁剪为小尺寸放入 assets/images/logo/
-			value: "assets/images/logo.png",
-			valueDark: "assets/images/logo.png",
+			value: "/assets/images/logo/firefly-light.png",
+			valueDark: "/assets/images/logo/firefly-dark.png",
 			alt: "Jay🍀神",
 		},
 		// 导航栏标题
@@ -134,6 +134,9 @@ export const siteConfig: SiteConfig = {
 		// "dynamic"：固定在顶部，下滑隐藏、轻微上滑显示
 		navbarMode: "dynamic",
 	},
+
+	// 主题模板仓库链接（页脚、站点信息、Live2D 菜单、RSS/Atom 中使用）
+	themeRepoUrl: "https://jaygodsinger.github.io",
 
 	// 站点开始日期，用于统计运行天数
 	siteStartDate: "2025-01-01",

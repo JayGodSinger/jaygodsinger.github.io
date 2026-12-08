@@ -1,5 +1,6 @@
 ---
 import { url } from "@/utils/url-utils";
+import { siteConfig } from "@/config";
 
 interface MenuItem {
 	icon?: string;
@@ -98,6 +99,7 @@ function serializeMenus(menus: Props["config"]["menus"]) {
 	data-transition-duration={config.transitionDuration?.toString() || ""}
 	data-transition-type={config.transitionType || ""}
 	data-menus={JSON.stringify(serializeMenus(config.menus))}
+	data-theme-repo={siteConfig.themeRepoUrl}
 	data-tips={JSON.stringify(config.tips || {})}
 	data-responsive={JSON.stringify(config.responsive || {})}
 >
@@ -133,7 +135,7 @@ function serializeMenus(menus: Props["config"]["menus"]) {
 		home: () => (window.location.href = "/"),
 		scrollToTop: () => window.scrollTo({ top: 0, behavior: "smooth" }),
 		sleep: (widget) => widget.sleep(),
-		github: () => window.open("https://github.com/CuteLeaf/Firefly", "_blank"),
+		github: () => window.open(container?.dataset.themeRepo || "https://jaygodsinger.github.io", "_blank"),
 		switchModel: (widget) => {
 			const container = document.getElementById("l2d-widget-container");
 			const models = JSON.parse(container?.dataset.models || "[]");

@@ -54,6 +54,9 @@ export type SiteConfig = {
 		followTheme?: boolean;
 	};
 
+	// 主题模板的仓库链接，用于页脚 "Powered by"、站点信息组件、Live2D 菜单及 feed 声明
+	themeRepoUrl: string;
+
 	// 站点开始日期，用于计算运行天数
 	siteStartDate?: string; // 格式: "YYYY-MM-DD"
 
