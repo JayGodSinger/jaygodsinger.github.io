@@ -42,7 +42,7 @@ const pages = resolvePageToggles({
 
 export const siteConfig: SiteConfig = {
 	// 站点标题
-	title: "Jay神-云歌手",
+	title: "Jay神 · 云歌手",
 
 	// 站点副标题
 	subtitle: "AIGC：AI编程、AI音乐、AI影视短剧",
@@ -52,7 +52,7 @@ export const siteConfig: SiteConfig = {
 
 	// 站点描述
 	description:
-		"Jay神-云歌手的博客 | 探索 AIGC 边界：AI 编程、AI 音乐、AI 影视短剧与 3D 互动教学。",
+		"Jay神 · 云歌手的博客 | 探索 AIGC 边界：AI 编程、AI 音乐、AI 影视短剧与 3D 互动教学。",
 
 	// 站点关键词
 	keywords: [
@@ -121,7 +121,7 @@ export const siteConfig: SiteConfig = {
 			alt: "Jay🍀神",
 		},
 		// 导航栏标题
-		title: "Jay神-云歌手",
+		title: "Jay神 · 云歌手",
 		// 全宽导航栏，导航栏是否占满屏幕宽度
 		widthFull: false,
 		// 导航菜单对齐方式，left：左对齐，center：居中
