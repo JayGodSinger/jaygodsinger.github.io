@@ -16,31 +16,33 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 	// 主页
 	links.push(LinkPresets.Home);
 
-	// 文章及其子菜单
+	// ── 三大内容栏目（顶层直达，转化入口）──
+	// AI 音乐实验室
 	links.push({
-		name: "文章",
-		url: "#",
-		icon: "material-symbols:article",
-		children: [
-			// 归档
-			LinkPresets.Archive,
-
-			// 分类
-			LinkPresets.Categories,
-
-			// 标签
-			LinkPresets.Tags,
-
-			// 系列
-			LinkPresets.Series,
-		],
+		name: "🎵 AI音乐",
+		url: "/category/AI%E9%9F%B3%E4%B9%90/",
+		icon: "material-symbols:music-note",
 	});
 
-	//社交及其子菜单
+	// AI 短剧工坊
 	links.push({
-		name: "社交",
-		url: "#",
-		icon: "material-symbols:group",
+		name: "🎬 AI短剧",
+		url: "/category/AI%E7%9F%AD%E5%89%A7/",
+		icon: "material-symbols:movie",
+	});
+
+	// AI 应用
+	links.push({
+		name: "💻 AI应用",
+		url: "/category/AI%E5%B0%8F%E5%BA%94%E7%94%A8/",
+		icon: "material-symbols:terminal",
+	});
+
+	// 免费教程（合集入口）
+	links.push({
+		name: "📚 免费教程",
+		url: "/archive/",
+		icon: "material-symbols:menu-book",
 		children: [
 			// 友链
 			LinkPresets.Friends,
@@ -82,10 +84,23 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		],
 	});
 
-	// 关于及其子菜单
+	// 更多：归档 / 标签 / 项目 / 动态
 	links.push({
-		name: "关于",
+		name: "更多",
 		url: "#",
+		icon: "material-symbols:apps",
+		children: [
+			LinkPresets.Archive,
+			LinkPresets.Tags,
+			LinkPresets.Projects,
+			LinkPresets.Dynamic,
+		],
+	});
+
+	// 关于
+	links.push({
+		name: "关于我",
+		url: "/about/",
 		icon: "material-symbols:info",
 		children: [
 			// 捐赠
