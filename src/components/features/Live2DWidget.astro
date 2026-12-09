@@ -135,7 +135,7 @@ function serializeMenus(menus: Props["config"]["menus"]) {
 		home: () => (window.location.href = "/"),
 		scrollToTop: () => window.scrollTo({ top: 0, behavior: "smooth" }),
 		sleep: (widget) => widget.sleep(),
-		github: () => window.open(container?.dataset.themeRepo || "https://jaygodsinger.github.io", "_blank"),
+		github: () => window.open("https://jaygodsinger.github.io", "_blank"),
 		switchModel: (widget) => {
 			const container = document.getElementById("l2d-widget-container");
 			const models = JSON.parse(container?.dataset.models || "[]");
