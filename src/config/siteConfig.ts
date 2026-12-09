@@ -139,7 +139,7 @@ export const siteConfig: SiteConfig = {
 	themeRepoUrl: "https://jaygodsinger.github.io",
 
 	// 站点开始日期，用于统计运行天数
-	siteStartDate: "2025-01-01",
+	siteStartDate: "2026-12-01",
 
 	// 站点时区
 	// 站点时区（IANA 时区字符串），用于格式化bangumi、rss里的构建日期时间等等..

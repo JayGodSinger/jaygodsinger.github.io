@@ -44,6 +44,12 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		url: "/archive/",
 		icon: "material-symbols:menu-book",
 		children: [
+			// 免费工具箱（各课程的前置免费资源）
+			{ name: "🧰 免费工具箱", url: "/projects/ai-music/toolkit/", icon: "material-symbols:construction" },
+
+			// 从零开始路线
+			{ name: "🚀 从零开始", url: "/posts/start-here/", icon: "material-symbols:rocket-launch" },
+
 			// 友链
 			LinkPresets.Friends,
 
@@ -105,8 +111,8 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		children: [
 			// 关于页面
 			LinkPresets.About,
-			// 捐赠
-			// LinkPresets.Sponsor,
+			// 捐赠（支持内容创作 / 课程试水的软入口）
+			LinkPresets.Sponsor,
 			// 留言
 			LinkPresets.Guestbook,
 		],
@@ -190,7 +196,7 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		pageKey: "dynamic",
 	},
 	Projects: {
-		name: "项目",
+		name: "项目实战",
 		url: "/projects/",
 		icon: "material-symbols:rocket-launch",
 		pageKey: "projects",

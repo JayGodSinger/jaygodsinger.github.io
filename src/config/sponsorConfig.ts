@@ -2,14 +2,15 @@ import type { SponsorConfig } from "../types/sponsorConfig";
 
 export const sponsorConfig: SponsorConfig = {
 	// 页面标题，如果留空则使用 i18n 中的翻译
-	title: "",
+	title: "☕ 支持更多实用课程",
 
 	// 页面描述文本，如果留空则使用 i18n 中的翻译
-	description: "",
+	description:
+		"写拆解、做实验、出歌都要花时间和成本。请我一杯咖啡，或直接赞助一次「提示词拆解 / 新歌上线」；想系统跟着做，可以看《从零做作品》系列课程，免费教程先上手。",
 
 	// 捐赠用途说明
 	usage:
-		"您的捐赠将用于服务器维护、内容创作和功能开发，帮助我持续提供优质内容。",
+		"你的支持会用于 AI 工具订阅、算力与音乐发布费用，以及免费教程和实验日志的持续更新。",
 
 	// 是否显示捐赠者列表
 	showSponsorsList: true,
