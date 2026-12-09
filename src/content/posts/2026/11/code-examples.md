@@ -5,7 +5,7 @@ pinned: false
 description: 在Firefly中使用表达性代码的代码块在 Markdown 中的外观。
 tags: [Markdown, Firefly]
 category: 文章示例
-image: /assets/images/avatar.avif#firefly3.avif
+image: /assets/images/avatar.avif
 slug: code-examples
 series: "Firefly 功能示例2"
 seriesOrder: 5

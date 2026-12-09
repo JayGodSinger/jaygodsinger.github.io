@@ -26,7 +26,7 @@ seriesOrder: 6
 
 ## 图片
 
-![Firefly](/assets/images/avatar.avif#1.avif)
+![Firefly](/assets/images/avatar.avif)
 
 ## GitHub 仓库卡片
 
