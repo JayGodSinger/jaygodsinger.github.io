@@ -9,7 +9,7 @@ export const profileConfig: ProfileConfig = {
 	avatar: "/assets/images/avatar.avif",
 
 	// 名字
-	name: "Jay神 云歌手",
+	name: "Jay神 · 云歌手",
 
 	// 个人签名
 	bio: "上班族 | 用业余时间做 AI：60 首原创歌曲 · 从零搭的博客 · 在做的 AI 短剧。全过程公开——花了多少、卡在哪、怎么解决。",
@@ -41,13 +41,13 @@ export const profileConfig: ProfileConfig = {
 		},
 		{
 			name: "小红书",
-			icon: "simple-icons:xiaohongshu",
+			icon: "fa7-brands:xiaohongshu",
 			url: "https://www.xiaohongshu.com/user/profile/59fd4d764eacab58a2b72b58",
 			showName: false,
 		},
 		{
 			name: "抖音",
-			icon: "simple-icons:douyin",
+			icon: "fa7-brands:tiktok",
 			url: "https://www.douyin.com/user/61235175433",
 			showName: false,
 		},

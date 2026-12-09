@@ -181,6 +181,11 @@ async function computeSiteLogo(): Promise<{
 	if (logo) {
 		if (logo.type === "url") return { url: logo.value };
 		if (logo.type === "image") {
+			// public 目录图片（以 / 开头）：由浏览器按原样提供，不在 src 内查找，
+			// 避免拼出 /src//assets 这种双斜杠 key 导致 "图片资源未找到"
+			if (logo.value.startsWith("/")) {
+				return { url: new URL(url(logo.value), siteConfig.site_url).toString() };
+			}
 			const info = await getLocalImageInfo(logo.value, "", siteConfig.site_url);
 			return info
 				? { url: info.url, width: info.width, height: info.height }
