@@ -204,7 +204,7 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		pageKey: "dynamic",
 	},
 	Projects: {
-		name: "项目实战",
+		name: "🧰 项目实战",
 		url: "/projects/",
 		icon: "material-symbols:rocket-launch",
 		pageKey: "projects",

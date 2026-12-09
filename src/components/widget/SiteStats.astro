@@ -57,7 +57,7 @@ const stats = [
 	{
 		icon: "material-symbols:article-outline",
 		label: i18n(I18nKey.siteStatsPostCount),
-		value: posts.length,
+		value: posts.filter((p) => !p.data.draft).length,
 	},
 	{
 		icon: "material-symbols:folder-outline",
