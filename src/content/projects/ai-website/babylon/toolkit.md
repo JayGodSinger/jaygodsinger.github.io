@@ -4,12 +4,12 @@ published: 2026-12-10 10:20:00
 description: "用 BabylonJS 做可互动的 3D 展示：内置调试器对新手友好，也更适合 TypeScript 项目。"
 category: AI编程
 tags: [BabylonJS, WebGL, 3D, 规划中]
-image: "api"
+image: ""
 status: "planning"
 comment: true
 difficulty: 进阶
 techstack: [BabylonJS, TypeScript]
-link: [{ "name": "AI 3D 免费工具箱", "url": "/projects/ai-3d/toolkit/" }, { "name": "ThreeJS 视觉实验集", "url": "/projects/ai-website/threejs/toolkit/" }]
+link: [{ "label": "AI 3D 免费工具箱", "value": "/projects/ai-3d/toolkit/" }, { "label": "ThreeJS 视觉实验集", "value": "/projects/ai-website/threejs/toolkit/" }]
 ---
 
 ## 这是什么

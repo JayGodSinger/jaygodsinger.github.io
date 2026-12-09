@@ -4,12 +4,12 @@ published: 2026-12-10 09:30:00
 description: "用 AI 写 ThreeJS / BabylonJS 代码，给网页加上 3D 背景和互动效果。免费公开最小起步组合；完整场景模板和性能优化在课程里。"
 category: AI编程
 tags: [ThreeJS, WebGL, AI编程, 免费]
-image: "api"
+image: ""
 pinned: false
 comment: true
 techstack: [ThreeJS, BabylonJS, Blender, AI编辑器]
 difficulty: 进阶
-link: [{ "name": "AI 编程免费工具箱", "url": "/projects/ai-coding/toolkit/" }, { "name": "从零开始路线", "url": "/posts/start-here/" }]
+link: [{ "label": "AI 编程免费工具箱", "value": "/projects/ai-coding/toolkit/" }, { "label": "从零开始路线", "value": "/posts/2026/12/start-here/" }]
 ---
 
 ## 这个工具箱解决什么

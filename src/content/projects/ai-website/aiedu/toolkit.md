@@ -4,12 +4,12 @@ published: 2026-12-10 10:00:00
 description: "面向教学场景的门户站点，整合课程、课件与学习路径。目前处于规划阶段，进展会在这里持续公开。"
 category: AI编程
 tags: [AiEdu, 教学, 规划中]
-image: "api"
+image: ""
 status: "planning"
 comment: true
 difficulty: 进阶
 techstack: [React, TypeScript, Vite, Astro]
-link: [{ "name": "AI 建站免费工具箱", "url": "/projects/ai-website/toolkit/" }]
+link: [{ "label": "AI 建站免费工具箱", "value": "/projects/ai-website/toolkit/" }]
 ---
 
 ## 这是什么

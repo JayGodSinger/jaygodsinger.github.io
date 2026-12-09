@@ -4,11 +4,11 @@ published: 2026-12-10 10:10:00
 description: "博客背景与互动效果的实现记录：怎么在不拖慢页面的前提下，加上会动的空间感。"
 category: AI编程
 tags: [ThreeJS, 视觉效果, 性能优化]
-image: "api"
+image: ""
 comment: true
 difficulty: 进阶
 techstack: [ThreeJS, Astro, TypeScript]
-link: [{ "name": "AI 3D 免费工具箱", "url": "/projects/ai-3d/toolkit/" }, { "name": "AI 建站免费工具箱", "url": "/projects/ai-website/toolkit/" }]
+link: [{ "label": "AI 3D 免费工具箱", "value": "/projects/ai-3d/toolkit/" }, { "label": "AI 建站免费工具箱", "value": "/projects/ai-website/toolkit/" }]
 ---
 
 ## 这是什么

@@ -4,12 +4,12 @@ published: 2026-12-10 10:30:00
 description: "把课本里难讲的空间关系，做成能在浏览器里转、能亲手操作的 3D 场景。"
 category: AI编程
 tags: [EduVerse, K12, 3D教学, 规划中]
-image: "api"
+image: ""
 status: "planning"
 comment: true
 difficulty: 进阶
 techstack: [ThreeJS, React, TypeScript, WebGL]
-link: [{ "name": "AiEdu 教学门户", "url": "/projects/ai-website/aiedu/toolkit/" }, { "name": "AI 3D 免费工具箱", "url": "/projects/ai-3d/toolkit/" }]
+link: [{ "label": "AiEdu 教学门户", "value": "/projects/ai-website/aiedu/toolkit/" }, { "label": "AI 3D 免费工具箱", "value": "/projects/ai-3d/toolkit/" }]
 ---
 
 ## 这是什么
