@@ -20,9 +20,9 @@ const pages = resolvePageToggles({
 	// 动态页面开关
 	dynamic: true,
 	// 项目展示页开关
-	projects: true, // 展示 AI 音乐 MV、3D 教学平台等作品
+	projects: true,       // 展示 AI 音乐 MV、3D 教学平台等作品
 	// 相册页面开关
-	gallery: true, // 存放 AI 影视短剧、数字人截图等
+	gallery: true,        // 存放 AI 影视短剧、数字人截图等
 	// 书签导航页面开关
 	booknav: true,
 	// 哔哩哔哩追番页面开关
@@ -84,9 +84,9 @@ export const siteConfig: SiteConfig = {
 	// 网站Card样式配置
 	card: {
 		// 是否开启卡片边框和阴影，开启后让网站更有立体感
-		border: true, // 开启边框阴影，增强赛博立体感
+		border: true,        // 开启边框阴影，增强赛博立体感
 		// 是否让卡片风格跟随主题色相
-		followTheme: true, // 跟随主题色相
+		followTheme: true,   // 跟随主题色相
 	},
 
 	// Favicon 配置（请确认 public/favicon/ 下实际文件名）
@@ -127,7 +127,7 @@ export const siteConfig: SiteConfig = {
 		// 导航菜单对齐方式，left：左对齐，center：居中
 		menuAlign: "center",
 		// 导航栏图标和标题是否跟随主题色
-		followTheme: true, // 导航栏跟随赛博主题色
+		followTheme: true,   // 导航栏跟随赛博主题色
 		// 导航栏模式navbarMode：
 		// "static"：不固定，随页面滚动消失
 		// "fixed"：固定在顶部常显

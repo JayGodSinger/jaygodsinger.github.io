@@ -45,10 +45,8 @@ for (let i = 0; i < args.length; i++) {
 }
 const hasFlag = (name) => args.includes(`--${name}`);
 const getFlag = (name) => {
-	const i = args.findIndex((a) => a === `--${name}`);
-	return i !== -1 && args[i + 1] && !args[i + 1].startsWith("--")
-		? args[i + 1]
-		: "";
+	const i = args.indexOf(`--${name}`);
+	return i !== -1 && args[i + 1] && !args[i + 1].startsWith("--") ? args[i + 1] : "";
 };
 
 if (positional.length === 0) {
@@ -83,7 +81,8 @@ const d = String(today.getDate()).padStart(2, "0");
 const published = `${y}-${m}-${d}`;
 
 // archive folder: YYYY/MM
-let yearDir, monthDir;
+let yearDir;
+let monthDir;
 if (monthOpt && /^\d{4}-\d{2}$/.test(monthOpt)) {
 	[yearDir, monthDir] = monthOpt.split("-");
 } else {
@@ -143,7 +142,8 @@ if (!slug) {
 // --- path ---
 const POSTS_ROOT = "./src/content/posts";
 const relDir = path.join(yearDir, monthDir);
-let fullPath, displayPath;
+let fullPath;
+let displayPath;
 if (asFolder) {
 	// posts/YYYY/MM/slug/index.md
 	const folder = path.join(POSTS_ROOT, relDir, slug);
@@ -185,8 +185,8 @@ const url = `/posts/${yearDir}/${monthDir}/${slug}/`;
 console.log(`✅ 已创建：${displayPath}`);
 console.log(`🔗 访问地址：${url}`);
 if (asFolder) {
-	console.log("📷 配图放进同目录，正文用相对路径引用：![封面](./cover.webp)");
+	console.log(`📷 配图放进同目录，正文用相对路径引用：![封面](./cover.webp)`);
 }
 if (isDraft) {
-	console.log("📝 草稿模式：线上不展示，开发时（pnpm dev）可见");
+	console.log(`📝 草稿模式：线上不展示，开发时（pnpm dev）可见`);
 }
