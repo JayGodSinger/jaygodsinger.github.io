@@ -11,16 +11,16 @@ const pages = resolvePageToggles({
 	// ── 社交 (Social) ──────────────────────────────────
 
 	// 友链页面开关
-	friends: false,
-	// 留言板页面开关，需要配置评论系统
-	guestbook: false,
+	friends: true,
+	// 留言板页面开关，需要配置评论系统（当咨询/加微入口）
+	guestbook: true,
 
 	// ── 我的 (My) ──────────────────────────────────
 
 	// 动态页面开关
 	dynamic: true,
 	// 项目展示页开关
-	projects: true,       // 适合展示 AI 音乐 MV、3D 教学平台等项目
+	projects: true,       // 展示 AI 音乐 MV、3D 教学平台等作品
 	// 相册页面开关
 	gallery: true,        // 存放 AI 影视短剧、数字人截图等
 	// 书签导航页面开关

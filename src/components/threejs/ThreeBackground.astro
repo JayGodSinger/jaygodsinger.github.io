@@ -21,7 +21,14 @@ const { color = "#00ffff" } = Astro.props;
 <script>
 	import * as THREE from "three";
 
+	// 移动端关闭 3D 特效：小屏设备性能/电量优先，避免拖慢首屏
+	const isMobile =
+		/Android|iPhone|iPad|iPod|HarmonyOS|Mobile/i.test(navigator.userAgent) ||
+		window.matchMedia("(max-width: 768px)").matches ||
+		("ontouchstart" in window && navigator.maxTouchPoints > 1);
+
 	function initThreeBackground() {
+		if (isMobile) return; // 移动端直接跳过，不创建 WebGL 上下文
 		const container = document.getElementById("three-background");
 		if (!container || container.childElementCount > 0) return;
 

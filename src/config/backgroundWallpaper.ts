@@ -63,17 +63,15 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 			// 是否启用主页横幅文字
 			enable: true,
 			// 主页横幅主标题
-			title: "Lovely firefly!",
+			title: "Jay神 · 云歌手",
 			// 主页横幅主标题字体大小
-			titleSize: "4.5rem",
+			titleSize: "4rem",
 			// 主页横幅副标题
 			subtitle: [
-				"In Reddened Chrysalis, I Once Rest",
-				"From Shattered Sky, I Free Fall",
-				"Amidst Silenced Stars, I Deep Sleep",
-				"Upon Lighted Fyrefly, I Soon Gaze",
-				"From Undreamt Night, I Thence Shine",
-				"In Finalized Morrow, I Full Bloom",
+				"用 AI 做出你的第一首歌",
+				"用 AI 剪出你的第一部短剧",
+				"用 AI 写出你的第一个小应用",
+				"免费教程 · 从 0 到发布",
 			],
 			// 主页横幅副标题字体大小
 			subtitleSize: "1.5rem",
@@ -95,20 +93,20 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 			// 图标支持 Iconify 格式：fa7-brands:github、fa7-solid:envelope、mdi:rss 等
 			links: [
 				{
-					name: "GitHub",
-					icon: "fa7-brands:github",
-					url: "https://jaygodsinger.github.io",
+					name: "网易云",
+					icon: "fa7-brands:cloudflare",
+					url: "https://music.163.com/#/user/home?id=102818526",
 					showName: true,
 				},
 				{
 					name: "Email",
 					icon: "fa7-solid:envelope",
-					url: "mailto:xiaye@msn.com",
+					url: "mailto:35928252@qq.com",
 				},
 				{
-					name: "Sponsor",
-					icon: "material-symbols:favorite",
-					url: "https://jaygodsinger.github.io/sponsor/",
+					name: "B站",
+					icon: "fa7-brands:bilibili",
+					url: "https://space.bilibili.com/470685480",
 				},
 				{
 					name: "RSS",

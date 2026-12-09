@@ -49,12 +49,13 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 	// 2. 或者直接填入歌词字符串内容
 	// lrc: "[00:00.00]歌词内容...",
 	local: {
+		// meting 模式拉取网易云歌单失败时的兜底列表，可自行替换为你主推的单曲
 		playlist: [
 			{
-				name: "使一颗心免于哀伤",
-				artist: "知更鸟 / HOYO-MiX / Chevy",
-				url: "/assets/music/使一颗心免于哀伤-哼唱.mp3",
-				cover: "/assets/music/109951169585655912.webp",
+				name: "花木兰-她卸甲我登场",
+				artist: "Jay神",
+				url: "/assets/music/your-song.mp3",
+				cover: "/assets/music/your-cover.webp",
 				lrc: "",
 			},
 		],
