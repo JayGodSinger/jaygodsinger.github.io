@@ -45,7 +45,15 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		icon: "material-symbols:menu-book",
 		children: [
 			// 免费工具箱（各课程的前置免费资源）
-			{ name: "🧰 免费工具箱", url: "/projects/ai-music/toolkit/", icon: "material-symbols:construction" },
+			{ name: "🧰 免费工具箱", url: "/projects/ai-music/toolkit/", icon: "material-symbols:construction", children: [
+				{ name: "🎵 AI 音乐", url: "/projects/ai-music/toolkit/" },
+				{ name: "🎬 AI 短剧", url: "/projects/ai-video/toolkit/" },
+				{ name: "🖼️ AI 绘图", url: "/projects/ai-comfyui/toolkit/" },
+				{ name: "💻 AI 编程", url: "/projects/ai-coding/toolkit/" },
+				{ name: "🚀 AI 建站", url: "/projects/ai-website/toolkit/" },
+				{ name: "🧊 AI 3D", url: "/projects/ai-3d/toolkit/" },
+				{ name: "🎮 AI 游戏", url: "/projects/ai-game/toolkit/" },
+			] },
 
 			// 从零开始路线
 			{ name: "🚀 从零开始", url: "/posts/start-here/", icon: "material-symbols:rocket-launch" },
