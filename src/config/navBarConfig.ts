@@ -103,11 +103,12 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		url: "/about/",
 		icon: "material-symbols:info",
 		children: [
-			// 捐赠
-			// LinkPresets.Sponsor,
-
 			// 关于页面
 			LinkPresets.About,
+			// 捐赠
+			// LinkPresets.Sponsor,
+			// 留言
+			LinkPresets.Guestbook,
 		],
 	});
 
