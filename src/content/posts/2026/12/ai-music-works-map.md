@@ -2,9 +2,11 @@
 title: "我在网易云发了 60 首 AI 歌曲：6 条作品线全景地图（附每首的做法入口）"
 published: 2026-12-09 20:00:00
 description: "60 首歌不是乱发的：国学文化、摇滚少年音乐梦、国潮武侠、家国天下、国潮电音、亲情民谣，每条线用什么提示词套路、适合什么人学，这篇一次讲清。"
-image: "api"
+image: "/assets/images/avatar.avif"
 tags: [AI音乐, 作品集, 新手必看, 国风, 摇滚]
 category: AI音乐
+series: "AI音乐成果笔记"
+seriesOrder: 1
 draft: false
 pinned: true
 comment: true
@@ -47,3 +49,9 @@ comment: true
 - 想系统跟着做一条完整作品线：从 [从这里开始](/posts/start-here) 看路线
 
 > 这些歌都是我用 AI 辅助、自己改词改结构、自己发布的**真实作品**，点开网易云就能听。课程里讲的每一步，也都能在这 60 首里找到对应成品。
+
+## 系统跟着做
+
+这篇是「AI音乐成果笔记」第 1 站，也是整个案例库的目录。完整工程（逐段生成参数、废稿对比、封面/MV 与发布）在课程里拆解：
+
+→ [AI 音乐实战课](/projects/courses/ai-music/) · [免费工具箱](/projects/ai-music/toolkit/) · [从这里开始](/posts/2026/12/start-here/)

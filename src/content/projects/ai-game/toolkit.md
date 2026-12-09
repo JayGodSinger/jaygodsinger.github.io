@@ -1,6 +1,7 @@
 ---
 title: "🎮 AI 游戏开发免费工具箱（引擎 + AI 辅助）"
 published: 2026-12-10 09:40:00
+order: 57
 description: "从零做小游戏的免费引擎组合，以及 AI 怎么帮你写游戏逻辑。公开最小起步路径；完整小游戏实战在课程里。"
 category: AI编程
 tags: [游戏开发, Godot, AI编程, 免费]
@@ -9,7 +10,7 @@ pinned: false
 comment: true
 techstack: [Godot, ThreeJS, Blender, AI编辑器]
 difficulty: 进阶
-link: [{ "label": "AI 编程免费工具箱", "value": "/projects/ai-coding/toolkit/" }, { "label": "从零开始路线", "value": "/posts/2026/12/start-here/" }]
+link: [{ "label": "AI 小应用实战课", "value": "/projects/courses/ai-app/" }, { "label": "AI 编程免费工具箱", "value": "/projects/ai-coding/toolkit/" }, { "label": "从零开始路线", "value": "/posts/2026/12/start-here/" }]
 ---
 
 ## 这个工具箱解决什么

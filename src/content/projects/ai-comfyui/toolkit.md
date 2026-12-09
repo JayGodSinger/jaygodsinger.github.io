@@ -1,6 +1,7 @@
 ---
 title: "🖼️ AI 绘图免费工具箱（封面、配图、MV 画面）"
 published: 2026-12-10 09:20:00
+order: 56
 description: "做歌封面、短剧画面、博客配图，我用过的绘图工具和提示词结构。免费公开够用的一部分；风格模型、ControlNet 等进阶玩法在课程里。"
 category: AI绘图
 tags: [AI绘图, 提示词, 封面, 免费]
@@ -9,7 +10,7 @@ pinned: true
 comment: true
 techstack: [AI绘图, 剪映, 图生视频]
 difficulty: 入门
-link: [{ "label": "从零开始路线", "value": "/posts/2026/12/start-here/" }]
+link: [{ "label": "AI 音乐实战课（封面与 MV）", "value": "/projects/courses/ai-music/" }, { "label": "从零开始路线", "value": "/posts/2026/12/start-here/" }]
 ---
 
 ## 这个工具箱解决什么

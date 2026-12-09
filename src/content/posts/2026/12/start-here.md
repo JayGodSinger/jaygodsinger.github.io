@@ -2,7 +2,7 @@
 title: "从这里开始：免费领《AI 创作入门包》"
 published: 2026-12-09
 description: "我是 Jay神，网易云 60 首原创作者。这个页面告诉你站里有什么、怎么从 0 做出第一个 AI 作品，以及怎么领免费资料。"
-image: "api"
+image: "/assets/images/avatar.avif"
 tags: [新手必看, AI音乐, AI短剧, AI小应用]
 category: 免费教程
 draft: false
@@ -44,7 +44,15 @@ comment: true
 
 ## 关于付费课程
 
-站内所有教程**永久免费**。后面我会开少量系统小课（比如《30 天做出你的第一首原创歌》），但那是给“想有人盯着做完”的人准备的——**你完全可以不花一分钱，靠这里的免费内容学会。**
+站内所有教程**永久免费**。下面三门是给「想有人盯着做完」的人准备的系统小课；你完全可以不花一分钱，靠这里的免费内容学会。
+
+| 课程 | 你会交付 | 先免费试看 |
+|---|---|---|
+| [AI 音乐实战课](/projects/courses/ai-music/) | 一首能发网易云的原创歌 | [第一首歌](/posts/2026/12/ai-music-first-song) |
+| [AI 短剧实战课](/projects/courses/ai-drama/) | 一条 15 秒以上的成片 | [3 分钟成片](/posts/2026/12/ai-drama-first/) |
+| [AI 小应用实战课](/projects/courses/ai-app/) | 一个能打开、能部署的小工具 | [第一个小网页](/posts/2026/12/ai-app-first/) |
+
+进阶方向还有 [AI 建站实战课](/projects/courses/ai-website/) 与 [AI 3D 实战课](/projects/courses/ai-3d/)。
 
 先做出第一个作品，我们再聊后面的事。
 

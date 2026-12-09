@@ -2,7 +2,7 @@
 title: "不会写代码，用 AI 做出第一个能用的小网页"
 published: 2026-12-09
 description: "Vibe Coding 入门：不装环境、不背语法，用 AI 对话做出一个真正能打开、能用的小工具。"
-image: "api"
+image: "/assets/images/avatar.avif"
 tags: [新手必看, AI编程, VibeCoding]
 category: AI小应用
 draft: false
@@ -50,3 +50,9 @@ Vibe Coding：**第一天就有个能打开、能发给同学用的成品**，�
 做出来之后，可以试着把它**免费部署上网**（GitHub Pages 之类），发给你朋友用。当你说“这个网页是我做的”，那种感觉是很上头的。
 
 做出第一个小工具了？评论区贴链接，我去体验。
+
+## 系统跟着做
+
+第一篇成品做出来后，下一步是**部署上线、加本地存储、让它真正能给别人用**。完整路线在课程里拆解：
+
+→ [AI 小应用实战课](/projects/courses/ai-app/) · [AI 编程免费工具箱](/projects/ai-coding/toolkit/) · [从这里开始](/posts/2026/12/start-here/)

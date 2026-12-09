@@ -1,6 +1,7 @@
 ---
 title: "🎬 AI 短剧免费工具箱（一个人也能拍）"
 published: 2026-12-10 09:00:00
+order: 52
 description: "从脚本到成片，我实际用过的 AI 视频工具、分镜提示词骨架和避坑清单。免费公开够用的一部分；角色一致性、素材包和完整工程拆解在课程里。"
 category: AI短剧
 tags: [AI短剧, 工具箱, 分镜, 免费]
@@ -9,7 +10,7 @@ pinned: true
 comment: true
 techstack: [AI对话工具, AI绘图, AI视频生成, 剪映]
 difficulty: 入门
-link: [{ "label": "3 分钟成片完整流程（免费文章）", "value": "/posts/2026/12/ai-drama-first/" }, { "label": "从零开始路线", "value": "/posts/2026/12/start-here/" }]
+link: [{ "label": "AI 短剧实战课", "value": "/projects/courses/ai-drama/" }, { "label": "3 分钟成片完整流程（免费文章）", "value": "/posts/2026/12/ai-drama-first/" }, { "label": "从零开始路线", "value": "/posts/2026/12/start-here/" }]
 ---
 
 ## 这个工具箱解决什么

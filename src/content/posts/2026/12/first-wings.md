@@ -2,9 +2,11 @@
 title: "《最初的翅膀》：写给爷爷奶奶的歌，也是我最推荐新手做的第一首"
 published: 2026-12-09 20:20:00
 description: "没有炫技、没有电子，只有一把吉他和祖孙的回忆。用这首民谣讲清：零基础怎么把一段真实情感做成一首完整的歌。"
-image: "api"
+image: "/assets/images/avatar.avif"
 tags: [AI音乐, 民谣, 亲情, 新手必看, 作品复盘]
 category: AI音乐
+series: "AI音乐成果笔记"
+seriesOrder: 3
 draft: false
 pinned: false
 comment: true
@@ -56,3 +58,9 @@ comment: true
 > 别想着第一首就火。第一首是送给家人的，第二首才是送给自己的。
 
 ← 回 [60 首全景地图](/posts/2026/12/ai-music-works-map) ｜ 零基础完整流程 [第一首能发网易云的歌](/posts/2026/12/ai-music-first-song)
+
+## 系统跟着做
+
+这篇是「AI音乐成果笔记」第 3 站。完整工程（逐段生成参数、废稿对比、封面/MV 与发布）在课程里拆解：
+
+→ [AI 音乐实战课](/projects/courses/ai-music/) · [免费工具箱](/projects/ai-music/toolkit/) · [从这里开始](/posts/2026/12/start-here/)

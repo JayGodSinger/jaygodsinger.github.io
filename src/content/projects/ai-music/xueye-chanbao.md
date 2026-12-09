@@ -2,14 +2,16 @@
 title: "《电音·禅—雪夜禅爆》复盘：我怎么用 AI 把一座古刹做成一场声音实验"
 description: "从一句提示词到正式发行，拆解我第 37 首作品《雪夜禅爆》的完整创作链路：国风意境怎么和电子音色缝合、结构怎么控、踩过哪些坑。"
 published: 2026-10-29
+order: 20
 category: AI音乐
 tags: [Suno, 国潮电音, 国风, 提示词, 作品复盘]
-image: "api"
+image: "/assets/images/avatar.avif"
 pinned: true
 comment: true
 difficulty: 中级
 techstack: [Suno, 即梦, 剪映, Audition]
 demo: "https://music.163.com/#/song?id=这里填你的歌曲ID"
+link: [{ "label": "AI 音乐实战课", "value": "/projects/courses/ai-music/" }, { "label": "60 首全景地图", "value": "/posts/2026/12/ai-music-works-map/" }]
 ---
 
 > 这是我网易云 60 首里，我自己最满意的一首——不是因为最好听，而是因为它第一次让我觉得：**AI 不是在替我写歌，是在帮我实现我脑子里已经有的画面。**

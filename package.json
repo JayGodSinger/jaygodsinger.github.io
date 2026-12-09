@@ -108,6 +108,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/qrcode": "^1.5.6",
     "@types/sanitize-html": "^2.16.2",
+    "@types/three": "0.187.0",
     "esbuild": "^0.28.2",
     "pinyin-pro": "^3.29.5",
     "postcss-import": "^16.1.1",

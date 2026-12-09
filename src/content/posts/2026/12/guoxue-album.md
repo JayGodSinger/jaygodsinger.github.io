@@ -2,9 +2,11 @@
 title: "把《长恨歌》《从军行》唱成歌：国学文化专辑 5 首拆解（课程真实案例）"
 published: 2026-12-09 20:05:00
 description: "《长恨绵绵》《饮马长城》《薤露行》《从军歌》《从军行》——古典诗词怎么改成 AI 歌曲的歌词，怎么选曲风才不违和，附可复制的提示词骨架。"
-image: "api"
+image: "/assets/images/avatar.avif"
 tags: [AI音乐, 国风, 国学, 歌词, 作品复盘]
 category: AI音乐
+series: "AI音乐成果笔记"
+seriesOrder: 4
 draft: false
 pinned: false
 comment: true
@@ -51,3 +53,9 @@ comment: true
 ## 适合谁学
 
 想做国学号、语文老师、传统文化账号的，这条线**内容成本最低、差异化最高**。完整提示词模板和歌词改写表在免费工具箱里 → **免费教程** 栏目。
+
+## 系统跟着做
+
+这篇是「AI音乐成果笔记」第 4 站。完整工程（逐段生成参数、废稿对比、封面/MV 与发布）在课程里拆解：
+
+→ [AI 音乐实战课](/projects/courses/ai-music/) · [免费工具箱](/projects/ai-music/toolkit/) · [从这里开始](/posts/2026/12/start-here/)

@@ -2,7 +2,7 @@
 title: "一个人用 AI 拍短剧：3 分钟成片的完整流程"
 published: 2026-12-09
 description: "不请演员、不租场地、不买设备，用 AI 从脚本做到成片，这篇给你一条能立刻照做的最短路径。"
-image: "api"
+image: "/assets/images/avatar.avif"
 tags: [新手必看, AI短剧, 分镜, 剪映]
 category: AI短剧
 draft: false
@@ -46,3 +46,9 @@ AI 短剧现在火，但很多人卡在“工具太多不知道从哪下手”�
 | 看着像 PPT | 全是静帧 | 加运镜提示词“推镜/摇镜” |
 
 先从**一个 15 秒的小片段**开始，别一上来就做 3 分钟。做出来贴评论区，我帮你看哪里能改。
+
+## 系统跟着做
+
+这条 15 秒片段只是起点。完整工程（分镜模板、角色一致性参数、配音与成片工程）在课程里带做：
+
+→ [AI 短剧实战课](/projects/courses/ai-drama/) · [AI 短剧免费工具箱](/projects/ai-video/toolkit/) · [从这里开始](/posts/2026/12/start-here/)

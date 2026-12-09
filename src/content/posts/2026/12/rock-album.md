@@ -2,9 +2,11 @@
 title: "致敬林肯公园到国潮说唱：一个人做完整张《摇滚·少年音乐梦》"
 published: 2026-12-09 20:10:00
 description: "《拼尽全力》《Heartbeat Storm》《Burning Flowers》《深红迷雾》等摇滚线作品拆解：怎么用 AI 做出有「燃点」的摇滚，致敬不等于抄袭的边界在哪。"
-image: "api"
+image: "/assets/images/avatar.avif"
 tags: [AI音乐, 摇滚, 说唱, 作品复盘]
 category: AI音乐
+series: "AI音乐成果笔记"
+seriesOrder: 6
 draft: false
 pinned: false
 comment: true
@@ -47,3 +49,9 @@ comment: true
 学生、年轻上班族：下班/放学后 2 小时，一周能出一首。把作品放进作品集、发到网易云，比简历上写「热爱音乐」有说服力得多。
 
 ← 回 [60 首全景地图](/posts/2026/12/ai-music-works-map) ｜ 零基础从 [第一首歌](/posts/2026/12/ai-music-first-song) 开始
+
+## 系统跟着做
+
+这篇是「AI音乐成果笔记」第 6 站。完整工程（逐段生成参数、废稿对比、封面/MV 与发布）在课程里拆解：
+
+→ [AI 音乐实战课](/projects/courses/ai-music/) · [免费工具箱](/projects/ai-music/toolkit/) · [从这里开始](/posts/2026/12/start-here/)

@@ -1,6 +1,7 @@
 ---
 title: "🎵 AI 音乐免费工具箱（60 首实战版）"
 published: 2026-12-09 20:30:00
+order: 51
 description: "我做 60 首歌用过的工具、提示词骨架和发布流程。免费公开够用的一部分；完整的提示词库和工程拆解在课程里。"
 category: AI音乐
 tags: [AI音乐, 工具箱, 提示词, 免费]
@@ -10,7 +11,7 @@ comment: true
 techstack: [Suno, 网易云音乐, 剪映, Audition]
 difficulty: 入门
 demo: "https://music.163.com/#/artist?id=129104317"
-link: [{ "label": "网易云 60 首作品", "value": "https://music.163.com/#/artist?id=129104317" }, { "label": "从零开始路线", "value": "/posts/2026/12/start-here/" }]
+link: [{ "label": "AI 音乐实战课", "value": "/projects/courses/ai-music/" }, { "label": "网易云 60 首作品", "value": "https://music.163.com/#/artist?id=129104317" }, { "label": "从零开始路线", "value": "/posts/2026/12/start-here/" }]
 ---
 
 ## 这个工具箱解决什么

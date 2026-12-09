@@ -19,7 +19,10 @@ const { color = "#00ffff" } = Astro.props;
 </style>
 
 <script>
-	import * as THREE from "three";
+	// @types/three 0.187 的 exports map 缺少 types 条件，
+	// 在 moduleResolution=bundler 下解析出的模块类型为空，这里做一次局部收窄。
+	import * as ThreeModule from "three";
+	const THREE = ThreeModule as any;
 
 	// 移动端关闭 3D 特效：小屏设备性能/电量优先，避免拖慢首屏
 	const isMobile =

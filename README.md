@@ -1,6 +1,9 @@
 
 <img src="./docs/images/1131.png" width = "350" height = "500" alt="Firefly" align=right />
 
+pnpm check     # astro check，这 3 条应清零
+pnpm build     # 再确认构建通过
+
 <div align="center">
 
 # 流萤 / Firefly 

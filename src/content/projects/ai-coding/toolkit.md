@@ -1,6 +1,7 @@
 ---
 title: "💻 AI 编程免费工具箱（不会代码也能开工）"
 published: 2026-12-10 09:10:00
+order: 53
 description: "我用 AI 写代码做项目、改主题、上线网站的实际工具组合，附可直接复制的提示词。免费公开够用的一部分；完整工作流和实战工程在课程里。"
 category: AI编程
 tags: [AI编程, 工具箱, VibeCoding, 免费]
@@ -9,7 +10,7 @@ pinned: true
 comment: true
 techstack: [AI编辑器, Git, GitHub, Node.js]
 difficulty: 入门
-link: [{ "label": "不会写代码做出第一个网页（免费文章）", "value": "/posts/2026/12/ai-app-first/" }, { "label": "从零开始路线", "value": "/posts/2026/12/start-here/" }]
+link: [{ "label": "AI 小应用实战课", "value": "/projects/courses/ai-app/" }, { "label": "不会写代码做出第一个网页（免费文章）", "value": "/posts/2026/12/ai-app-first/" }, { "label": "从零开始路线", "value": "/posts/2026/12/start-here/" }]
 ---
 
 ## 这个工具箱解决什么

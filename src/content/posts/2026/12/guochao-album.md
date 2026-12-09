@@ -2,9 +2,11 @@
 title: "灵隐寺的雨、霓裳羽衣、戏腔薛仁贵：国潮武侠线的 AI 做法"
 published: 2026-12-09 20:15:00
 description: "《壁上观·灵隐寺》《霓裳羽衣舞曲》《戏腔·薛仁贵》《龙吟九霄》《少年游》《时空相随》拆解：国潮怎么避免变成「古风+鼓点」，戏腔怎么用才不出戏。"
-image: "api"
+image: "/assets/images/avatar.avif"
 tags: [AI音乐, 国潮, 戏腔, 武侠, 作品复盘]
 category: AI音乐
+series: "AI音乐成果笔记"
+seriesOrder: 5
 draft: false
 pinned: false
 comment: true
@@ -41,3 +43,9 @@ comment: true
 如果你在做仙侠小说、MMO、短视频剧情（比如诛仙同人），国潮 BGM 是现成的内容资产。我还做过《梦幻诛仙·青云之恋》remix https://163cn.tv/bmJ8qfiB ，把草庙村的悔、狐岐山的雪写进甜歌——**写同人不需要画面，一首歌就能建起场景**。
 
 ← 回 [60 首全景地图](/posts/2026/12/ai-music-works-map) ｜ [国学线](/posts/2026/12/guoxue-album) ｜ [摇滚线](/posts/2026/12/rock-album)
+
+## 系统跟着做
+
+这篇是「AI音乐成果笔记」第 5 站。完整工程（逐段生成参数、废稿对比、封面/MV 与发布）在课程里拆解：
+
+→ [AI 音乐实战课](/projects/courses/ai-music/) · [免费工具箱](/projects/ai-music/toolkit/) · [从这里开始](/posts/2026/12/start-here/)

@@ -2,9 +2,11 @@
 title: "我用 AI 做出第一首能发网易云的歌，全流程拆解（新手向）"
 published: 2026-12-09
 description: "从一句灵感到一个能上传网易云的成品，我把自己发过的 60 首歌里最常用的一套流程拆给你看，零基础也能跟。"
-image: "api"
+image: "/assets/images/avatar.avif"
 tags: [新手必看, AI音乐, Suno, 国风]
 category: AI音乐
+series: "AI音乐成果笔记"
+seriesOrder: 2
 draft: false
 pinned: true
 comment: true
@@ -50,3 +52,9 @@ AI 写的歌词容易“漂亮但没灵魂”。我的做法是：
 如果你只想先玩玩：**今天就用一句话人设 + 一段提示词，生成你的第一条 Demo**。做出来了，来评论区贴给我听。
 
 想看更细的提示词模板，去「免费教程 → 从零开始」页按提示领取。里面有国风 / 流行 / 电音三套现成的。
+
+## 系统跟着做
+
+这篇是「AI音乐成果笔记」第 2 站。完整工程（逐段生成参数、废稿对比、封面/MV 与发布）在课程里拆解：
+
+→ [AI 音乐实战课](/projects/courses/ai-music/) · [免费工具箱](/projects/ai-music/toolkit/) · [从这里开始](/posts/2026/12/start-here/)

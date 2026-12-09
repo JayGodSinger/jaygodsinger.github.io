@@ -1,6 +1,7 @@
 ---
 title: "🚀 AI 建站免费工具箱（从零上线一个自己的站）"
 published: 2026-12-10 09:50:00
+order: 54
 description: "用 AI 改主题、写内容、部署上线的完整免费链路。你现在看的这个博客就是案例本身。完整改造实录和部署排错在课程里。"
 category: AI编程
 tags: [Astro, GitHubPages, 建站, 免费]
@@ -9,7 +10,7 @@ pinned: true
 comment: true
 techstack: [Astro, TailwindCSS, GitHub Pages, AI编辑器]
 difficulty: 中级
-link: [{ "label": "这个博客就是案例", "value": "/" }, { "label": "不会写代码做出第一个网页", "value": "/posts/2026/12/ai-app-first/" }]
+link: [{ "label": "AI 建站实战课", "value": "/projects/courses/ai-website/" }, { "label": "这个博客就是案例", "value": "/" }, { "label": "不会写代码做出第一个网页", "value": "/posts/2026/12/ai-app-first/" }]
 ---
 
 ## 这个工具箱解决什么
