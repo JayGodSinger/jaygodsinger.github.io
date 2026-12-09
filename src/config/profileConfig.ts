@@ -41,7 +41,7 @@ export const profileConfig: ProfileConfig = {
 		},
 		{
 			name: "小红书",
-			icon: "fa7-brands:xiaohongshu",
+			icon: "simple-icons:xiaohongshu",
 			url: "https://www.xiaohongshu.com/user/profile/59fd4d764eacab58a2b72b58",
 			showName: false,
 		},
