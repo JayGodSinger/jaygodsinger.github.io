@@ -36,7 +36,7 @@ const pages = resolvePageToggles({
 
 	// ── 关于 (About) ──────────────────────────────────
 
-	// 打赏页面开关
+	// 捐赠页面开关
 	sponsor: true,
 });
 
