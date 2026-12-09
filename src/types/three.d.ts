@@ -1,4 +1,2 @@
-declare module "three" {
-	const THREE: any
-	export = THREE
-}
+// src/types/three.d.ts
+declare module "three" {}
