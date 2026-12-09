@@ -61,10 +61,10 @@ export const sponsorConfig: SponsorConfig = {
 	sponsors: [
 		// 示例：已实名打赏者
 		{
-			name: "夏叶",
+			name: "霸总",
 			avatar:
 				"https://weavatar.com/avatar/d252655d40d6874417a720bad0a6c5f77f8f6a1fd2f882f8f338402dc37e4190?s=640",
-			amount: "¥50",
+			amount: "¥99999",
 			date: "2025-10-01",
 		},
 
@@ -72,7 +72,7 @@ export const sponsorConfig: SponsorConfig = {
 		{
 			name: "匿名用户",
 			// avatar: "",
-			amount: "¥20",
+			amount: "¥888",
 			date: "2025-10-01",
 		},
 	],
