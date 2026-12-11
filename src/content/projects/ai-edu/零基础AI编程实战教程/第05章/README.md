@@ -1,3 +1,13 @@
+---
+title: "第5章 定规矩：设计接口"
+published: 2026-12-11
+description: "零基础 AI 编程实战教程 · 第5章"
+tags: [课程, AI编程, 零基础, 智慧校园]
+status: "developing"
+image: "/assets/images/avatar.avif"
+lang: "zh-CN"
+---
+
 # 第5章 定规矩：设计接口
 
 接口是前后端之间的约定。打个比方：前端是顾客，后端是厨房，接口就是菜单——写清楚有什么菜、什么价格、怎么点。先把菜单定好，两边就能同时干活，不用互相等。

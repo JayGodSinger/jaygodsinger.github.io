@@ -1,3 +1,13 @@
+---
+title: "第7章 管理后台：给学校用的界面"
+published: 2026-12-11
+description: "零基础 AI 编程实战教程 · 第7章"
+tags: [课程, AI编程, 零基础, 智慧校园]
+status: "developing"
+image: "/assets/images/avatar.avif"
+lang: "zh-CN"
+---
+
 # 第7章 管理后台：给学校用的界面
 
 本章开始做用户看得见的界面。管理后台长什么样你一定见过——左边菜单、上面搜索、中间表格、右边按钮。这类界面套路极其固定，所以本章会越做越快。

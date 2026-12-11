@@ -1,3 +1,13 @@
+---
+title: "零基础AI编程实战教程 · 目录"
+published: 2026-12-11
+description: "零基础 AI 编程实战教程 · 目录"
+tags: [课程, AI编程, 零基础, 智慧校园]
+status: "developing"
+image: "/assets/images/avatar.avif"
+lang: "zh-CN"
+---
+
 # 零基础AI编程实战教程 · 目录
 
 > 用 AI 从零复刻一套智慧校园系统 · 共十章七十八节

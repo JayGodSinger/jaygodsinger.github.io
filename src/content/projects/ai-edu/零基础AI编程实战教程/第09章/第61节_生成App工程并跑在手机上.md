@@ -1,3 +1,13 @@
+---
+title: "第61节 生成App工程并跑在手机上"
+published: 2026-12-11
+description: "零基础 AI 编程实战教程 · 第61节"
+tags: [课程, AI编程, 零基础, 智慧校园]
+status: "developing"
+image: "/assets/images/avatar.avif"
+lang: "zh-CN"
+---
+
 # 第61节 生成App工程并跑在手机上
 
 > 所属章节：第9章 学生端：手机和平板上的App

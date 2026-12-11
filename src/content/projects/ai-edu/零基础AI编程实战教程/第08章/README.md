@@ -1,3 +1,13 @@
+---
+title: "第8章 教师端：讲课与教学工具"
+published: 2026-12-11
+description: "零基础 AI 编程实战教程 · 第8章"
+tags: [课程, AI编程, 零基础, 智慧校园]
+status: "developing"
+image: "/assets/images/avatar.avif"
+lang: "zh-CN"
+---
+
 # 第8章 教师端：讲课与教学工具
 
 本章做给老师用的东西：一部分是批改作业、看学情、出试卷的效率工具；另一部分是课堂上演示用的三维互动教学工具。后者会打开你对教育技术的全新想象。

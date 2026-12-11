@@ -1,3 +1,13 @@
+---
+title: "第5节 装好代码编辑器Cursor"
+published: 2026-12-11
+description: "零基础 AI 编程实战教程 · 第5节"
+tags: [课程, AI编程, 零基础, 智慧校园]
+status: "developing"
+image: "/assets/images/avatar.avif"
+lang: "zh-CN"
+---
+
 # 第5节 装好代码编辑器Cursor
 
 > 所属章节：第2章 装备：把工具准备好

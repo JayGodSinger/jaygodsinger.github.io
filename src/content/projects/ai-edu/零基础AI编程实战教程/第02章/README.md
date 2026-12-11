@@ -1,3 +1,13 @@
+---
+title: "第2章 装备：把工具准备好"
+published: 2026-12-11
+description: "零基础 AI 编程实战教程 · 第2章"
+tags: [课程, AI编程, 零基础, 智慧校园]
+status: "developing"
+image: "/assets/images/avatar.avif"
+lang: "zh-CN"
+---
+
 # 第2章 装备：把工具准备好
 
 本章全是操作，跟着做就行，不需要理解原理。目标是把开发环境搭好，让后面六十多节不用再为工具分心。预计两到三小时，建议一次性做完。

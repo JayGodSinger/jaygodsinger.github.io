@@ -1,3 +1,13 @@
+---
+title: "第9章 学生端：手机和平板上的App"
+published: 2026-12-11
+description: "零基础 AI 编程实战教程 · 第9章"
+tags: [课程, AI编程, 零基础, 智慧校园]
+status: "developing"
+image: "/assets/images/avatar.avif"
+lang: "zh-CN"
+---
+
 # 第9章 学生端：手机和平板上的App
 
 本章做学生用的App，运行在平板和手机上。这是全课程离普通用户最近的部分——你自己每天都在用这类App，现在你要做一个出来。

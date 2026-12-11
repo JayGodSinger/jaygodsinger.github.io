@@ -1,3 +1,13 @@
+---
+title: "第1章 开场：软件和AI到底是怎么回事"
+published: 2026-12-11
+description: "零基础 AI 编程实战教程 · 第1章"
+tags: [课程, AI编程, 零基础, 智慧校园]
+status: "developing"
+image: "/assets/images/avatar.avif"
+lang: "zh-CN"
+---
+
 # 第1章 开场：软件和AI到底是怎么回事
 
 本章不写任何代码。它的作用是帮你建立正确的心理模型——知道接下来七十多节在干什么、为什么这么干。磨刀不误砍柴工，这一章省不得。

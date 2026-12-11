@@ -1,3 +1,13 @@
+---
+title: "第4章 画图纸：设计数据库"
+published: 2026-12-11
+description: "零基础 AI 编程实战教程 · 第4章"
+tags: [课程, AI编程, 零基础, 智慧校园]
+status: "developing"
+image: "/assets/images/avatar.avif"
+lang: "zh-CN"
+---
+
 # 第4章 画图纸：设计数据库
 
 数据库就是系统放数据的地方，可以理解成一堆互相有关联的Excel表格。本章设计好这些表格的结构——逻辑性最强的一章，但因为不涉及界面和代码，反而更容易专注。

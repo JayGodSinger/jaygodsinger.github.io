@@ -1,3 +1,13 @@
+---
+title: "第6章 造引擎：让AI写后端"
+published: 2026-12-11
+description: "零基础 AI 编程实战教程 · 第6章"
+tags: [课程, AI编程, 零基础, 智慧校园]
+status: "developing"
+image: "/assets/images/avatar.avif"
+lang: "zh-CN"
+---
+
 # 第6章 造引擎：让AI写后端
 
 后端是系统的引擎，藏在看不见的地方负责算数据、存数据。本章开始真正生成代码——但你会发现，你要做的仍然主要是「提要求」和「验结果」。

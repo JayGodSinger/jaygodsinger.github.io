@@ -1,3 +1,13 @@
+---
+title: "第19节 数据库是什么：从Excel讲起"
+published: 2026-12-11
+description: "零基础 AI 编程实战教程 · 第19节"
+tags: [课程, AI编程, 零基础, 智慧校园]
+status: "developing"
+image: "/assets/images/avatar.avif"
+lang: "zh-CN"
+---
+
 # 第19节 数据库是什么：从Excel讲起
 
 > 所属章节：第4章 画图纸：设计数据库

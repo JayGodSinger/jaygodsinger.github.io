@@ -1,3 +1,13 @@
+---
+title: "第10章 收尾：让它真正跑起来"
+published: 2026-12-11
+description: "零基础 AI 编程实战教程 · 第10章"
+tags: [课程, AI编程, 零基础, 智慧校园]
+status: "developing"
+image: "/assets/images/avatar.avif"
+lang: "zh-CN"
+---
+
 # 第10章 收尾：让它真正跑起来
 
 最后几节，把前面做的所有部分拼成一个完整系统，部署到服务器上让别人也能访问。同时学会测试和维护——这才是专业和业余的分界线。
