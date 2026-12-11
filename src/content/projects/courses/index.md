@@ -27,12 +27,14 @@ link: [
 | [AI 短剧实战课](/projects/courses/ai-drama/) | 一条 15 秒以上的成片 | 想做短视频、短剧账号的人 | [3 分钟成片](/posts/2026/12/ai-drama-first/) |
 | [AI 小应用实战课](/projects/courses/ai-app/) | 一个能打开、能部署的小工具 | 想学编程但怕枯燥的人 | [第一个小网页](/posts/2026/12/ai-app-first/) |
 
-## 两门进阶：作品做出来之后再学
+## 进阶：把作品放到服务端
 
 | 课程 | 你会交付 | 适合谁 |
 |---|---|---|
 | [AI 建站实战课](/projects/courses/ai-website/) | 一个自己的博客 / 作品集站 | 想统一展示所有作品的人 |
 | [AI 3D 实战课](/projects/courses/ai-3d/) | 一个可拖转的 3D 互动页面 | 想做互动教学、炫酷展示的人 |
+| [AI 后端实战课（Java）](/projects/ai-coding/server/java/) | 一个 DDD 四层 Java 服务 | 想看懂真实后端分层的人 |
+| [PHP 后端实战课](/projects/ai-edu/server/php/) | 一个 ThinkPHP 多应用教育后端 | 想换技术栈对照后端的人 |
 
 ## 我的真实证据
 
