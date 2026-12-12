@@ -17,25 +17,25 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 	links.push(LinkPresets.Home);
 
 	// ── 三大内容栏目（顶层直达，转化入口）──
+	// AI 编程（学习进阶：先学编程）
+	links.push({
+		name: "AI编程",
+		url: "/archive/?category=AI%E7%BC%96%E7%A8%8B",
+		icon: "mingcute:code-line",
+	});
+
 	// AI 音乐实验室
 	links.push({
 		name: "AI音乐",
-		url: "/category/AI%E9%9F%B3%E4%B9%90/",
+		url: "/archive/?category=AI%E9%9F%B3%E4%B9%90",
 		icon: "mingcute:music-2-ai-line",
 	});
 
 	// AI 短剧工坊
 	links.push({
 		name: "AI短剧",
-		url: "/category/AI%E7%9F%AD%E5%89%A7/",
+		url: "/archive/?category=AI%E7%9F%AD%E5%89%A7",
 		icon: "mingcute:video-ai-line",
-	});
-
-	// AI 应用
-	links.push({
-		name: "AI应用",
-		url: "/category/AI%E5%B0%8F%E5%BA%94%E7%94%A8/",
-		icon: "mingcute:terminal-ai-line",
 	});
 
 	// 免费教程（合集入口）
@@ -132,7 +132,16 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 
 			// MyAnimeList
 			LinkPresets.MAL,
-		],
+
+			// 关于我
+			LinkPresets.About,
+
+			// 捐赠（支持内容创作 / 课程试水的软入口）
+			LinkPresets.Sponsor,
+
+			// 留言
+			LinkPresets.Guestbook,
+		},
 	});
 
 	// 更多：归档 / 标签 / 项目 / 动态
@@ -145,21 +154,6 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 			LinkPresets.Tags,
 			LinkPresets.Projects,
 			LinkPresets.Dynamic,
-		],
-	});
-
-	// 关于
-	links.push({
-		name: "关于我",
-		url: "/about/",
-		icon: "mingcute:information-line",
-		children: [
-			// 关于页面
-			LinkPresets.About,
-			// 捐赠（支持内容创作 / 课程试水的软入口）
-			LinkPresets.Sponsor,
-			// 留言
-			LinkPresets.Guestbook,
 		],
 	});
 
