@@ -282,11 +282,11 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		icon: "mingcute:heart-line",
 		pageKey: "sponsor",
 	},
-	About: {
-		name: "关于我",
-		url: "/about/",
-		icon: "mingcute:user-3-line",
-	},
+	// About: {
+	// 	name: "关于我",
+	// 	url: "/about/",
+	// 	icon: "mingcute:user-3-line",
+	// },
 };
 
 export const navBarConfig: NavBarConfig = getDynamicNavBarConfig();
