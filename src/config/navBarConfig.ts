@@ -109,6 +109,8 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		url: "#",
 		icon: "mingcute:user-3-line",
 		children: [
+			// 关于我
+			LinkPresets.About,
 			// 动态
 			LinkPresets.Dynamic,
 
@@ -121,6 +123,11 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 			// 书签导航
 			LinkPresets.Booknav,
 
+			// 捐赠（支持内容创作 / 课程试水的软入口）
+			LinkPresets.Sponsor,
+
+			// 留言
+			LinkPresets.Guestbook,
 			// 哔哩哔哩追番
 			LinkPresets.Bilibili,
 
@@ -132,16 +139,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 
 			// MyAnimeList
 			LinkPresets.MAL,
-
-			// 关于我
-			LinkPresets.About,
-
-			// 捐赠（支持内容创作 / 课程试水的软入口）
-			LinkPresets.Sponsor,
-
-			// 留言
-			LinkPresets.Guestbook,
-		},
+		],
 	});
 
 	// 更多：归档 / 标签 / 项目 / 动态
