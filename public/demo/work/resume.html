@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>李敬利 · 客户端主程 / 游戏技术专家 · 17年</title>
+<style>
+:root{
+  --bg:#05070f;
+  --bg2:#080c18;
+  --cyan:#00f0ff;
+  --purple:#a855f7;
+  --pink:#ff2e88;
+  --lime:#b6ff3c;
+  --txt:#e6edf7;
+  --dim:#8091ad;
+  --line:rgba(0,240,255,.18);
+  --card:rgba(12,18,32,.72);
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--txt);font-family:var(--sans);
+  overflow-x:hidden;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--cyan);color:#000}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#05070f}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--cyan),var(--purple));border-radius:9px}
+
+/* ===== 背景层 ===== */
+#bg{position:fixed;inset:0;z-index:0;opacity:.9}
+.grid-bg{position:fixed;inset:0;z-index:0;
+  background-image:linear-gradient(rgba(0,240,255,.07) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(0,240,255,.07) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse at 50% 40%,#000 0%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 0%,transparent 75%);
+}
+.noise{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.035;
+  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glow{position:fixed;border-radius:50%;filter:blur(120px);z-index:0;pointer-events:none}
+.glow.a{width:520px;height:520px;background:rgba(0,240,255,.16);top:-160px;left:-120px;animation:float1 18s ease-in-out infinite}
+.glow.b{width:460px;height:460px;background:rgba(168,85,247,.16);top:35%;right:-150px;animation:float2 22s ease-in-out infinite}
+.glow.c{width:400px;height:400px;background:rgba(255,46,136,.12);bottom:-140px;left:25%;animation:float1 26s ease-in-out infinite reverse}
+@keyframes float1{50%{transform:translate(60px,50px) scale(1.12)}}
+@keyframes float2{50%{transform:translate(-70px,40px) scale(1.1)}}
+
+/* ===== 导航 ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;
+  gap:8px;padding:14px clamp(16px,4vw,48px);
+  background:rgba(5,7,15,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--mono);font-weight:700;letter-spacing:2px;font-size:15px;
+  background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo span{color:var(--dim);-webkit-text-fill-color:var(--dim);font-weight:400}
+.nav-links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav-links a{color:var(--dim);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:8px;
+  border:1px solid transparent;transition:.25s;font-family:var(--mono)}
+.nav-links a:hover{color:var(--cyan);border-color:var(--line);background:rgba(0,240,255,.07);box-shadow:0 0 18px rgba(0,240,255,.18)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;
+  background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));box-shadow:0 0 12px var(--cyan)}
+
+/* ===== 通用 ===== */
+.wrap{position:relative;z-index:10;max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{position:relative;padding:96px 0}
+.tag{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--cyan);text-transform:uppercase}
+.sec-title{display:flex;align-items:baseline;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.sec-title h2{font-size:clamp(26px,4vw,42px);font-weight:800;letter-spacing:-1px;line-height:1.15}
+.sec-title h2 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--purple) 60%,var(--pink));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-num{font-family:var(--mono);font-size:13px;color:var(--dim)}
+.sec-sub{color:var(--dim);font-size:15px;margin-bottom:44px;max-width:760px}
+.rule{height:1px;background:linear-gradient(90deg,var(--cyan),rgba(0,240,255,.05));margin-bottom:40px;opacity:.6}
+.reveal{opacity:0;transform:translateY(38px);transition:1s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== Hero ===== */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:80px}
+.hero .badge{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:99px;
+  border:1px solid var(--line);background:rgba(0,240,255,.06);font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin-bottom:26px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.hero h1{font-size:clamp(48px,11vw,124px);font-weight:900;line-height:.95;letter-spacing:-3px;margin-bottom:8px}
+.hero h1 .l1{display:block;background:linear-gradient(100deg,#fff 10%,var(--cyan) 45%,var(--purple) 75%,var(--pink));
+  -webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.hero h1 .l2{display:block;font-family:var(--mono);font-size:clamp(15px,3vw,30px);letter-spacing:clamp(2px,1.6vw,14px);
+  color:var(--dim);font-weight:400;margin-top:14px}
+.typed{font-family:var(--mono);font-size:clamp(14px,2.2vw,20px);color:var(--cyan);margin:26px 0 10px;min-height:1.8em}
+.typed b{font-weight:400}
+.cur{display:inline-block;width:10px;background:var(--cyan);animation:blink 1s steps(1) infinite;margin-left:4px}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{color:var(--dim);max-width:640px;font-size:clamp(14px,1.7vw,17px);margin-bottom:34px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:10px;text-decoration:none;
+  font-weight:600;font-size:14.5px;transition:.28s;border:1px solid}
+.btn.p{background:linear-gradient(90deg,var(--cyan),#38bdf8);color:#00141a;border-color:transparent;
+  box-shadow:0 0 26px rgba(0,240,255,.35)}
+.btn.p:hover{transform:translateY(-3px);box-shadow:0 8px 36px rgba(0,240,255,.55)}
+.btn.g{border-color:var(--line);color:var(--txt);background:rgba(255,255,255,.03)}
+.btn.g:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 22px rgba(0,240,255,.2);transform:translateY(-3px)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stat{background:rgba(5,8,16,.9);padding:22px 20px}
+.stat .n{font-family:var(--mono);font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1;
+  background:linear-gradient(120deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .t{color:var(--dim);font-size:12.5px;margin-top:10px;font-family:var(--mono);letter-spacing:1px}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--dim);
+  font-family:var(--mono);font-size:11px;letter-spacing:2px;text-align:center}
+.mouse{width:22px;height:36px;border:2px solid var(--dim);border-radius:12px;margin:0 auto 8px;position:relative}
+.mouse::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:var(--cyan);
+  transform:translateX(-50%);animation:mw 1.6s infinite}
+@keyframes mw{0%{opacity:0;top:6px}50%{opacity:1}100%{opacity:0;top:16px}}
+
+/* ===== 能力雷达 + 技能 ===== */
+.two{display:grid;grid-template-columns:minmax(280px,400px) 1fr;gap:40px;align-items:center}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.radar-box{position:relative;padding:20px;border:1px solid var(--line);border-radius:20px;
+  background:radial-gradient(circle at 50% 40%,rgba(0,240,255,.09),rgba(8,12,24,.8))}
+#radar{width:100%;height:auto;display:block}
+.skills{display:grid;gap:18px}
+.sk h3{font-size:16px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sk h3 i{width:8px;height:8px;background:var(--cyan);box-shadow:0 0 10px var(--cyan);transform:rotate(45deg);display:inline-block}
+.bar{height:9px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:9px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:9px;
+  background:linear-gradient(90deg,var(--cyan),var(--purple));box-shadow:0 0 14px rgba(0,240,255,.55);
+  transition:width 1.5s cubic-bezier(.16,1,.3,1)}
+.bar b{position:absolute;right:0;top:-4px;font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{font-family:var(--mono);font-size:13px;padding:7px 14px;border-radius:9px;border:1px solid var(--line);
+  background:rgba(0,240,255,.05);color:var(--txt);transition:.25s;cursor:default}
+.chip:hover{background:rgba(0,240,255,.16);color:var(--cyan);transform:translateY(-2px);box-shadow:0 0 18px rgba(0,240,255,.25)}
+.chip.hot{border-color:rgba(255,46,136,.45);color:#ffd6e6;background:rgba(255,46,136,.09)}
+.chip.hot:hover{color:#fff;box-shadow:0 0 18px rgba(255,46,136,.4)}
+
+/* ===== 时间线 ===== */
+.tl{position:relative;padding-left:0}
+.tl::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(180deg,var(--cyan),var(--purple),var(--pink),transparent)}
+.job{position:relative;padding:0 0 34px 52px}
+.job::before{content:"";position:absolute;left:9px;top:26px;width:14px;height:14px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 16px var(--cyan);z-index:2}
+.job::after{content:"";position:absolute;left:9px;top:26px;width:14px;height:14px;border-radius:50%;
+  background:var(--cyan);animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(3.4);opacity:0}}
+.job .card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:22px 24px;
+  backdrop-filter:blur(8px);transition:.35s;position:relative;overflow:hidden}
+.job .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--cyan),transparent);opacity:.7}
+.job .card:hover{transform:translateX(8px);border-color:rgba(0,240,255,.45);box-shadow:0 14px 44px rgba(0,0,0,.55),0 0 30px rgba(0,240,255,.13)}
+.job h3{font-size:clamp(18px,2.4vw,22px);font-weight:700;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.role{font-family:var(--mono);font-size:11.5px;padding:4px 10px;border-radius:6px;color:#00141a;
+  background:linear-gradient(90deg,var(--cyan),#67e8f9);font-weight:700}
+.role.v2{background:linear-gradient(90deg,var(--purple),#e9d5ff)}
+.role.v3{background:linear-gradient(90deg,var(--pink),#fecdd3)}
+.job .meta{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin:8px 0 14px}
+.job .blk{margin-top:12px}
+.job .blk h4{font-size:13px;font-family:var(--mono);color:var(--lime);letter-spacing:1px;margin-bottom:7px}
+.job ul{list-style:none}
+.job li{position:relative;padding-left:18px;margin-bottom:6px;font-size:14.5px;color:#c9d6e8}
+.job li::before{content:"▸";position:absolute;left:0;color:var(--cyan)}
+.job li b{color:#fff;font-weight:600}
+.job li mark{background:rgba(168,85,247,.25);color:#e9d5ff;padding:1px 5px;border-radius:4px}
+
+/* ===== 项目卡 ===== */
+.prj{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.pj{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card);position:relative;
+  overflow:hidden;transition:.35s}
+.pj::before{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,240,255,.22),transparent 70%);transition:.5s}
+.pj:hover{transform:translateY(-8px);border-color:rgba(0,240,255,.5);box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.pj:hover::before{transform:scale(1.9)}
+.pj .co{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.pj h4{font-size:17px;margin:8px 0 12px;position:relative}
+.pj p{font-size:13.8px;color:#b9c8de;margin-bottom:12px}
+.pj .kv{display:flex;gap:8px;font-size:13px;margin-bottom:6px;position:relative}
+.pj .kv span{color:var(--dim);flex:0 0 76px;font-family:var(--mono);font-size:12px}
+.pj .kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pj .kw i{font-style:normal;font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:5px;
+  background:rgba(168,85,247,.14);color:#e9d5ff;border:1px solid rgba(168,85,247,.3)}
+
+/* ===== 高光 ===== */
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.hlc{border:1px solid var(--line);border-radius:16px;padding:24px;background:
+  linear-gradient(160deg,rgba(0,240,255,.09),rgba(12,18,32,.8) 60%);position:relative;overflow:hidden}
+.hlc .big{font-family:var(--mono);font-size:clamp(30px,5vw,52px);font-weight:800;line-height:1;
+  background:linear-gradient(120deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hlc h4{margin:12px 0 8px;font-size:16px}
+.hlc p{font-size:13.6px;color:var(--dim)}
+.hlc .ic{position:absolute;right:18px;top:16px;font-family:var(--mono);font-size:12px;color:rgba(0,240,255,.4)}
+
+/* ===== 教育/其他 ===== */
+.misc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.mc{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card)}
+.mc h4{font-size:16px;margin-bottom:12px;color:var(--cyan);font-family:var(--mono)}
+.mc li{list-style:none;font-size:14px;color:#c2d0e4;padding-left:18px;position:relative;margin-bottom:8px}
+.mc li::before{content:"·";position:absolute;left:4px;color:var(--purple);font-weight:900}
+.mc a{color:var(--cyan);text-decoration:none;word-break:break-all}
+.mc a:hover{text-decoration:underline}
+.edu{display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line)}
+.edu:last-child{border:0}
+.edu .yr{font-family:var(--mono);color:var(--cyan);font-size:13px;flex:0 0 110px}
+.edu b{font-size:15.5px}
+.edu small{display:block;color:var(--dim);font-size:13px}
+
+footer{position:relative;z-index:10;border-top:1px solid var(--line);padding:42px 0 60px;text-align:center}
+footer .fname{font-family:var(--mono);font-size:clamp(22px,5vw,44px);font-weight:800;letter-spacing:4px;
+  background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+footer p{color:var(--dim);font-size:13.5px;margin-top:12px}
+@media print{
+  body{background:#fff;color:#000}
+  nav,.scroll-hint,#bg,.noise,.glow,.grid-bg{display:none}
+  .reveal{opacity:1;transform:none}
+}
+@media(max-width:640px){
+  section{padding:64px 0}
+  .job{padding-left:38px}.job::before,.job::after{left:4px}
+  .tl::before{left:10px}
+  .job .card{padding:18px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+<div class="grid-bg"></div>
+<div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
+<div class="noise"></div>
+
+<nav>
+  <div class="logo">JAYLEE<span>_DEV</span></div>
+  <div class="nav-links">
+    <a href="#top">首页</a>
+    <a href="#skill">能力</a>
+    <a href="#exp">经历</a>
+    <a href="#prj">项目</a>
+    <a href="#hl">战绩</a>
+    <a href="#more">更多</a>
+  </div>
+  <div class="prog" id="prog"></div>
+</nav>
+
+<!-- HERO -->
+<header class="hero wrap" id="top">
+  <div>
+    <div class="badge reveal"><span class="dot"></span>独立游戏开发中 · 可接客户端架构 / 性能优化顾问</div>
+    <h1 class="reveal"><span class="l1">李敬利</span><span class="l2">CLIENT LEAD PROGRAMMER / GAME TECH EXPERT</span></h1>
+    <div class="typed reveal"><b id="typed"></b><span class="cur">_</span></div>
+    <p class="lead reveal">17 年技术纵深：从 Windows 内核与反病毒引擎，到反外挂驱动；再到 10+ 款上线手游的客户端框架、战斗系统、热更与渲染优化。
+    擅长把「能跑的 Demo」变成「能上线的产品」。</p>
+    <div class="hero-cta reveal">
+      <a class="btn p" href="mailto:35928252@qq.com">✉ 联系我</a>
+      <a class="btn g" href="tel:+8618010149293">☎ 180-1014-9293</a>
+      <a class="btn g" href="https://github.com/xJayLee" target="_blank">⌥ GitHub</a>
+      <a class="btn g" href="#exp">↓ 查看履历</a>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="n" data-n="17">0</div><div class="t">YEARS 技术年限</div></div>
+      <div class="stat"><div class="n" data-n="10" data-s="+">0</div><div class="t">PROJECTS 参与项目</div></div>
+      <div class="stat"><div class="n" data-n="3">0</div><div class="t">ROLES 项目负责人</div></div>
+      <div class="stat"><div class="n" data-n="20" data-s="%">0</div><div class="t">留存 10%→30%</div></div>
+      <div class="stat"><div class="n" data-n="9">0</div><div class="t">LANG 掌握语言</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="mouse"></div>SCROLL</div>
+</header>
+
+<!-- SKILL -->
+<section id="skill" class="wrap">
+  <div class="sec-title reveal"><span class="sec-num">01</span><h2>技术<em>能力矩阵</em></h2></div>
+  <div class="sec-sub reveal">底层功底 + 引擎上层建筑双线并行：既能写 Ring0 的 Hook，也能在 Unity 里把帧时间压下来。</div>
+  <div class="rule reveal"></div>
+  <div class="two">
+    <div class="radar-box reveal"><canvas id="radar" width="520" height="480"></canvas></div>
+    <div class="skills reveal">
+      <div class="sk"><h3><i></i>客户端架构 / 引擎上层</h3>
+        <div class="bar"><i data-w="96"></i><b>96%</b></div>
+        <div class="chips">
+          <span class="chip hot">去引擎化</span><span class="chip">MVC / MVVM</span><span class="chip">逻辑表现分离</span>
+          <span class="chip">开放世界</span><span class="chip">地形编辑器</span><span class="chip">地图流式加载</span>
+          <span class="chip">FSM 战斗框架</span><span class="chip">技能系统</span><span class="chip">无极缩放</span>
+        </div>
+      </div>
+      <div class="sk"><h3><i></i>热更 / 资源 / 性能</h3>
+        <div class="bar"><i data-w="94"></i><b>94%</b></div>
+        <div class="chips">
+          <span class="chip">ILRuntime</span><span class="chip">ToLua</span><span class="chip">Addressable</span>
+          <span class="chip">AssetBundle 加密</span><span class="chip hot">APK 2G→50M+随玩随下</span>
+          <span class="chip">CPU/GPU/Mem/IO 调优</span><span class="chip">WebGL 优化</span><span class="chip">对象池</span>
+        </div>
+      </div>
+      <div class="sk"><h3><i></i>渲染 / Shader</h3>
+        <div class="bar"><i data-w="85"></i><b>85%</b></div>
+        <div class="chips">
+          <span class="chip">PBR Shader 框架</span><span class="chip">UE Shader 移植</span><span class="chip">卡通渲染</span>
+          <span class="chip">MotionBlur 像素采样</span><span class="chip">流光 / 轮廓线</span><span class="chip">Post-Effect</span>
+          <span class="chip">LOD / 视野剔除</span>
+        </div>
+      </div>
+      <div class="sk"><h3><i></i>工具链 / 工程化</h3>
+        <div class="bar"><i data-w="92"></i><b>92%</b></div>
+        <div class="chips">
+          <span class="chip">战斗编辑器（C++ 从零搭建）</span><span class="chip">可视化节点编程</span>
+          <span class="chip">Unity 扩展 Editor</span><span class="chip">代码生成器</span><span class="chip">FairyGUI</span>
+          <span class="chip">配置数据结构</span><span class="chip">研发规范 / 培训</span>
+        </div>
+      </div>
+      <div class="sk"><h3><i></i>底层 / 安全（C++ · ASM · 内核）</h3>
+        <div class="bar"><i data-w="88"></i><b>88%</b></div>
+        <div class="chips">
+          <span class="chip hot">Windows 驱动 / Ring0</span><span class="chip">双进程保护</span><span class="chip">Hook / TLS 注入</span>
+          <span class="chip">进程与调试保护</span><span class="chip">IDA 反汇编</span><span class="chip">OllyDbg / Windbg</span>
+          <span class="chip">PE 修复</span><span class="chip">文件系统</span><span class="chip">多核多线程</span>
+        </div>
+      </div>
+      <div class="sk"><h3><i></i>语言栈</h3>
+        <div class="bar"><i data-w="90"></i><b>90%</b></div>
+        <div class="chips">
+          <span class="chip hot">C++</span><span class="chip hot">C#</span><span class="chip">Lua</span><span class="chip">Objective-C</span>
+          <span class="chip">Java</span><span class="chip">Python</span><span class="chip">ASM / ARM</span><span class="chip">HLSL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXP -->
+<section id="exp" class="wrap">
+  <div class="sec-title reveal"><span class="sec-num">02</span><h2>工作<em>履历</em></h2></div>
+  <div class="sec-sub reveal">微软安全 → 联众反外挂 → 四次主程 / 项目负责人 → 独立游戏。每一次转向都把上一站的底层能力带进游戏研发。</div>
+  <div class="rule reveal"></div>
+  <div class="tl">
+
+    <div class="job reveal"><div class="card">
+      <h3>独立游戏 <span class="role v3">U3D 客户端</span></h3>
+      <div class="meta">2025.05 — 至今 · 创业项目</div>
+      <ul><li><b>二次元放置 + 抽奖</b>（竞品：菇勇者）——帮前同事的创业项目，负责客户端开发与全面性能优化，从零搭建轻量工程结构与资源管理规范。</li></ul>
+    </div></div>
+
+    <div class="job reveal"><div class="card">
+      <h3>上海游牛科技 <span class="role">U3D 客户端专家</span></h3>
+      <div class="meta">2022.07 — 2025.02</div>
+      <div class="blk"><h4>■ 女性向 + 3D 回合 + 放置挂机 + Web 小程序</h4><ul>
+        <li>客户端框架从零搭建，<mark>热更系统：随玩随下</mark>，APK 包体 50M + 动态下载（整包 2G）</li>
+        <li>技能系统设计实现；WebGL 首屏与运行时优化，打通小程序端投放</li></ul></div>
+      <div class="blk"><h4>■ 次世代音乐游戏 + 元宇宙项目</h4><ul>
+        <li>客户端框架优化：动态调整性能系统，按机型档位自适应画质与特效</li>
+        <li>捏脸换装系统：角色渲染、<mark>UE Shader 移植</mark>、PBR Shader 框架搭建</li>
+        <li>3D 核心玩法探索；线上产品《心舞》《FashionBeat》技术指导</li></ul></div>
+    </div></div>
+
+    <div class="job reveal"><div class="card">
+      <h3>上海小牛互娱 <span class="role">客户端主程</span></h3>
+      <div class="meta">2020.08 — 2022.07</div>
+      <ul>
+        <li>主导多款产品研发：整理<mark>客户端开发书单</mark>并组织内部技术培训；制定研发规范、建立高效流程，缩短"创意 → 工程化落地"链路</li>
+        <li>全项目客户端疑难问题定位与性能攻坚</li>
+      </ul>
+      <div class="blk"><h4>■ 欧美 SLG（竞品：万国觉醒）</h4><ul>
+        <li>ECS 思想的战斗系统；开放世界工具链：编辑器设计地图、地图数据导出、资源加载</li>
+        <li>视野分层设计：FOV / AOI 管理、资源 LOD；无极缩放系统（手势、视野移动、视野外剔除）</li>
+        <li>Addressable 资源管理 + ILRuntime 热更</li></ul></div>
+      <div class="blk"><h4>■ 3D 欧美策略（竞品：皇室战争）· 蔚蓝项目组</h4><ul>
+        <li>接手无人承接的客户端核心玩法，完成 Demo → 可上线版本（战斗配置、战斗 / 粒子 / 动画模块、资源加载）</li>
+        <li>战斗模块优化文档化，让同事可快速接手开发；数据结构、动态数据、多语言方案重构</li>
+        <li>CPU / GPU / 内存 / IO 四维性能优化</li></ul></div>
+      <div class="blk"><h4>■ 3D 二次元策略塔防卡牌 · 已上线《异尘达米拉》</h4><ul>
+        <li>核心战斗与玩法逻辑架构重构：<mark>逻辑 / 表现分离</mark>，逻辑层独立 DLL 封装；Mission 管关卡、Stage 管副本</li>
+        <li>配置数据整理优化；地图、寻路、AI、技能、刷怪功能测试体系完善</li></ul></div>
+    </div></div>
+
+    <div class="job reveal"><div class="card">
+      <h3>北京 7K7K <span class="role">客户端主程</span></h3>
+      <div class="meta">2015.11 — 2020.08 · 专注欧美 / 日本市场出海</div>
+      <ul>
+        <li>技术架构设计与框架搭建：基础框架 + UI 模板，让初中级前端即可完成 UI 功能编码</li>
+        <li>自研<mark>核心战斗编辑器</mark>，支持复合效果与 3D 战斗表现；Unity 扩展工具链按项目需求研发</li>
+        <li>深度参与世界观、子系统设计、剧情与题材方案；制定美术 / 特效制作规范；新人培训体系</li>
+      </ul>
+      <div class="blk"><h4>■ 五款产品并行</h4><ul>
+        <li><b>大唐修仙传（3D MMO）</b>：ToLua + FairyGUI，热更、战斗、场景地图、角色 / 相机控制、UI、事件、网络、状态同步、Shader 全栈架构</li>
+        <li><b>战姬收藏 1 / 2 代（日本古风 & 二次元放置卡牌）</b>：框架 + 战斗编辑器；参与战斗表现设计，自研 MotionBlur 像素采样、流光、轮廓线、卡通渲染</li>
+        <li><b>冒险王 3D（已上线 ARPG）· 项目负责人</b>：框架、战斗、AI、FSM、寻路、AssetBundle 热更</li>
+        <li><b>Gold Vegas Slots（3D 多人休闲）· 项目负责人</b>：MVC 逻辑 / UI 分离、游戏模板提效；<mark>留存率 10% → 30%</mark>，负责推广与运营数据分析</li></ul></div>
+    </div></div>
+
+    <div class="job reveal"><div class="card">
+      <h3>北京游来游趣 <span class="role">客户端主程</span></h3>
+      <div class="meta">2014.07 — 2015.11 · 联众 CTO 与技术总监创立</div>
+      <div class="blk"><h4>■ 多人在线社交游戏平台（手机 + 客厅 TV）</h4><ul>
+        <li>多摄像机（主 / 场景 / 特效）分层提升表现；客户端框架、AssetBundle 管理与加密、网络协议层</li>
+        <li>UIWidget 屏幕自适应；数据 / 界面分离设计大幅压缩开发周期；CameraPath 摄像机动画</li>
+        <li>PoolManager 对象池优化内存；Messenger 消息机制降低模块耦合</li></ul></div>
+      <div class="blk"><h4>■ 全民争霸（竞品：部落冲突）· 高级客户端开发</h4><ul>
+        <li>JSON 驱动的场景 UI 框架、战斗系统与网络协议</li>
+        <li><mark>JNI 外挂检测</mark>：主动结束外挂进程，保障公平性；抽象第三方渠道接入 + 代码生成器提效</li></ul></div>
+    </div></div>
+
+    <div class="job reveal"><div class="card">
+      <h3>北京联众 <span class="role v2">高级安全工程师</span></h3>
+      <div class="meta">2011.09 — 2014.07</div>
+      <ul>
+        <li><b>反外挂系统（C++ / 汇编）</b>：双进程保护，父进程启动驱动守护加密子进程，彻底解决外挂注入；内核层增加输入法注入防护</li>
+        <li>基于 Lua 源码自研反外挂脚本系统；Windbg + WRK 源码调试还原内核架构，成果落地为 Hook 防护、TLS 注入、进程与调试保护</li>
+        <li><b>源码安全审计</b>：挖出推币游戏与愤怒的渔夫客户端刷币漏洞，减少直接虚拟财产损失</li>
+        <li>开发 IIS 插件增加定制功能（厂商报价 10 万）；制定安全编码规范与内训，团队获公司"优秀团队"奖</li>
+        <li>内部调岗期间用 Cocos2d-x 参与《愤怒的渔夫》《斗地主》研发，打通完整上线流程</li></ul>
+    </div></div>
+
+    <div class="job reveal"><div class="card">
+      <h3>微软中国 MMPC <span class="role v2">安全工程师</span></h3>
+      <div class="meta">2008.08 — 2011.09 · 中国区反病毒应急响应</div>
+      <ul>
+        <li>IDA 反汇编逆向样本，还原 C / C++ / MFC / Delphi / VB 源码逻辑，编写高级特征码提升中国区病毒检测率</li>
+        <li>OllyDbg 动态调试 + Windbg 虚拟机内核调试；协助引擎组解决感染型病毒 PE 修复后无法执行的疑难问题</li>
+        <li>在 MMPC Blog 发表技术文章（如 <i>Bohu Takes Aim at the Cloud</i>），参与微软全球部门会议并培训新成员</li></ul>
+    </div></div>
+
+  </div>
+</section>
+
+<!-- PRJ -->
+<section id="prj" class="wrap">
+  <div class="sec-title reveal"><span class="sec-num">03</span><h2>代表性<em>项目</em></h2></div>
+  <div class="sec-sub reveal">跨 3D MMO、SLG、卡牌塔防、音乐元宇宙、休闲出海、反病毒引擎六类形态，全部走完"框架 → 玩法 → 上线 → 调优"闭环。</div>
+  <div class="rule reveal"></div>
+  <div class="prj">
+    <div class="pj reveal"><div class="co">上海游牛科技 · 女性向</div><h4>随玩随下热更架构</h4>
+      <p>整包 2G 的海量资源拆分为 50M 首包 + 动态下载，配合技能系统与 WebGL 端适配，兼顾小包投放与内容体量。</p>
+      <div class="kw"><i>热更</i><i>包体治理</i><i>WebGL</i></div></div>
+    <div class="pj reveal"><div class="co">上海游牛科技 · 音乐 / 元宇宙</div><h4>捏脸换装 + UE Shader 移植</h4>
+      <p>角色渲染 PBR 框架统一管线，把 UE 侧效果移植到 Unity；动态调整性能系统按机型自适应。</p>
+      <div class="kw"><i>PBR</i><i>Shader 移植</i><i>角色渲染</i></div></div>
+    <div class="pj reveal"><div class="co">小牛互娱 · 蔚蓝</div><h4>皇室战争 Like 救火重构</h4>
+      <p>接手无人承接的客户端核心玩法，完成战斗 / 粒子 / 动画模块重构，Demo 推进到可上线版本并沉淀文档。</p>
+      <div class="kw"><i>架构重构</i><i>Demo→上线</i><i>性能优化</i></div></div>
+    <div class="pj reveal"><div class="co">小牛互娱 · 光轴（已上线）</div><h4>《异尘达米拉》战斗重构</h4>
+      <p>逻辑 / 表现分离，逻辑层独立 DLL 封装；Mission + Stage 双层关卡管理，寻路、AI、技能、刷怪测试体系齐备。</p>
+      <div class="kw"><i>3D 策略卡牌</i><i>DLL 隔离</i><i>已上线</i></div></div>
+    <div class="pj reveal"><div class="co">小牛互娱 · 开放世界</div><h4>无极缩放 + FOV/AOI 视野分层</h4>
+      <p>ECS 战斗配合编辑器造图、数据导出、LOD 与视野外剔除，手势无极缩放下仍保持帧率稳定。</p>
+      <div class="kw"><i>ECS</i><i>AOI</i><i>LOD</i><i>地形编辑器</i></div></div>
+    <div class="pj reveal"><div class="co">7K7K · 出海</div><h4>自研核心战斗编辑器</h4>
+      <p>可视化拼装复合战斗效果，支撑 3D MMO 与两类放置卡牌的表现产能，美术策划可自助产出。</p>
+      <div class="kw"><i>Editor 工具</i><i>产能提升</i><i>流程规范</i></div></div>
+    <div class="pj reveal"><div class="co">7K7K · 项目负责人</div><h4>Gold Vegas Slots</h4>
+      <p>MVC 逻辑 UI 分离 + 游戏模板化研发；上线后负责推广与数据分析，留存从 10% 提升到 30%。</p>
+      <div class="kw"><i>留存 ×3</i><i>数据运营</i><i>多人在线</i></div></div>
+    <div class="pj reveal"><div class="co">联众 · 安全</div><h4>双进程 + 驱动级反外挂</h4>
+      <p>父进程拉起驱动守护加密子进程，封死注入路径；内核层再补输入法注入防护，Lua 自研脚本热更新防护策略。</p>
+      <div class="kw"><i>Ring0</i><i>驱动</i><i>反注入</i></div></div>
+    <div class="pj reveal"><div class="co">微软 MMPC</div><h4>中国区病毒应急响应</h4>
+      <p>逆向样本提取高级特征码，直接提升微软杀毒软件在中国区的检测率，成果沉淀为 Blog 与全球团队分享。</p>
+      <div class="kw"><i>IDA</i><i>特征码</i><i>PE 修复</i></div></div>
+  </div>
+</section>
+
+<!-- HIGHLIGHT -->
+<section id="hl" class="wrap">
+  <div class="sec-title reveal"><span class="sec-num">04</span><h2>关键<em>战绩</em></h2></div>
+  <div class="rule reveal"></div>
+  <div class="hl">
+    <div class="hlc reveal"><span class="ic">#GROWTH</span><div class="big" data-n="30" data-s="%">0</div><h4>留存率 10% → 30%</h4><p>Gold Vegas Slots 上线后以数据驱动迭代，带队优化产品体验与运营策略。</p></div>
+    <div class="hlc reveal"><span class="ic">#PACKAGE</span><div class="big" data-n="50" data-s="M">0</div><h4>2G 整包 → 50M 首包</h4><p>随玩随下热更方案，解决女性向大体量内容的买量转化与首屏流失。</p></div>
+    <div class="hlc reveal"><span class="ic">#SECURITY</span><div class="big" data-n="10" data-s="万">0</div><h4>IIS 插件定制（厂商报价 10 万）</h4><p>自研替代商业方案，并为联众挖出客户端刷币漏洞，直接止损。</p></div>
+    <div class="hlc reveal"><span class="ic">#DELIVERY</span><div class="big" data-n="3" data-s="款">0</div><h4>以项目负责人身份交付</h4><p>冒险王 3D、Gold Vegas Slots 等从框架到上线全流程兜底。</p></div>
+  </div>
+</section>
+
+<!-- MORE -->
+<section id="more" class="wrap">
+  <div class="sec-title reveal"><span class="sec-num">05</span><h2>教育 · 输出 · <em>连接</em></h2></div>
+  <div class="rule reveal"></div>
+  <div class="misc">
+    <div class="mc reveal"><h4>教育经历</h4>
+      <div class="edu"><div class="yr">2004 — 2008</div><div><b>佳木斯大学</b><small>包装工程 · 工学学士</small></div></div>
+      <div class="edu"><div class="yr">2009 — 2011</div><div><b>北大旁听</b><small>常去校园背单词，硬啃英语到能读外文文档</small></div></div>
+    </div>
+    <div class="mc reveal"><h4>技术输出</h4>
+      <ul>
+        <li>游戏蛮牛译馆：<a href="#" target="_blank">《Unity 制作塔防游戏》</a>、<a href="#" target="_blank">《Unity 中的 C# 内存管理》系列（一~三）</a>、<a href="#" target="_blank">Unity C# 内存与性能优化技巧</a></li>
+        <li>微软 MMPC Blog：<a href="#" target="_blank">Bohu Takes Aim at the Cloud</a></li>
+        <li>小牛互娱整理「客户端开发书单」，组织内部系列培训</li>
+        <li>GitHub：<a href="https://github.com/xJayLee" target="_blank">github.com/xJayLee</a> · 早期从 0 搭建 C++ 技能编辑器</li>
+      </ul>
+    </div>
+    <div class="mc reveal"><h4>联系方式</h4>
+      <ul>
+        <li>电话：<a href="tel:+8618010149293">(+86) 180 1014 9293</a></li>
+        <li>邮箱：<a href="mailto:35928252@qq.com">35928252@qq.com</a></li>
+        <li>基础信息：本科 / 汉族 / 户籍四川成都 / 1986-03-29（白羊座，技术宅）</li>
+        <li>工作理想：做技术研究与技术探索，顺便体验各种类型的游戏</li>
+        <li>软技能：沟通协作、乐于分享与探讨、抗压、动手能力强、逻辑清晰</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fname">LI JINGLI</div>
+  <p>Built with 17 年的踩坑经验 · 感谢阅读，期待一起把游戏做得更好玩</p>
+</footer>
+
+<script>
+/* ===== 粒子网络背景 ===== */
+(()=> {
+  const c=document.getElementById('bg'),x=c.getContext('2d');
+  let w,h,ps=[],mx=-999,my=-999;
+  function rs(){w=c.width=innerWidth;h=c.height=innerHeight;
+    const n=Math.min(90,Math.floor(w*h/16000));
+    ps=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,
+      vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.6,
+      c:Math.random()<.65?'0,240,255':(Math.random()<.5?'168,85,247':'255,46,136')}))}
+  addEventListener('resize',rs);rs();
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+  function loop(){
+    x.clearRect(0,0,w,h);
+    for(const p of ps){
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+      const dx=p.x-mx,dy=p.y-my,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<140){p.x+=dx/d*1.1;p.y+=dy/d*1.1}
+      x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);
+      x.fillStyle='rgba('+p.c+',.75)';x.fill();
+    }
+    for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){
+      const a=ps[i],b=ps[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
+      if(d<15000){x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);
+        x.strokeStyle='rgba(0,240,255,'+(.16*(1-d/15000))+')';x.lineWidth=.7;x.stroke()}
+    }
+    requestAnimationFrame(loop)
+  }loop()
+})();
+
+/* ===== 打字机 ===== */
+(()=> {
+  const t=['C++ / C# / Lua —— 17 年','客户端主程 · 战斗系统 · 热更架构','Windows 内核 / 反外挂 / 逆向','Unity · UE Shader · 开放世界','把 Demo 做成能上线的产品'];
+  let i=0,j=0,del=false,el=document.getElementById('typed');
+  setInterval(()=>{const s=t[i];
+    if(!del){j++;if(j>s.length){del=true;setTimeout(()=>{},0);return}}
+    else{j--;if(j===0){del=false;i=(i+1)%t.length}}
+    el.textContent=s.slice(0,j)},del?28:55)
+})();
+
+/* ===== 数字滚动 ===== */
+function countUp(el){
+  const t=+el.dataset.n,s=el.dataset.s||'',d=1500,st=performance.now();
+  function f(now){let k=Math.min(1,(now-st)/d);k=1-(1-k) ** 3;
+    el.textContent=Math.round(t*k)+s;if(k<1)requestAnimationFrame(f)}
+  requestAnimationFrame(f)
+}
+
+/* ===== 进度条 + reveal + 雷达 ===== */
+const io=new IntersectionObserver(es=>{es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');
+    e.target.querySelectorAll?e.target.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%'):0;
+    e.target.classList.contains('stat')||e.target.querySelector('.n')?e.target.querySelectorAll('.n').forEach(countUp):0;
+    io.unobserve(e.target)}
+})},{threshold:.18});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* 首屏 stats 立即滚 */
+setTimeout(()=>document.querySelectorAll('.hero .stat .n').forEach(countUp),600);
+
+/* 雷达图 */
+(()=> {
+  const cv=document.getElementById('radar'),g=cv.getContext('2d');
+  const W=cv.width,H=cv.height,cx=W/2,cy=H/2+6,R=Math.min(W,H)/2-90;
+  const data=[['客户端架构',.96],['热更/性能',.94],['工具链',.92],['底层安全',.88],['渲染Shader',.85],['语言栈',.90],['工程/协作',.93]];
+  const N=data.length,gr=[];
+  for(let s=1;s<=5;s++){gr.push(s);}
+  let anim=0;
+  function draw(){
+    g.clearRect(0,0,W,H);
+    for(let s=1;s<=5;s++){g.beginPath();
+      for(let i=0;i<N;i++){const a=-Math.PI/2+i*2*Math.PI/N,r=R*s/5;
+        i?g.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a)):g.moveTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}
+      g.closePath();g.strokeStyle=s===5?'rgba(0,240,255,.45)':'rgba(0,240,255,.14)';g.stroke()}
+    for(let i=0;i<N;i++){const a=-Math.PI/2+i*2*Math.PI/N;
+      g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a));
+      g.strokeStyle='rgba(0,240,255,.12)';g.stroke()}
+    g.beginPath();
+    data.forEach((d,i)=>{const a=-Math.PI/2+i*2*Math.PI/N,r=R*d[1]*anim;
+      i?g.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a)):g.moveTo(cx+r*Math.cos(a),cy+r*Math.sin(a))});
+    g.closePath();
+    const rg=g.createRadialGradient(cx,cy,0,cx,cy,R);
+    rg.addColorStop(0,'rgba(0,240,255,.5)');rg.addColorStop(1,'rgba(168,85,247,.18)');
+    g.fillStyle=rg;g.fill();
+    g.strokeStyle='#00f0ff';g.lineWidth=2;g.shadowColor='#00f0ff';g.shadowBlur=18;g.stroke();g.shadowBlur=0;
+    data.forEach((d,i)=>{const a=-Math.PI/2+i*2*Math.PI/N,r=R*d[1]*anim;
+      const px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);
+      g.beginPath();g.arc(px,py,3.6,0,6.3);g.fillStyle='#fff';g.fill();
+      g.beginPath();g.arc(px,py,8,0,6.3);g.strokeStyle='rgba(0,240,255,.5)';g.stroke();
+      const lx=cx+(R+34)*Math.cos(a),ly=cy+(R+34)*Math.sin(a);
+      g.font='600 13px -apple-system,PingFang SC,Microsoft YaHei,sans-serif';
+      g.textAlign=Math.abs(Math.cos(a))<.2?'center':(Math.cos(a)>0?'left':'right');
+      g.textBaseline=Math.abs(Math.sin(a))<.2?'middle':(Math.sin(a)>0?'top':'bottom');
+      g.fillStyle='#e6edf7';g.fillText(d[0],lx,ly);
+      g.font='11px monospace';g.fillStyle='#00f0ff';
+      g.fillText(Math.round(d[1]*100),lx,ly+(Math.sin(a)>0?16:-16))});
+  }
+  let on=false;
+  new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!on){
+    on=true;const st=performance.now();
+    (function f(n){anim=Math.min(1,(n-st)/1400);anim=1-(1-anim) ** 3;draw();
+      if(anim<1)requestAnimationFrame(f)})(performance.now())}})},
+    {threshold:.4}).observe(cv);
+  draw()
+})();
+
+/* ===== 导航进度 + 高亮 ===== */
+const pr=document.getElementById('prog'),links=[...document.querySelectorAll('.nav-links a')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  pr.style.width=(scrollY/h*100)+'%';
+  let cur='';
+  document.querySelectorAll('section,header').forEach(s=>{
+    if(s.getBoundingClientRect().top<=120)cur=s.id});
+  links.forEach(a=>a.style.color=a.getAttribute('href')==='#'+cur?'#00f0ff':'')
+})
+</script>
+</body>
+</html>
