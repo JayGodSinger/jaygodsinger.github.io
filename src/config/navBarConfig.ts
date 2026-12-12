@@ -38,9 +38,9 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		icon: "mingcute:video-ai-line",
 	});
 
-	// 免费教程（合集入口）
+	// 入门教程（合集入口）
 	links.push({
-		name: "免费教程",
+		name: "入门教程",
 		url: "/archive/",
 		icon: "mingcute:book-2-ai-line",
 		children: [

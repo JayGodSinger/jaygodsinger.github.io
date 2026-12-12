@@ -71,7 +71,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 				"用 AI 做出你的第一首歌",
 				"用 AI 剪出你的第一部短剧",
 				"用 AI 写出你的第一个小应用",
-				"免费教程 · 从 0 到发布",
+				"入门教程 · 从 0 到发布",
 			],
 			// 主页横幅副标题字体大小
 			subtitleSize: "1.5rem",

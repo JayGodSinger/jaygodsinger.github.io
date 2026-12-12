@@ -6,7 +6,7 @@ export const announcementConfig: AnnouncementConfig = {
 
 	// 公告内容
 	content:
-		"60 首歌曲原创作者｜免费拆解 AI 音乐 / AI 短剧 / AI 应用的完整做法，「免费教程」领《AI 创作入门资料》",
+		"60 首歌曲原创作者｜免费拆解 AI 音乐 / AI 短剧 / AI 应用的完整做法，「入门教程」领《AI 创作入门资料》",
 
 	// 是否允许用户关闭公告
 	closable: true,
