@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>太阳系天体运行模拟</title>
+    <style>
+        body { 
+            margin: 0;
+            overflow: hidden;
+            background: #000;
+        }
+        canvas {
+            cursor: grab;
+        }
+        canvas:active {
+            cursor: grabbing;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="solarCanvas"></canvas>
+
+    <script>
+        const canvas = document.getElementById('solarCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // 自适应窗口尺寸
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // 天体数据（包含实际比例简化参数）
+        const celestialBodies = [
+            { // 太阳
+                name: '太阳',
+                radius: 40,
+                orbit: 0,
+                speed: 0,
+                color: '#FFD700',
+                satellites: []
+            },
+            { // 水星
+                name: '水星',
+                radius: 8,
+                orbit: 80,
+                speed: 0.5,
+                color: '#A0522D',
+                satellites: []
+            },
+            { // 金星
+                name: '金星',
+                radius: 12,
+                orbit: 120,
+                speed: 0.3,
+                color: '#DEB887',
+                satellites: []
+            },
+            { // 地球系统
+                name: '地球',
+                radius: 14,
+                orbit: 180,
+                speed: 0.2,
+                color: '#4169E1',
+                satellites: [{
+                    name: '月球',
+                    radius: 4,
+                    orbit: 30,
+                    speed: 1.5,
+                    color: '#CCCCCC'
+                }]
+            },
+            { // 火星
+                name: '火星',
+                radius: 10,
+                orbit: 240,
+                speed: 0.15,
+                color: '#CD5C5C',
+                satellites: []
+            }
+        ];
+
+        // 初始化天体角度
+        celestialBodies.forEach(body => {
+            body.angle = Math.random() * Math.PI * 2;
+            if(body.satellites) {
+                body.satellites.forEach(sat => sat.angle = Math.random() * Math.PI * 2);
+            }
+        });
+
+        // 创建渐变效果
+        function createGradient(x, y, radius, color) {
+            const gradient = ctx.createRadialGradient(
+                x, y, radius * 0.2, 
+                x, y, radius * 1.5
+            );
+            gradient.addColorStop(0, color);
+            gradient.addColorStop(1, 'rgba(255,255,255,0.1)');
+            return gradient;
+        }
+
+        // 绘制函数
+        function draw() {
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            const centerX = canvas.width/2;
+            const centerY = canvas.height/2;
+
+            // 绘制太阳
+            const sun = celestialBodies[0];
+            const sunGradient = createGradient(centerX, centerY, sun.radius, sun.color);
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, sun.radius, 0, Math.PI*2);
+            ctx.fillStyle = sunGradient;
+            ctx.fill();
+
+            // 绘制天体系统
+            celestialBodies.slice(1).forEach(body => {
+                // 更新行星角度
+                body.angle += body.speed * 0.05;
+                
+                // 行星位置
+                const planetX = centerX + body.orbit * Math.cos(body.angle);
+                const planetY = centerY + body.orbit * Math.sin(body.angle);
+                
+                // 绘制轨道
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, body.orbit, 0, Math.PI*2);
+                ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+                ctx.stroke();
+                
+                // 绘制行星
+                const planetGradient = createGradient(planetX, planetY, body.radius, body.color);
+                ctx.beginPath();
+                ctx.arc(planetX, planetY, body.radius, 0, Math.PI*2);
+                ctx.fillStyle = planetGradient;
+                ctx.fill();
+
+                // 绘制卫星系统
+                body.satellites.forEach(sat => {
+                    sat.angle += sat.speed * 0.05;
+                    const satX = planetX + sat.orbit * Math.cos(sat.angle);
+                    const satY = planetY + sat.orbit * Math.sin(sat.angle);
+                    
+                    // 卫星轨道
+                    ctx.beginPath();
+                    ctx.arc(planetX, planetY, sat.orbit, 0, Math.PI*2);
+                    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+                    ctx.stroke();
+                    
+                    // 绘制卫星
+                    ctx.beginPath();
+                    ctx.arc(satX, satY, sat.radius, 0, Math.PI*2);
+                    ctx.fillStyle = sat.color;
+                    ctx.fill();
+                });
+
+                // 显示天体名称
+                ctx.fillStyle = '#FFF';
+                ctx.font = '12px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(body.name, planetX, planetY + body.radius + 15);
+            });
+
+            requestAnimationFrame(draw);
+        }
+
+        // 启动动画
+        draw();
+    </script>
+</body>
+</html>

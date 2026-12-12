@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知识博主从 0 到 1 完全教程 · 搭建 · 内容 · 推广 · 运营</title>
+<style>
+:root{
+  --bg:#0f1216; --bg2:#161b22; --card:#1a2029; --line:#2a323d;
+  --txt:#e6edf3; --sub:#9aa7b6; --brand:#5ee0a0; --brand2:#3b82f6;
+  --warn:#f5b301; --code:#0b0e12; --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+  background:linear-gradient(180deg,#0f1216,#12171e);color:var(--txt);line-height:1.75;font-size:16px}
+a{color:var(--brand);text-decoration:none}
+.wrap{display:flex;max-width:1280px;margin:0 auto;gap:28px;padding:0 20px}
+/* Sidebar */
+aside{width:270px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;padding:26px 8px 40px 0}
+aside h4{color:var(--sub);font-size:13px;letter-spacing:1px;margin:22px 0 8px;text-transform:uppercase}
+aside .logo{font-size:19px;font-weight:800;color:var(--txt);margin-bottom:4px}
+aside .logo span{color:var(--brand)}
+aside .toc a{display:block;color:var(--sub);padding:6px 12px;border-radius:8px;font-size:14px;border-left:2px solid transparent}
+aside .toc a:hover{background:var(--bg2);color:var(--txt)}
+aside .toc a.sub{padding-left:26px;font-size:13px}
+/* Main */
+main{flex:1;min-width:0;padding:40px 0 90px}
+.hero{background:radial-gradient(1200px 300px at 20% 0,rgba(94,224,160,.15),transparent),var(--card);
+  border:1px solid var(--line);border-radius:20px;padding:44px 40px;margin-bottom:36px}
+.hero h1{font-size:36px;margin:0 0 14px;line-height:1.25}
+.hero p{color:var(--sub);font-size:17px;margin:0 0 8px;max-width:760px}
+.hero .badges{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.badge{background:var(--bg2);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:13px;color:var(--sub)}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px 34px;margin-bottom:26px}
+section h2{font-size:26px;margin:0 0 6px;padding-top:6px}
+section h2 .num{color:var(--brand);font-weight:800;margin-right:10px}
+.lead{color:var(--sub);margin:0 0 22px;font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:16px}
+h3{font-size:19px;margin:30px 0 10px}
+h4{font-size:16px;margin:20px 0 8px;color:var(--txt)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:6px 0}
+code{background:#0b0e12;color:#7ee787;padding:2px 7px;border-radius:6px;font-size:13px;
+  font-family:"SF Mono",Consolas,Monaco,monospace;border:1px solid var(--line)}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;
+  font-size:13px;line-height:1.6}
+pre code{background:none;border:none;padding:0;color:#c9d3df}
+.tip,.warn,.key{border-radius:10px;padding:14px 18px;margin:16px 0;font-size:14.5px}
+.tip{background:rgba(94,224,160,.1);border-left:3px solid var(--brand)}
+.warn{background:rgba(245,179,1,.1);border-left:3px solid var(--warn)}
+.key{background:rgba(59,130,246,.1);border-left:3px solid var(--brand2)}
+.tip b,.warn b,.key b{display:block;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--bg2);color:var(--txt)}
+td{color:var(--sub)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding:12px 12px 12px 52px;margin:10px 0;
+  background:var(--bg2);border:1px solid var(--line);border-radius:10px}
+.steps>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;
+  background:var(--brand);color:#04130b;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.mini{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:16px}
+.mini h5{margin:0 0 6px;font-size:15px;color:var(--brand)}
+.mini p{margin:0;font-size:13.5px;color:var(--sub)}
+footer{color:var(--sub);text-align:center;padding:30px;font-size:13px}
+.back{float:right;font-size:13px;color:var(--sub)}
+@media(max-width:960px){aside{display:none}.wrap{padding:0 14px}main{padding:20px 0}.hero{padding:28px 22px}.hero h1{font-size:27px}section{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div class="logo">知识博主<span>.</span>从0到1</div>
+  <div style="color:var(--sub);font-size:13px">搭建 · 内容 · 推广 · 运营</div>
+  <div class="toc">
+    <h4>目录</h4>
+    <a href="#intro">序：这门课怎么学</a>
+    <a href="#c0">第0篇 定位：先想清楚再动手</a>
+    <a href="#c1">第1篇 搭建：拥有自己的博客</a>
+    <a href="#c2">第2篇 内容：选题与写作</a>
+    <a href="#c3">第3篇 SEO：被搜索引擎找到</a>
+    <a href="#c4">第4篇 推广：多渠道分发</a>
+    <a href="#c5">第5篇 运营：留存与变现</a>
+    <a href="#c6">附录：30天行动表</a>
+  </div>
+</aside>
+
+<main>
+  <div class="hero">
+    <h1>知识博主从 0 到 1 完全教程</h1>
+    <p>一套写给纯小白的实操手册：从「什么是知识博客」到「搭站、写内容、做搜索、搞推广、谈变现」，一步步照着做就能上线并跑起来。</p>
+    <p style="font-size:14px">全系列共 6 篇 + 1 附录，建议按顺序阅读，也可按目录跳到需要的部分。</p>
+    <div class="badges">
+      <span class="badge">🎯 零基础可上手</span>
+      <span class="badge">🛠 基于 Firefly / Astro</span>
+      <span class="badge">📈 含推广运营</span>
+      <span class="badge">⏱ 30 天可跑通</span>
+    </div>
+  </div>
+
+  <section id="intro">
+    <h2>序：这门课怎么学</h2>
+    <p class="lead">别追求一次学完，先把博客搭上线，再边做边学。</p>
+    <p>做知识博客的本质是三件事，本教程就围绕它们展开：</p>
+    <div class="grid">
+      <div class="mini"><h5>① 有地方写</h5><p>搭一个属于自己的博客（第1篇）</p></div>
+      <div class="mini"><h5>② 写得出东西</h5><p>持续产出有价值的內容（第2篇）</p></div>
+      <div class="mini"><h5>③ 有人来看</h5><p>靠搜索+分发带来流量（第3、4篇）</p></div>
+    </div>
+    <div class="key"><b>学习建议</b>第 0、1 篇一天搞定（把站搭起来）；第 2 篇是长期基本功；第 3、4、5 篇在博客上线后边运营边实践。附录有一张 30 天行动表，照着打钩即可。</div>
+  </section>
+
+  <section id="c0">
+    <span class="back"><a href="#intro">↑</a></span>
+    <h2><span class="num">00</span>定位：先想清楚再动手</h2>
+    <p class="lead">90% 的博客死于没定位——写了几篇就不知道写什么了。</p>
+
+    <h3>1. 什么是"知识博客"</h3>
+    <p>不是日记，不是搬运。知识博客是<b>你把一个领域的经验，整理成对别人有用的内容</b>。判断标准很简单：读者看完能不能"学会一件事"或"解决一个问题"。</p>
+
+    <h3>2. 三个问题定好位</h3>
+    <ul>
+      <li><b>写给谁？</b>（越具体越好）例：想用 AI 做音乐但完全零基础的上班族</li>
+      <li><b>写什么？</b>你能持续输出、且有人搜的垂直主题。例：AI 音乐 / AI 短剧 / AI 编程实操</li>
+      <li><b>凭什么信你？</b>你的差异点。例："我业余做了 60 首原创歌，全过程公开"</li>
+    </div>
+
+    <h3>3. 选一个"窄而深"的切口</h3>
+    <table>
+      <tr><th>❌ 太宽（难做起来）</th><th>✅ 够窄（容易起步）</th></tr>
+      <tr><td>科技博客</td><td>用 AI 工具做独立音乐实战</td></tr>
+      <tr><td>学习笔记</td><td>上班族业余做 AI 短剧的完整复盘</td></tr>
+      <tr><td>生活分享</td><td>零基础用 Cursor 做小工具</td></tr>
+    </table>
+    <div class="tip"><b>一句话定位公式</b>我帮【某类人】通过【某方法】达成【某个结果】。写出来贴在博客首页。</div>
+  </section>
+
+  <section id="c1">
+    <span class="back"><a="#intro">↑</a></span>
+    <h2><span class="num">01</span>搭建：拥有自己的博客</h2>
+    <p class="lead">推荐方案：Firefly（Astro 主题）+ GitHub Pages，免费、美观、SEO 友好。</p>
+
+    <h3>方案对比（小白怎么选）</h3>
+    <table>
+      <tr><th>方案</th><th>难度</th><th>费用</th><th>适合</th></tr>
+      <tr><td>Firefly / Astro + GitHub Pages</td><td>中</td><td>免费</td><td>想做长期品牌、会被搜到（推荐）</td></tr>
+      <tr><td>WordPress</td><td>中</td><td>需服务器</td><td>想要后台可视化、插件多</td></tr>
+      <tr><td>语雀 / Notion 公开页</td><td>低</td><td>免费</td><td>只想快速记笔记、不介意域名</td></tr>
+    </table>
+
+    <h3>环境准备（只需一次）</h3>
+    <ol class="steps">
+      <li>安装 <b>Node.js ≥ 22</b>（nodejs.org 下载 LTS 版）</li>
+      <li>安装 <b>pnpm</b>：命令行运行 <code>npm install -g pnpm</code></li>
+      <li>注册 <b>GitHub</b> 账号（用来存代码 + 免费托管）</li>
+      <li>装一个代码编辑器：<b>VS Code</b></li>
+    </ol>
+
+    <h3>用 Firefly 建站（5 步上线）</h3>
+    <ol class="steps">
+      <li><b>Fork 模板</b>：打开 <code>github.com/CuteLeaf/Firefly</code>，点右上角 Fork 到自己账号</li>
+      <li><b>克隆到本地</b>：<code>git clone https://github.com/你的用户名/Firefly.git</code></li>
+      <li><b>装依赖</b>：进入目录运行 <code>pnpm install</code></li>
+      <li><b>改配置</b>：编辑 <code>src/config/</code> 下的文件（站点名、作者、导航、评论）</li>
+      <li><b>本地预览</b>：<code>pnpm dev</code>，浏览器打开 <code>localhost:4321</code></li>
+    </ol>
+
+    <h4>关键配置文件速查</h4>
+    <table>
+      <tr><th>文件</th><th>改什么</th></tr>
+      <tr><td><code>siteConfig.ts</code></td><td>站点标题、语言、URL</td></tr>
+      <tr><td><code>profileConfig.ts</code></td><td>头像、简介、社交链接</td></tr>
+      <tr><td><code>navBarConfig.ts</code></td><td>顶部导航菜单</td></tr>
+      <tr><td><code>commentConfig.ts</code></td><td>评论系统（推荐 Giscus）</td></tr>
+      <tr><td><code>backgroundWallpaper.ts</code></td><td>背景/壁纸风格</td></tr>
+    </table>
+
+    <h3>部署上线（免费）</h3>
+    <p>最简单：把代码推到 GitHub，开启 <b>GitHub Pages</b>（仓库 Settings → Pages → Source 选 GitHub Actions）。几分钟后 <code>你的用户名.github.io</code> 就能访问。</p>
+    <div class="warn"><b>域名选择提醒</b>想要"知识博客"被搜到，用语义化域名更好，如 <code>aieduverse.github.io</code>（AI 教育）；个人 IP 作品用 <code>你的名字.github.io</code>。多个域名别放同样内容，会分散 SEO 权重，选一个主域，其余做跳转。</div>
+    <div class="tip"><b>上线前必做</b>① 接评论（Giscus）② 加网站统计（百度统计 / Google Analytics）③ 生成 sitemap 并提交到搜索引擎站长平台（见第3篇）</div>
+  </section>
+
+  <section id="c2">
+    <span class="back"><a href="#intro">↑</a></span>
+    <h2><span class="num">02</span>内容：选题与写作</h2>
+    <p class="lead">博客能不能活下来，全看内容。这是最需要长期投入的一环。</p>
+
+    <h3>选题：写什么才有人看</h3>
+    <p>好选题 = <b>有人搜</b> × <b>你能讲清楚</b>。三个找选题的方法：</p>
+    <ul>
+      <li><b>搜框联想</b>：在搜索引擎/小红书搜你的领域，看下拉联想词，那就是真实需求</li>
+      <li><b>自己的坑</b>：你踩过的坑、花过的钱、卡住的地方，都是好选题（别人正要踩）</li>
+      <li><b>问答平台</b>：知乎、Reddit 上高赞问题，用你的经验重新答一遍</li>
+    </ul>
+
+    <h3>写作结构：万能模板</h3>
+    <div class="key"><b>小白好上手的文章骨架</b>
+    ① 一句话说清这篇解决什么问题 → ② 为什么需要（痛点）→ ③ 具体步骤（配图/代码）→ ④ 常见坑 → ⑤ 总结 + 下一步</div>
+
+    <h3>建立内容栏目（让博客有体系）</h3>
+    <p>别东一篇西一篇，设 3-5 个固定栏目，读者才知道关注你能持续得到什么：</p>
+    <div class="grid">
+      <div class="mini"><h5>入门教程</h5><p>给纯小白的从零系列</p></div>
+      <div class="mini"><h5>实战复盘</h5><p>一个作品从0到完成的完整过程</p></div>
+      <div class="mini"><h5>工具测评</h5><p>花了多少钱、值不值</p></div>
+      <div class="mini"><h5>踩坑合集</h5><p>报错怎么解决</p></div>
+    </div>
+
+    <h3>写作小技巧</h3>
+    <ul>
+      <li><b>标题带关键词和数字</b>：《零基础用 AI 做歌：30 分钟出第一首》优于《我的 AI 尝试》</li>
+      <li><b>多用小标题、列表、加粗</b>：手机上更好读</li>
+      <li><b>先完成再完美</b>：初稿别改，先发出来，持续优化</li>
+      <li><b>每篇写 description</b>：既是 SEO 需要，也逼你想清楚主题</li>
+    </ul>
+    <div class="tip"><b>更新节奏</b>比"爆发"更重要的是"稳定"。每周 1-2 篇，坚持 3 个月，胜过一周 7 篇然后断更。用 <code>pnpm new-post 文件名</code> 快速开新篇。</div>
+  </section>
+
+  <section id="c3">
+    <span class="back"><a href="#intro">↑</a></span>
+    <h2><span class="num">03</span>SEO：被搜索引擎找到</h2>
+    <p class="lead">SEO 是知识博客最重要、最持久的免费流量来源。</p>
+
+    <h3>为什么 SEO 对知识博客最重要</h3>
+    <p>别人搜问题时你的文章排在前面，流量会<b>自动、持续</b>地来——不像社交平台，发完就没了。这是知识博客的核心红利。</p>
+
+    <h3>新手必做的 6 件事</h3>
+    <ol class="steps">
+      <li><b>每篇聚焦一个关键词</b>：一篇只打一个主问题（如"AI 生成音乐教程"）</li>
+      <li><b>标题/H1/首段都出现关键词</b>：让搜索引擎知道你在讲什么</li>
+      <li><b>写好 meta description</b>：Firefly 文章 frontmatter 里的 <code>description</code></li>
+      <li><b>图片加 alt 说明</b>：既无障碍也利于图片搜索</li>
+      <li><b>做好内链</b>：新文章链接到旧文章，形成主题网络</li>
+      <li><b>提交 sitemap</b>：见下方</li>
+    </ol>
+
+    <h3>提交搜索引擎（关键一步）</h3>
+    <ol class="steps">
+      <li>注册 <b>百度搜索资源平台</b> / <b>Google Search Console</b></li>
+      <li>验证你的域名所有权</li>
+      <li>提交站点地图：<code>你的域名/sitemap.xml</code></li>
+      <li>等待收录（几天到几周），定期看"哪些词带来了流量"</li>
+    </ol>
+    <div class="warn"><b>耐心</b>SEO 是长跑，通常 1-3 个月才见效。前期靠第4篇的分发导流，等 SEO 起来后就进入正循环。</div>
+  </section>
+
+  <section id="c4">
+    <span class="back"><a href="#intro">↑</a></span>
+    <h2><span class="num">04</span>推广：多渠道分发</h2>
+    <p class="lead">酒香也怕巷子深。SEO 起效前，靠主动分发把人带回来。</p>
+
+    <h3>核心思路：一文多发</h3>
+    <p>一篇博客 = 一份原材料，拆成多个平台的版本，每个版本末尾导流回你的博客（沉淀私域、积累 SEO）。</p>
+
+    <table>
+      <tr><th>平台</th><th>发什么</th><th>导流方式</th></tr>
+      <tr><td>知乎</td><td>回答相关问题，专业长文</td><td>文末"完整教程见我博客"</td></tr>
+      <tr><td>掘金 / CSDN</td><td>技术教程全文</td><td>原文链接 + 专栏</td></tr>
+      <tr><td>小红书</td><td>图文卡片、成果展示</td><td>主页简介 + 评论引导</td></tr>
+      <tr><td>B站 / 视频号</td><td>操作录屏、复盘</td><td>简介区链接</td></tr>
+      <tr><td>公众号</td><td>精选深度文</td><td>菜单栏挂博客</td></tr>
+    </table>
+
+    <h3>用"钩子"把访客留下来</h3>
+    <p>流量来了要接住。准备一个免费资料/工具当诱饵，换取关注或加群：</p>
+    <div class="key"><b>例子</b>"关注领《AI 创作入门资料包》""进群领我整理的提示词模板"。这样一次性访客能变成长期读者。</div>
+
+    <h3>放大技巧</h3>
+    <ul>
+      <li><b>蹭热点</b>：新工具发布、行业事件，第一时间出解读</li>
+      <li><b>系列化</b>：做成"从0到1"连载，读者会追更</li>
+      <li><b>互推</b>：和同领域博主互相推荐</li>
+      <li><b>作品即广告</b>：你做出来的歌、短剧本身就是最好的引流素材</li>
+    </ul>
+  </section>
+
+  <section id="c5">
+    <span class="back"><a href="#intro">↑</a></span>
+    <h2><span class="num">05</span>运营：留存与变现</h2>
+    <p class="lead">有流量之后，怎么留住人、怎么把影响力变成收入。</p>
+
+    <h3>留住读者</h3>
+    <ul>
+      <li><b>邮件订阅 / RSS</b>：新文章自动通知老读者</li>
+      <li><b>社群</b>：把核心读者聚到微信群/Discord</li>
+      <li><b>固定栏目 + 更新预告</b>：培养阅读习惯</li>
+      <li><b>回复评论</b>：互动越多，粘性越强</li>
+    </ul>
+
+    <h3>数据看什么</h3>
+    <table>
+      <tr><th>指标</th><th>说明</th></tr>
+      <tr><td>访问量 / 来源</td><td>哪些平台、哪些词带来人</td></tr>
+      <tr><td>热门文章</td><td>读者真正关心什么，多做同类</td></tr>
+      <tr><td>停留 / 跳出</td><td>内容是否对得上标题</td></tr>
+    </table>
+
+    <h3>变现路径（有流量后再想）</h3>
+    <div class="grid">
+      <div class="mini"><h5>广告/联盟</h5><p>流量起来了靠展示或返佣</p></div>
+      <div class="mini"><h5>付费内容</h5><p>深度教程、模板、资料包</p></div>
+      <div class="mini"><h5>课程/咨询</h5><p>你的经验直接变现</p></div>
+      <div class="mini"><h5>接单/合作</h5><p>品牌方找上门</p></div>
+    </div>
+    <div class="tip"><b>心态</b>前 3-6 个月别想赚钱，专注"持续输出 + 涨精准读者"。信任积累够了，变现是水到渠成的事。</div>
+  </section>
+
+  <section id="c6">
+    <span class="back"><a href="#intro">↑</a></span>
+    <h2><span class="num">06</span>附录：30 天行动表</h2>
+    <p class="lead">照着打钩，一个月跑通从 0 到上线推广。</p>
+    <table>
+      <tr><th>时间</th><th>任务</th></tr>
+      <tr><td>第 1-2 天</td><td>定好定位（写给谁、写什么、凭什么信你）</td></tr>
+      <tr><td>第 3-4 天</td><td>Fork Firefly，装环境，本地跑起来</td></tr>
+      <tr><td>第 5 天</td><td>改配置、接评论、部署上线，绑定域名</td></tr>
+      <tr><td>第 6-7 天</td><td>写"关于我" + 第一篇"我是谁/这个博客讲什么"</td></tr>
+      <tr><td>第 8-14 天</td><td>产出 3-5 篇高质量教程，提交 sitemap</td></tr>
+      <tr><td>第 15-21 天</td><td>每篇拆成多平台版本，开始分发</td></tr>
+      <tr><td>第 22-28 天</td><td>做引流钩子，建社群/订阅</td></tr>
+      <tr><td>第 29-30 天</td><td>看数据，定下个月的选题和节奏</td></tr>
+    </table>
+    <div class="key"><b>记住三句话</b>先上线再优化 · 稳定更新胜过爆发 · 内容+分发+SEO 三管齐下。</div>
+  </section>
+
+  <footer>
+    知识博主从 0 到 1 完全教程 · 祝你的博客早日被看见 🌱
+  </footer>
+</main>
+</div>
+</body>
+</html>

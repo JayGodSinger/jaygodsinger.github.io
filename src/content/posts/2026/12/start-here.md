@@ -4,7 +4,7 @@ published: 2026-12-09
 description: "我是 Jay神，网易云 60 首原创作者。这个页面告诉你站里有什么、怎么从 0 做出第一个 AI 作品，以及怎么领免费资料。"
 image: "/assets/images/avatar.avif"
 tags: [新手必看, AI音乐, AI短剧, AI小应用]
-category: 免费教程
+category: 入门教程
 draft: false
 pinned: true
 comment: true
