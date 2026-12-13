@@ -55,4 +55,4 @@ AI 短剧现在火，但很多人卡在“工具太多不知道从哪下手”�
 
 这条 15 秒片段只是起点。完整工程（分镜模板、角色一致性参数、配音与成片工程）在课程里带做：
 
-→ [AI 短剧实战课](/projects/courses/ai-drama/) · [AI 短剧免费工具箱](/projects/ai-video/toolkit/) · [从这里开始](/posts/2026/12/start-here/)
+→ [AI 短剧实战课](/projects/courses/ai-drama/) · [AI 短剧免费工具箱](/projects/ai-video/toolkit/) · [从这里开始](/posts/start-here/)

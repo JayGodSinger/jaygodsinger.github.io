@@ -54,4 +54,4 @@ comment: true
 
 这篇是「AI音乐成果笔记」第 6 站。完整工程（逐段生成参数、废稿对比、封面/MV 与发布）在课程里拆解：
 
-→ [AI 音乐实战课](/projects/courses/ai-music/) · [免费工具箱](/projects/ai-music/toolkit/) · [从这里开始](/posts/2026/12/start-here/)
+→ [AI 音乐实战课](/projects/courses/ai-music/) · [免费工具箱](/projects/ai-music/toolkit/) · [从这里开始](/posts/start-here/)

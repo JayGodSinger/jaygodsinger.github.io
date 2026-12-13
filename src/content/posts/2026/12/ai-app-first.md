@@ -55,4 +55,4 @@ Vibe Coding：**第一天就有个能打开、能发给同学用的成品**，�
 
 第一篇成品做出来后，下一步是**部署上线、加本地存储、让它真正能给别人用**。完整路线在课程里拆解：
 
-→ [AI 小应用实战课](/projects/courses/ai-app/) · [AI 编程免费工具箱](/projects/ai-coding/toolkit/) · [从这里开始](/posts/2026/12/start-here/)
+→ [AI 小应用实战课](/projects/courses/ai-app/) · [AI 编程免费工具箱](/projects/ai-coding/toolkit/) · [从这里开始](/posts/start-here/)

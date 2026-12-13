@@ -123,7 +123,7 @@ public BaseResponse<List<BannerListResponse>> getBannerList() {
 
 ---
 
-**相关阅读**：[AI 编程免费工具箱](/projects/ai-coding/toolkit/) · [AI 后端实战课](/projects/ai-coding/server/java/) · [从这里开始](/posts/2026/12/start-here/)
+**相关阅读**：[AI 编程免费工具箱](/projects/ai-coding/toolkit/) · [AI 后端实战课](/projects/ai-coding/server/java/) · [从这里开始](/posts/start-here/)
 
 ---
 
