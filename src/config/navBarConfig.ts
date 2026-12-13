@@ -44,45 +44,44 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		url: "/archive/",
 		icon: "mingcute:book-2-ai-line",
 		children: [
-			// 免费工具箱（各课程的前置免费资源）
 			{
-				name: "免费工具箱",
+				name: "免费工具箱",	// 免费工具箱（收集相关工具的文章）
 				url: "/posts/toolkit/",
 				icon: "mingcute:construction-line",
 				children: [
 					{
 						name: "AI 音乐",
-						url: "/projects/ai-music/toolkit/",
+						url: "/posts/toolkit/ai-music/",
 						icon: "mingcute:music-2-ai-line",
 					},
 					{
 						name: "AI 短剧",
-						url: "/projects/ai-video/toolkit/",
+						url: "/posts/toolkit/ai-video/",
 						icon: "mingcute:video-ai-line",
 					},
 					{
 						name: "AI 绘图",
-						url: "/projects/ai-comfyui/toolkit/",
+						url: "/posts/toolkit/ai-art/",
 						icon: "mingcute:palette-line",
 					},
 					{
 						name: "AI 编程",
-						url: "/projects/ai-coding/toolkit/",
+						url: "/posts/toolkit/ai-coding/",
 						icon: "mingcute:code-line",
 					},
 					{
 						name: "AI 建站",
-						url: "/projects/ai-website/toolkit/",
+						url: "/posts/toolkit/ai-website/",
 						icon: "mingcute:globe-line",
 					},
 					{
 						name: "AI 3D",
-						url: "/projects/ai-3d/toolkit/",
+						url: "/posts/toolkit/ai-3d/",
 						icon: "mingcute:cube-3d-line",
 					},
 					{
 						name: "AI 游戏",
-						url: "/projects/ai-game/toolkit/",
+						url: "/posts/toolkit/ai-game/",
 						icon: "mingcute:game-1-line",
 					},
 				],
@@ -94,12 +93,6 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 				url: "/posts/start-here/",
 				icon: "mingcute:book-2-line",
 			},
-
-			// 友链
-			LinkPresets.Friends,
-
-			// 留言
-			LinkPresets.Guestbook,
 		],
 	});
 
@@ -128,6 +121,8 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 
 			// 留言
 			LinkPresets.Guestbook,
+			// 友链
+			LinkPresets.Friends,
 			// 哔哩哔哩追番
 			LinkPresets.Bilibili,
 
