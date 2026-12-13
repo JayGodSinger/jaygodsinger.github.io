@@ -45,7 +45,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		icon: "mingcute:book-2-ai-line",
 		children: [
 			{
-				name: "免费工具箱",	// 免费工具箱（收集相关工具的文章）
+				name: "免费工具箱", // 免费工具箱（收集相关工具的文章）
 				url: "/posts/toolkit/",
 				icon: "mingcute:construction-line",
 				children: [
@@ -142,10 +142,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		name: "更多",
 		url: "#",
 		icon: "mingcute:appstore-line",
-		children: [
-			LinkPresets.Archive,
-			LinkPresets.Tags,
-		],
+		children: [LinkPresets.Archive, LinkPresets.Tags],
 	});
 
 	// 自定义导航栏链接
