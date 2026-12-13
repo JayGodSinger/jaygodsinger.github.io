@@ -12,7 +12,7 @@ export const profileConfig: ProfileConfig = {
 	name: "Jay神 · 云歌手",
 
 	// 个人签名
-	bio: "上班族 | 用业余时间做 AI：60 首原创歌曲 · 从零搭的博客 · 在做的 AI 短剧。全过程公开——花了多少、卡在哪、怎么解决。",
+	bio: "用业余时间做 AI：60 首原创歌曲 · 从零搭的博客 · 在做的 AI 短剧。全过程公开——花了多少、卡在哪、怎么解决。",
 
 	// 链接配置
 	// 图标集：fa7-brands，fa7-regular，fa7-solid，material-symbols，simple-icons
