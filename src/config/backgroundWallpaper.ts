@@ -63,7 +63,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 			// 是否启用主页横幅文字
 			enable: true,
 			// 主页横幅主标题
-			title: "Jay神 · 云歌手",
+			title: "AI 教学网站 · 让天下没有难学的 AI",
 			// 主页横幅主标题字体大小
 			titleSize: "4rem",
 			// 主页横幅副标题
