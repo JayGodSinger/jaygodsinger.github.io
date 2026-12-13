@@ -47,7 +47,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 			// 免费工具箱（各课程的前置免费资源）
 			{
 				name: "免费工具箱",
-				url: "/projects/ai-music/toolkit/",
+				url: "/posts/toolkit/",
 				icon: "mingcute:construction-line",
 				children: [
 					{
@@ -150,8 +150,6 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		children: [
 			LinkPresets.Archive,
 			LinkPresets.Tags,
-			LinkPresets.Projects,
-			LinkPresets.Dynamic,
 		],
 	});
 
