@@ -1,5 +1,5 @@
 ---
-title: VirtualStudio 影视工坊
+title: MovieVideo 影视工坊
 published: 2026-12-13
 order: 2
 status: developing
@@ -13,7 +13,7 @@ link:
 
 ## 项目简介
 
-VirtualStudio 是一个 AI 影视创作项目，探索用 AI 完成短剧与音乐 MV 的全流程制作：剧本生成、角色一致性、分镜、配音配乐到成片剪辑与发布。
+MovieVideo 是一个 AI 影视创作项目，探索用 AI 完成短剧与音乐 MV 的全流程制作：剧本生成、角色一致性、分镜、配音配乐到成片剪辑与发布。
 
 ## 创作方向
 
