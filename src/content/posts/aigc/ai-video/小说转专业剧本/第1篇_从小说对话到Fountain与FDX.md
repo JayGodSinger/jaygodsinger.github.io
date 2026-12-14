@@ -1,3 +1,18 @@
+---
+title: "小说对话怎么变成剧本？先用 Fountain 写对，再导出 .fdx"
+published: 2026-12-14
+description: "面向新手的 3 篇实操系列第 1 篇：把小说对话改写成 Fountain 纯文本，再转成 Final Draft XML（.fdx），附可对照的示例文件。"
+image: "/assets/images/avatar.avif"
+tags: [新手必看, AIGC, AI视频, 剧本, Fountain, FDX]
+category: AI短剧
+series: "小说转专业剧本"
+seriesOrder: 1
+lang: "zh-CN"
+draft: false
+pinned: false
+comment: true
+---
+
 # 小说对话怎么变成剧本？先用 Fountain 写对，再导出 .fdx
 
 > 面向新手的 3 篇实操系列 · 第 1 篇  
@@ -40,7 +55,7 @@ Fountain 官方语法把日常剧本拆成六类核心元素。中文写作时�
 
 ### 一个最小可用示例
 
-```fountain
+```text
 .INT. 咖啡馆 - 夜
 
 雨点敲着窗。林穗把一张车票推到桌边。
@@ -84,7 +99,7 @@ Fountain 官方语法把日常剧本拆成六类核心元素。中文写作时�
 
 可改为：
 
-```fountain
+```text
 林穗拢了拢围巾，避开陈默的视线。
 ```
 
@@ -158,7 +173,7 @@ Fountain 官方语法把日常剧本拆成六类核心元素。中文写作时�
 
 ### 剧本版 Fountain
 
-```fountain
+```text
 .INT. 咖啡馆 - 夜
 
 窗外下着雨。林穗把车票放进包里。
