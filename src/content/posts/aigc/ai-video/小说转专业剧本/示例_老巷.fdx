@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<FinalDraft DocumentType="Script" Template="No" Version="1">
+  <TitlePage>
+    <Content>
+      <Paragraph Type="Title">
+        <Text>老巷</Text>
+      </Paragraph>
+      <Paragraph Type="Author">
+        <Text>示例作者</Text>
+      </Paragraph>
+    </Content>
+  </TitlePage>
+  <PageLayout Orientation="Portrait">
+    <Top Type="Standard" Alignment="Left" Left="0.5" Width="0" SpacesBefore="0" NumberOfLines="1" Lines=""/>
+    <Bottom Type="Standard" Alignment="Left" Left="1.0" Width="0" SpacesBefore="0" NumberOfLines="1" Lines=""/>
+    <Left Type="Standard" Alignment="Left" Left="1.0" Width="0" SpacesBefore="0" NumberOfLines="1" Lines=""/>
+    <Right Type="Standard" Alignment="Left" Left="1.0" Width="0" SpacesBefore="0" NumberOfLines="1" Lines=""/>
+    <Paper Type="Letter" Source="Auto" FeedDirection="Portrait" Width="8.5" Height="11"/>
+  </PageLayout>
+  <SmartQuotes/>
+  <NoteTags/>
+  <Content>
+    <Paragraph Type="Scene Heading">
+      <Text>INT. COFFEE &amp; BOOKS - 夜</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>雨点打在书店的玻璃上。巷口的灯闪了一下。</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>陈默</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>你真要走了？</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>林穗把包里的车票往深处塞了塞。</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>林穗</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>票已经买了。</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>陈默伸手按住林穗的包。</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>陈默</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>至少把今晚喝完。</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>林穗把车票拿出来，放在柜台上。</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>林穗</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>那明天的车，改签。</Text>
+    </Paragraph>
+    <Paragraph Type="Transition">
+      <Text>CUT TO:</Text>
+    </Paragraph>
+  </Content>
+</FinalDraft>
