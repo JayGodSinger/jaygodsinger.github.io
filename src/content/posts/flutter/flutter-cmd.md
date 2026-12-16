@@ -4,13 +4,32 @@ published: 2026-11-01
 draft: true
 ---
 
-## Flutter 命令
+# Flutter 命令
 
-### 环境要求
+## 环境要求
 
 - Flutter SDK 3.10+
 - Android Studio / Xcode
 - iOS 设备需要 macOS + Xcode
+
+## 源码相关
+
+### 更新依赖
+
+检查依赖是否有更新
+```bash
+flutter pub outdated
+```
+
+按 pubspec.yaml 的约束，尽量升级到兼容的最新版本
+```bash
+flutter pub upgrade
+```
+
+升级到**突破约束**的最新版（会改 pubspec.yaml）
+```bash
+flutter pub upgrade --major-versions
+```
 
 ### 安装依赖
 
@@ -18,11 +37,23 @@ draft: true
 flutter pub get
 ```
 
-### 运行
+### 格式化代码
+格式化所有 Dart 代码
 
 ```bash
-# 调试运行
-flutter run
+dart format -l 120 .
+```
+
+### 静态分析
+
+```bash
+flutter analyze
+```
+
+## 运行
+
+```bash
+flutter run     # 调试运行
 
 # 指定设备
 flutter run -d <device_id>
@@ -31,7 +62,7 @@ flutter run -d <device_id>
 # iOS/桌面端使用 localhost
 ```
 
-### 构建发布
+## 构建发布
 
 ```bash
 # Android APK
