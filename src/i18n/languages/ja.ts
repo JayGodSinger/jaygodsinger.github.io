@@ -103,6 +103,14 @@ export const ja: Translation = {
 	[Key.projectStatusDeveloping]: "開発中",
 	[Key.projectStatusPublished]: "公開済み",
 	[Key.projectStatusArchived]: "アーカイブ",
+
+	// コースページ
+	[Key.course]: "コース",
+	[Key.courseDescription]: "公開済みのコース資料です。随時更新中",
+	[Key.courseDetails]: "コースを見る",
+	[Key.courseBack]: "コース一覧へ戻る",
+	[Key.courseEmpty]: "公開済みのコースはまだありません",
+	[Key.courseSearch]: "コースを検索",
 	[Key.guestbook]: "ゲストブック",
 	[Key.guestbookDescription]:
 		"ここに足跡を残して、あなたの考えや提案を共有してください",

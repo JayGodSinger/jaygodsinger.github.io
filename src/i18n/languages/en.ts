@@ -104,6 +104,14 @@ export const en: Translation = {
 	[Key.projectStatusDeveloping]: "In Development",
 	[Key.projectStatusPublished]: "Published",
 	[Key.projectStatusArchived]: "Archived",
+
+	// Courses
+	[Key.course]: "Courses",
+	[Key.courseDescription]: "Committed course materials, continuously updated",
+	[Key.courseDetails]: "View course",
+	[Key.courseBack]: "Back to courses",
+	[Key.courseEmpty]: "No committed courses yet",
+	[Key.courseSearch]: "Search courses",
 	[Key.guestbook]: "Guestbook",
 	[Key.guestbookDescription]:
 		"Welcome to leave your mark here, share your thoughts and suggestions",

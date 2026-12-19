@@ -2,6 +2,28 @@ import { defineCollection } from "astro:content";
 import type { CollectionConfig } from "astro/content/config";
 import { glob } from "astro/loaders";
 import { type ZodType, z } from "astro/zod";
+import { execFileSync } from "node:child_process";
+
+// 课程目录里大部分资料只留在本地，只有提交到 git 的文件才对外发布。
+// 用 git ls-files 限定 glob 的匹配范围，避免把本地草稿/第三方文档生成页面。
+const COURSE_DIR = "src/content/course";
+function getCommittedCourseFiles(): string[] {
+	try {
+		const output = execFileSync("git", ["ls-files", "-z", "--", COURSE_DIR], {
+			encoding: "utf8",
+			stdio: ["ignore", "pipe", "ignore"],
+		});
+		return output
+			.split("\0")
+			.filter(Boolean)
+			.filter((file) => /\.(md|mdx)$/i.test(file))
+			.map((file) =>
+				file.replace(/\\/g, "/").replace(new RegExp(`^${COURSE_DIR}/`), ""),
+			);
+	} catch {
+		return [];
+	}
+}
 
 type PostData = {
 	title: string;
@@ -44,6 +66,19 @@ type ProjectLink = {
 type ProjectData = {
 	title: string;
 	published: Date;
+	draft: boolean;
+	order?: number;
+	description: string;
+	image: string;
+	tags: string[];
+	link: ProjectLink[];
+	status: string;
+	lang: string;
+};
+
+type CourseData = {
+	title: string;
+	published?: Date;
 	draft: boolean;
 	order?: number;
 	description: string;
@@ -130,14 +165,45 @@ const projectsCollection: ContentCollection<ProjectData> = defineCollection({
 	}),
 });
 
+const courseCollection: ContentCollection<CourseData> = defineCollection({
+	loader: glob({
+		pattern: getCommittedCourseFiles(),
+		base: `./${COURSE_DIR}`,
+	}),
+	schema: z.object({
+		// 课程资料可能没有完整 frontmatter，标题与日期在页面里回退为文件 ID / 不显示
+		title: z.string().optional().default(""),
+		published: z.date().optional(),
+		draft: z.boolean().optional().default(false),
+		order: z.number().optional(),
+		description: z.string().optional().default(""),
+		image: z.string().optional().default(""),
+		tags: z.array(z.string()).optional().default([]),
+		link: z
+			.array(
+				z.object({
+					label: z.string(),
+					icon: z.string().optional().default(""),
+					value: z.string(),
+				}),
+			)
+			.optional()
+			.default([]),
+		status: z.string().optional().default(""),
+		lang: z.string().optional().default(""),
+	}),
+});
+
 export const collections: {
 	dynamic: typeof dynamicCollection;
 	posts: typeof postsCollection;
 	spec: typeof specCollection;
 	projects: typeof projectsCollection;
+	course: typeof courseCollection;
 } = {
 	dynamic: dynamicCollection,
 	posts: postsCollection,
 	spec: specCollection,
 	projects: projectsCollection,
+	course: courseCollection,
 };

@@ -102,6 +102,14 @@ export const zh_TW: Translation = {
 	[Key.projectStatusDeveloping]: "開發中",
 	[Key.projectStatusPublished]: "已發佈",
 	[Key.projectStatusArchived]: "已封存",
+
+	// 課程頁
+	[Key.course]: "課程",
+	[Key.courseDescription]: "已提交的課程資料，持續更新中",
+	[Key.courseDetails]: "查看課程",
+	[Key.courseBack]: "返回課程列表",
+	[Key.courseEmpty]: "暫無已提交的課程",
+	[Key.courseSearch]: "搜尋課程",
 	[Key.guestbook]: "留言",
 	[Key.guestbookDescription]: "歡迎在這裡留下你的足跡，分享你的想法和建議",
 	[Key.untitled]: "無標題",

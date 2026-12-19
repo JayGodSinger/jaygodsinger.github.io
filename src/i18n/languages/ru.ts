@@ -104,6 +104,14 @@ export const ru: Translation = {
 	[Key.projectStatusDeveloping]: "В разработке",
 	[Key.projectStatusPublished]: "Опубликовано",
 	[Key.projectStatusArchived]: "В архиве",
+
+	// Страница курсов
+	[Key.course]: "Курсы",
+	[Key.courseDescription]: "Опубликованные материалы курсов, регулярно обновляются",
+	[Key.courseDetails]: "Открыть курс",
+	[Key.courseBack]: "К списку курсов",
+	[Key.courseEmpty]: "Опубликованных курсов пока нет",
+	[Key.courseSearch]: "Поиск курсов",
 	[Key.guestbook]: "Гостевая книга",
 	[Key.guestbookDescription]:
 		"Добро пожаловать, оставьте свой след здесь, поделитесь своими мыслями и предложениями",

@@ -102,6 +102,14 @@ export const zh_CN: Translation = {
 	[Key.projectStatusDeveloping]: "开发中",
 	[Key.projectStatusPublished]: "已发布",
 	[Key.projectStatusArchived]: "已归档",
+
+	// 课程页
+	[Key.course]: "课程",
+	[Key.courseDescription]: "已提交的课程资料，持续更新中",
+	[Key.courseDetails]: "查看课程",
+	[Key.courseBack]: "返回课程列表",
+	[Key.courseEmpty]: "暂无已提交的课程",
+	[Key.courseSearch]: "搜索课程",
 	[Key.guestbook]: "留言",
 	[Key.guestbookDescription]: "欢迎在这里留下你的足迹，分享你的想法和建议",
 	[Key.untitled]: "无标题",

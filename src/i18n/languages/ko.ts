@@ -103,6 +103,14 @@ export const ko: Translation = {
 	[Key.projectStatusDeveloping]: "개발 중",
 	[Key.projectStatusPublished]: "출시됨",
 	[Key.projectStatusArchived]: "보관됨",
+
+	// 강의 페이지
+	[Key.course]: "강의",
+	[Key.courseDescription]: "공개된 강의 자료입니다. 계속 업데이트됩니다",
+	[Key.courseDetails]: "강의 보기",
+	[Key.courseBack]: "강의 목록으로 돌아가기",
+	[Key.courseEmpty]: "아직 공개된 강의가 없습니다",
+	[Key.courseSearch]: "강의 검색",
 	[Key.guestbook]: "방명록",
 	[Key.guestbookDescription]:
 		"이곳에 흔적을 남기고 생각과 제안을 공유해 주세요",

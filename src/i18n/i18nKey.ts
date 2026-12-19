@@ -136,6 +136,14 @@ enum I18nKey {
 	projectStatusPublished = "projectStatusPublished",
 	projectStatusArchived = "projectStatusArchived",
 
+	// 课程页
+	course = "course",
+	courseDescription = "courseDescription",
+	courseDetails = "courseDetails",
+	courseBack = "courseBack",
+	courseEmpty = "courseEmpty",
+	courseSearch = "courseSearch",
+
 	// 番组计划筛选和状态文本
 	bangumiTitle = "bangumiTitle",
 	bangumiSubtitle = "bangumiSubtitle",

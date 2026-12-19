@@ -244,6 +244,9 @@ export default defineConfig({
 				if (pathname === "/dynamic/" && !siteConfig.pages.dynamic) {
 					return false;
 				}
+				if (pathname.startsWith("/course/") && !siteConfig.pages.course) {
+					return false;
+				}
 				if (pathname.startsWith("/gallery/") && !siteConfig.pages.gallery) {
 					return false;
 				}

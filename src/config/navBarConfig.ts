@@ -110,6 +110,9 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 			// 项目
 			LinkPresets.Projects,
 
+			// 课程（src/content/course 中已提交的文件）
+			LinkPresets.Course,
+
 			// 相册
 			LinkPresets.Gallery,
 
@@ -229,6 +232,12 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		url: "/projects/",
 		icon: "mingcute:rocket-line",
 		pageKey: "projects",
+	},
+	Course: {
+		name: "课程",
+		url: "/course/",
+		icon: "mingcute:book-3-line",
+		pageKey: "course",
 	},
 	Gallery: {
 		name: "相册",

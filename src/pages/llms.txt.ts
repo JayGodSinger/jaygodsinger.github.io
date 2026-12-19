@@ -46,6 +46,12 @@ const KEY_PAGES: KeyPage[] = [
 		pageKey: "projects",
 	},
 	{
+		labelKey: I18nKey.course,
+		path: "/course/",
+		descKey: I18nKey.courseDescription,
+		pageKey: "course",
+	},
+	{
 		labelKey: I18nKey.gallery,
 		path: "/gallery/",
 		descKey: I18nKey.galleryDescription,
