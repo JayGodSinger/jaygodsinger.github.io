@@ -1,9 +1,11 @@
 ---
 title: "美术方向：不写代码，专学 AI 美术（初级到专家）"
+published: 2026-12-20
 order: 120
 description: "零代码美术方向：AI 绘画（MJ/SD/ComfyUI）、3D 世界生成、程序化视觉、UI/UX 设计智能体，四阶段进阶。"
 tags: [课程, AI绘画, 美术, ComfyUI, 3D]
 status: "planning"
+image: "/assets/images/avatar.avif"
 lang: "zh-CN"
 ---
 
