@@ -38,6 +38,9 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		icon: "mingcute:video-ai-line",
 	});
 
+	// AI 工具导航（顶层直达）
+	links.push(LinkPresets.Nav);
+
 	// 入门教程（合集入口）
 	links.push({
 		name: "入门教程",

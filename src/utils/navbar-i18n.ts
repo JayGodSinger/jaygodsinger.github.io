@@ -28,6 +28,7 @@ const NAVBAR_DEFAULT_NAMES: Record<string, I18nKey> = {
 	课程: I18nKey.course,
 	相册: I18nKey.gallery,
 	书签导航: I18nKey.booknav,
+	AI工具导航: I18nKey.aiNav,
 	哔哩哔哩: I18nKey.bilibili,
 	番组计划: I18nKey.bangumi,
 	打赏: I18nKey.sponsor,
