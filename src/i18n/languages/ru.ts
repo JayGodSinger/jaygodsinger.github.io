@@ -114,7 +114,8 @@ export const ru: Translation = {
 
 	// Страница курсов
 	[Key.course]: "Курсы",
-	[Key.courseDescription]: "Опубликованные материалы курсов, регулярно обновляются",
+	[Key.courseDescription]:
+		"Опубликованные материалы курсов, регулярно обновляются",
 	[Key.courseDetails]: "Открыть курс",
 	[Key.courseBack]: "К списку курсов",
 	[Key.courseEmpty]: "Опубликованных курсов пока нет",

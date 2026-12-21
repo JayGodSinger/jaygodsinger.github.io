@@ -38,7 +38,14 @@ const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 
 // 课程文件可能没有 frontmatter，标题回退为文件 ID
-const { title: frontmatterTitle, description, published, tags, link, status } = entry.data;
+const {
+	title: frontmatterTitle,
+	description,
+	published,
+	tags,
+	link,
+	status,
+} = entry.data;
 const title = frontmatterTitle || entry.id;
 
 // OG 元数据用绝对 URL；页面内封面由 <CoverImage> 用原始 src + basePath 解析（同文章页）

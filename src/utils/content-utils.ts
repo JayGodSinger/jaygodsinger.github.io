@@ -87,9 +87,7 @@ export async function getSortedProjects(): Promise<
  * 排序规则同项目：手动 order 降序（越大越靠前，未设置排最后）→ 发布时间降序 → 标题兜底
  * 课程文件可能没有 published/title，分别回退为 0 与文件 ID
  */
-export async function getSortedCourses(): Promise<
-	CollectionEntry<"course">[]
-> {
+export async function getSortedCourses(): Promise<CollectionEntry<"course">[]> {
 	const allCourses = await getCollection("course", ({ data }) => {
 		return import.meta.env.PROD ? data.draft !== true : true;
 	});

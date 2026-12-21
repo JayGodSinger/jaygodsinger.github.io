@@ -114,7 +114,8 @@ export const es: Translation = {
 
 	// Página de cursos
 	[Key.course]: "Cursos",
-	[Key.courseDescription]: "Materiales de cursos publicados, actualizados periódicamente",
+	[Key.courseDescription]:
+		"Materiales de cursos publicados, actualizados periódicamente",
 	[Key.courseDetails]: "Ver curso",
 	[Key.courseBack]: "Volver a los cursos",
 	[Key.courseEmpty]: "Aún no hay cursos publicados",

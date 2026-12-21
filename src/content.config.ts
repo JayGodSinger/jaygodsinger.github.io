@@ -1,8 +1,8 @@
 import { defineCollection } from "astro:content";
+import { execFileSync } from "node:child_process";
 import type { CollectionConfig } from "astro/content/config";
 import { glob } from "astro/loaders";
 import { type ZodType, z } from "astro/zod";
-import { execFileSync } from "node:child_process";
 
 // 课程目录里大部分资料只留在本地，只有提交到 git 的文件才对外发布。
 // 用 git ls-files 限定 glob 的匹配范围，避免把本地草稿/第三方文档生成页面。
