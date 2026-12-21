@@ -93,6 +93,13 @@ export const ru: Translation = {
 	[Key.searchBooknav]: "Поиск закладок...",
 	[Key.booknavEmpty]: "Закладок пока нет.",
 
+	// Каталог ИИ-инструментов
+	[Key.aiNav]: "Каталог ИИ-инструментов",
+	[Key.aiNavDescription]:
+		"Популярные ИИ-инструменты по категориям с поиском и быстрым доступом.",
+	[Key.searchAiNav]: "Поиск ИИ-инструментов...",
+	[Key.aiNavEmpty]: "ИИ-инструменты не найдены.",
+
 	// Витрина проектов
 	[Key.projects]: "Проекты",
 	[Key.projectsDescription]: "Мои разработанные проекты",

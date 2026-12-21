@@ -92,6 +92,13 @@ export const ja: Translation = {
 	[Key.searchBooknav]: "ブックマークを検索...",
 	[Key.booknavEmpty]: "ブックマークがありません",
 
+	// AIツール一覧
+	[Key.aiNav]: "AIツール一覧",
+	[Key.aiNavDescription]:
+		"カテゴリ別にAIツールをまとめ、検索とクイックアクセスをサポートします。",
+	[Key.searchAiNav]: "AIツールを検索...",
+	[Key.aiNavEmpty]: "該当するAIツールがありません",
+
 	// プロジェクト展示ページ
 	[Key.projects]: "プロジェクト",
 	[Key.projectsDescription]: "私が開発したプロジェクトです",

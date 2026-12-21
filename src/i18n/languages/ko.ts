@@ -92,6 +92,13 @@ export const ko: Translation = {
 	[Key.searchBooknav]: "북마크 검색...",
 	[Key.booknavEmpty]: "북마크가 없습니다.",
 
+	// AI 도구 모음
+	[Key.aiNav]: "AI 도구 모음",
+	[Key.aiNavDescription]:
+		"카테고리별로 정리한 AI 도구를 검색하고 빠르게 이용할 수 있습니다.",
+	[Key.searchAiNav]: "AI 도구 검색...",
+	[Key.aiNavEmpty]: "일치하는 AI 도구가 없습니다.",
+
 	// 프로젝트 쇼케이스
 	[Key.projects]: "프로젝트",
 	[Key.projectsDescription]: "제가 개발한 프로젝트입니다",

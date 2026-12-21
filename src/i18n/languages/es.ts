@@ -93,6 +93,13 @@ export const es: Translation = {
 	[Key.searchBooknav]: "Buscar marcadores...",
 	[Key.booknavEmpty]: "Aún no hay marcadores.",
 
+	// Directorio de herramientas de IA
+	[Key.aiNav]: "Herramientas de IA",
+	[Key.aiNavDescription]:
+		"Herramientas de IA populares organizadas por categorías, con búsqueda y acceso rápido.",
+	[Key.searchAiNav]: "Buscar herramientas de IA...",
+	[Key.aiNavEmpty]: "No se encontraron herramientas de IA.",
+
 	// Project showcase
 	[Key.projects]: "Proyectos",
 	[Key.projectsDescription]: "Estos son los proyectos que he creado",

@@ -27,6 +27,8 @@ const pages = resolvePageToggles({
 	gallery: true, // 存放 AI 影视短剧、数字人截图等
 	// 书签导航页面开关
 	booknav: true,
+	// AI 工具导航页面开关
+	nav: true,
 	// 哔哩哔哩追番页面开关
 	bilibili: false,
 	// 番组计划页面开关

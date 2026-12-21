@@ -91,6 +91,12 @@ export const zh_CN: Translation = {
 	[Key.searchBooknav]: "搜索书签...",
 	[Key.booknavEmpty]: "暂无书签",
 
+	// AI 工具导航
+	[Key.aiNav]: "AI 工具导航",
+	[Key.aiNavDescription]: "按分类收录常用 AI 工具，支持搜索与快速访问",
+	[Key.searchAiNav]: "搜索 AI 工具...",
+	[Key.aiNavEmpty]: "暂无匹配的 AI 工具",
+
 	// 项目展示页
 	[Key.projects]: "项目",
 	[Key.projectsDescription]: "这里展示我开发过的项目",

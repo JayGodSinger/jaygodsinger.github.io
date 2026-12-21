@@ -116,6 +116,9 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 			// 相册
 			LinkPresets.Gallery,
 
+			// AI 工具导航
+			LinkPresets.Nav,
+
 			// 书签导航
 			LinkPresets.Booknav,
 
@@ -250,6 +253,12 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		url: "/booknav/",
 		icon: "mingcute:bookmark-line",
 		pageKey: "booknav",
+	},
+	Nav: {
+		name: "AI工具导航",
+		url: "/nav/",
+		icon: "mingcute:compass-line",
+		pageKey: "nav",
 	},
 	Bilibili: {
 		name: "哔哩哔哩",

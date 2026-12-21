@@ -124,6 +124,12 @@ enum I18nKey {
 	searchBooknav = "searchBooknav",
 	booknavEmpty = "booknavEmpty",
 
+	// AI 工具导航
+	aiNav = "aiNav",
+	aiNavDescription = "aiNavDescription",
+	searchAiNav = "searchAiNav",
+	aiNavEmpty = "aiNavEmpty",
+
 	// 项目展示页
 	projects = "projects",
 	projectsDescription = "projectsDescription",

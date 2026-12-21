@@ -1,0 +1,222 @@
+/* AI 工具导航页：搜索、分类锚点、卡片网格 */
+
+ai-nav-list {
+	display: block;
+}
+
+.ai-nav-search {
+	position: relative;
+	display: flex;
+	align-items: center;
+	margin-bottom: 0.75rem;
+}
+
+.ai-nav-search-icon {
+	position: absolute;
+	left: 0.75rem;
+	top: 50%;
+	transform: translateY(-50%);
+	font-size: 1.15rem;
+	color: var(--muted-color, #9ca3af);
+	pointer-events: none;
+}
+
+.ai-nav-search-input {
+	width: 100%;
+	padding: 0.65rem 6.5rem 0.65rem 2.5rem;
+	border-radius: 0.75rem;
+	border: 1px solid var(--line-divider);
+	background: transparent;
+	color: inherit;
+	outline: none;
+	font-size: 0.875rem;
+	transition:
+		border-color 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+.ai-nav-search-input:focus {
+	border-color: var(--primary);
+	box-shadow: 0 0 0 1px var(--primary);
+}
+
+.ai-nav-count {
+	position: absolute;
+	right: 0.75rem;
+	top: 50%;
+	transform: translateY(-50%);
+	font-size: 0.75rem;
+	color: var(--muted-color, #9ca3af);
+	pointer-events: none;
+}
+
+.ai-nav-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-bottom: 1.5rem;
+}
+
+.ai-nav-group {
+	scroll-margin-top: 5.5rem;
+	margin-bottom: 2rem;
+}
+
+.ai-nav-group:last-child {
+	margin-bottom: 0;
+}
+
+.ai-nav-group-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding-bottom: 0.5rem;
+	margin-bottom: 0.75rem;
+	border-bottom: 1px solid var(--line-divider);
+}
+
+.ai-nav-group-title {
+	display: flex;
+	align-items: baseline;
+	gap: 0.5rem;
+	min-width: 0;
+}
+
+.ai-nav-group-title h3 {
+	font-size: 1.125rem;
+	font-weight: 700;
+	line-height: 1.4;
+	flex-shrink: 0;
+}
+
+.ai-nav-group-title span {
+	font-size: 0.75rem;
+	color: var(--muted-color, #9ca3af);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ai-nav-more {
+	font-size: 0.8rem;
+	color: var(--primary);
+	white-space: nowrap;
+	transition: opacity 0.2s ease;
+}
+
+.ai-nav-more:hover {
+	opacity: 0.75;
+}
+
+.ai-nav-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 0.75rem;
+}
+
+.ai-nav-card {
+	position: relative;
+	display: block;
+	min-height: 5.75rem;
+	padding: 0.9rem 2.25rem 0.9rem 0.9rem;
+	border-radius: 0.75rem;
+	border: 1px solid var(--line-divider);
+	background: color-mix(in srgb, var(--card-bg, transparent) 60%, transparent);
+	transition:
+		border-color 0.25s ease,
+		box-shadow 0.25s ease,
+		transform 0.25s ease;
+	overflow: hidden;
+}
+
+.ai-nav-card:hover {
+	border-color: var(--primary);
+	box-shadow: 0 10px 24px -18px var(--primary);
+	transform: translateY(-2px);
+}
+
+.ai-nav-card::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--primary);
+	opacity: 0;
+	transition: opacity 0.25s ease;
+	pointer-events: none;
+}
+
+.ai-nav-card:hover::before {
+	opacity: 0.05;
+}
+
+.ai-nav-badge {
+	position: absolute;
+	top: 0.5rem;
+	left: 0.5rem;
+	z-index: 1;
+	padding: 0.05rem 0.4rem;
+	border-radius: 999px;
+	font-size: 0.65rem;
+	line-height: 1.4;
+	color: var(--primary);
+	background: color-mix(in srgb, var(--primary) 14%, transparent);
+}
+
+.ai-nav-arrow {
+	position: absolute;
+	top: 0.6rem;
+	right: 0.6rem;
+	z-index: 1;
+	font-size: 1rem;
+	color: var(--primary);
+	opacity: 0;
+	transform: translateX(-0.25rem);
+	transition:
+		opacity 0.25s ease,
+		transform 0.25s ease;
+}
+
+.ai-nav-card:hover .ai-nav-arrow {
+	opacity: 1;
+	transform: translateX(0);
+}
+
+.ai-nav-card-title {
+	position: relative;
+	z-index: 1;
+	font-weight: 700;
+	font-size: 0.95rem;
+	line-height: 1.4;
+	margin-bottom: 0.25rem;
+	transition: color 0.25s ease;
+}
+
+.ai-nav-card:hover .ai-nav-card-title {
+	color: var(--primary);
+}
+
+.ai-nav-card-desc {
+	position: relative;
+	z-index: 1;
+	font-size: 0.78rem;
+	line-height: 1.45;
+	color: var(--muted-color, #9ca3af);
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.ai-nav-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 3rem 0;
+	color: var(--muted-color, #9ca3af);
+}
+
+.ai-nav-empty.hidden {
+	display: none;
+}

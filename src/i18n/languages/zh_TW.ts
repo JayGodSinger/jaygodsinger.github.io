@@ -91,6 +91,12 @@ export const zh_TW: Translation = {
 	[Key.searchBooknav]: "搜尋書籤...",
 	[Key.booknavEmpty]: "暫無書籤",
 
+	// AI 工具導航
+	[Key.aiNav]: "AI 工具導航",
+	[Key.aiNavDescription]: "按分類收錄常用 AI 工具，支援搜尋與快速訪問",
+	[Key.searchAiNav]: "搜尋 AI 工具...",
+	[Key.aiNavEmpty]: "暫無符合的 AI 工具",
+
 	// 專案展示頁
 	[Key.projects]: "專案",
 	[Key.projectsDescription]: "這裡展示我開發過的專案",

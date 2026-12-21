@@ -93,6 +93,13 @@ export const en: Translation = {
 	[Key.searchBooknav]: "Search bookmarks...",
 	[Key.booknavEmpty]: "No bookmarks yet.",
 
+	// AI tools directory
+	[Key.aiNav]: "AI Tools",
+	[Key.aiNavDescription]:
+		"Popular AI tools organized by category, with search and quick access.",
+	[Key.searchAiNav]: "Search AI tools...",
+	[Key.aiNavEmpty]: "No AI tools found.",
+
 	// Project showcase
 	[Key.projects]: "Projects",
 	[Key.projectsDescription]: "Here are the projects I've built",
