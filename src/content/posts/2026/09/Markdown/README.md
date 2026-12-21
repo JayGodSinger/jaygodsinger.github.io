@@ -328,13 +328,13 @@ https://github.com/guodongxiaren/ImageCache/raw/master/Logo/foryou.gif
 在三个反引号后面加上编程语言的名字，另起一行开始写代码，最后一行再加上三个反引号。
 
 ### 效果
-```Java
+```java
 public static void main(String[]args){} //Java
 ```
 ```c
 int main(int argc, char *argv[]) //C
 ```
-```Bash
+```bash
 echo "hello GitHub" #Bash
 ```
 ```javascript

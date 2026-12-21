@@ -645,24 +645,24 @@ M  `M`
 
 ### 绘制流程图
 Flowchart
-```Flowchart
-st=>start: 用户登陆
-op=>operation: 登陆操作
-cond=>condition: 登陆成功 Yes or No?
-e=>end: 进入后台
-
-st->op->cond
-cond(yes)->e
-cond(no)->op
+```mermaid
+flowchart TD
+  st([用户登陆]) --> op[登陆操作]
+  op --> cond{登陆成功?}
+  cond -- Yes --> e([进入后台])
+  cond -- No --> op
 ```
 
 ### 绘制序列图
 
-```Sequence Diagram
-Andrew->China: Says Hello 
-Note right of China: China thinks\nabout it 
-China-->Andrew: How are you? 
-Andrew->>China: I am good thanks!
+```mermaid
+sequenceDiagram
+  participant Andrew
+  participant China
+  Andrew->>China: Says Hello
+  Note right of China: China thinks about it
+  China-->>Andrew: How are you?
+  Andrew->>China: I am good thanks!
 ```
 
 
