@@ -10,7 +10,8 @@ category: "工具"
 # 导航网站
 
 ## AI
-https://www.ai-nav.com.cn/
+https://www.ai-nav.com.cn
+https://aitoolbox.cn
 
 ## 开发工具
 Formatter - 在线代码格式化与代码美化工具，支持 JSON、HTML、CSS、JavaScript、Python 等
