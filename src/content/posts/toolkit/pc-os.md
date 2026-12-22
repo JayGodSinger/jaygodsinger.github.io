@@ -10,6 +10,37 @@ category: "工具"
 
 # 常用电脑工具
 
+## 操作系统
+
+### Windows
+
+#### 删除文件
+PowerShell 强删，对付只读/隐藏/深层文件更狠
+```bash
+attrib -r -s -h "F:\DirPath\*.*" /s /d
+Remove-Item -Path "F:\DirPath" -Recurse -Force
+```
+
+#### 清理系统
+C:\Program Files\WindowsApps 多余程序
+```bash
+Remove-AppxPackage -Package "目录名"
+
+
+
+
+### 日常工具
+
+[系统常用工具](https://www.mefcl.com/)
+
+
+
+
+
+
+```
+
+
 | 工具 | 简介 | 网址 |
 | --- | --- | --- |
 | 7-Zip | 免费开源压缩解压工具，支持 7z、ZIP、RAR 等格式 | https://www.7-zip.org/ |
