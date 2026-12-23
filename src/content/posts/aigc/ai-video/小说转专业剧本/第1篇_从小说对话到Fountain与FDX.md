@@ -1,18 +1,24 @@
 ---
-title: "小说对话怎么变成剧本？先用 Fountain 写对，再导出 .fdx"
+title: 小说对话怎么变成剧本？先用 Fountain 写对，再导出 .fdx
 published: 2026-12-14
-description: "面向新手的 3 篇实操系列第 1 篇：把小说对话改写成 Fountain 纯文本，再转成 Final Draft XML（.fdx），附可对照的示例文件。"
-image: "/assets/images/avatar.avif"
-tags: [新手必看, AIGC, AI视频, 剧本, Fountain, FDX]
+description: 面向新手的 3 篇实操系列第 1 篇：把小说对话改写成 Fountain 纯文本，再转成 Final Draft XML（.fdx），附可对照的示例文件。
+image: /assets/images/avatar.avif
+tags:
+  - 新手必看
+  - AIGC
+  - AI视频
+  - 剧本
+  - Fountain
+  - FDX
+  - AI短剧
 category: AI短剧
-series: "小说转专业剧本"
-seriesOrder: 1
-lang: "zh-CN"
+lang: zh-CN
 draft: false
 pinned: false
 comment: true
+series: 小说转专业剧本
+seriesOrder: 1
 ---
-
 # 小说对话怎么变成剧本？先用 Fountain 写对，再导出 .fdx
 
 > 面向新手的 3 篇实操系列 · 第 1 篇  

@@ -1,18 +1,24 @@
 ---
-title: ".fdx 其实是一份 XML：转换、转义与校验实操"
+title: .fdx 其实是一份 XML：转换、转义与校验实操
 published: 2026-12-14
-description: "面向新手的 3 篇实操系列第 2 篇：拆解 .fdx 的 XML 结构，演示 Fountain 到 .fdx 的转换、转义与良构校验流程。"
-image: "/assets/images/avatar.avif"
-tags: [新手必看, AIGC, AI视频, 剧本, FDX, XML]
+description: 面向新手的 3 篇实操系列第 2 篇：拆解 .fdx 的 XML 结构，演示 Fountain 到 .fdx 的转换、转义与良构校验流程。
+image: /assets/images/avatar.avif
+tags:
+  - 新手必看
+  - AIGC
+  - AI视频
+  - 剧本
+  - FDX
+  - XML
+  - AI短剧
 category: AI短剧
-series: "小说转专业剧本"
-seriesOrder: 2
-lang: "zh-CN"
+lang: zh-CN
 draft: false
 pinned: false
 comment: true
+series: 小说转专业剧本
+seriesOrder: 2
 ---
-
 # .fdx 其实是一份 XML：转换、转义与校验实操
 
 > 面向新手的 3 篇实操系列 · 第 2 篇  
