@@ -1,12 +1,12 @@
 ---
-// Babylon.js Playground 风格的在线代码编辑器：左写代码，右看 3D 实时结果
+// Babylon.js Playground 风格的在线 IDE：左写代码，右看 3D 实时结果
 interface Props {
 	code: string;
 	solution?: string;
 	height?: string;
 }
 
-const { code, solution = "", height = "600px" } = Astro.props;
+const { code, solution = "", height = "620px" } = Astro.props;
 
 // 用代码内容生成稳定 id，避免多次构建产生随机差异
 let hash = 0;
@@ -30,6 +30,7 @@ const runnerUrl = `${import.meta.env.BASE_URL}web3d/runner.html`;
       <button type="button" class="pg-btn pg-btn-primary" data-act="run" title="运行代码 (Ctrl+Enter)">
         ▶ 运行 <kbd>Ctrl+Enter</kbd>
       </button>
+      <button type="button" class="pg-btn" data-act="inspector" title="打开/关闭场景树与属性面板">🔍 检视器</button>
       <button type="button" class="pg-btn" data-act="reset" title="恢复初始代码">↺ 复原</button>
       <button
         type="button"
@@ -40,14 +41,25 @@ const runnerUrl = `${import.meta.env.BASE_URL}web3d/runner.html`;
       >
         💡 参考答案
       </button>
+      <button type="button" class="pg-btn" data-act="open" title="打开本地 .js 文件，也可直接拖入编辑器">📂 打开 .js</button>
+      <button type="button" class="pg-btn" data-act="save" title="将当前代码保存为 .js 文件">⬇ 保存 .js</button>
+      <button type="button" class="pg-btn" data-act="share" title="生成包含当前代码的分享链接">🔗 分享</button>
+      <button type="button" class="pg-btn" data-act="fullscreen" title="全屏预览">⛶ 全屏</button>
       <button type="button" class="pg-btn" data-act="copy" title="复制当前代码">⤓ 复制</button>
+      <input type="file" accept=".js,.mjs,text/javascript,application/javascript" data-file hidden />
     </div>
-    <span class="pg-status" data-status>加载中…</span>
+    <div class="pg-status-wrap">
+      <span class="pg-fps" data-fps></span>
+      <span class="pg-status" data-status>加载中…</span>
+    </div>
   </div>
 
   <div class="pg-body">
-    <div class="pg-pane pg-editor" data-editor></div>
-    <div class="pg-pane pg-preview">
+    <div class="pg-pane pg-editor-pane">
+      <div class="pg-tabbar"><span class="pg-tab">index.js</span></div>
+      <div class="pg-editor" data-editor></div>
+    </div>
+    <div class="pg-pane pg-preview" data-preview>
       <iframe
         data-runner={runnerUrl}
         sandbox="allow-scripts"
@@ -67,13 +79,165 @@ const runnerUrl = `${import.meta.env.BASE_URL}web3d/runner.html`;
 </div>
 
 <script>
-  import { EditorView, basicSetup } from "codemirror";
-  import { javascript } from "@codemirror/lang-javascript";
-  import { oneDark } from "@codemirror/theme-one-dark";
+  import { deflate, inflate } from "pako";
 
   interface PlaygroundPayload {
     code: string;
     solution: string;
+  }
+
+  const MONACO_CDN = "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs";
+  // 常用 Babylon API 声明，让 Monaco 提供 BABYLON.* 自动补全与参数提示
+  const BABYLON_EXTRA_LIB = `
+declare namespace BABYLON {
+  class Vector3 { constructor(x?: number, y?: number, z?: number); x: number; y: number; z: number; static Zero(): Vector3; }
+  class Color3 { constructor(r?: number, g?: number, b?: number); static Black(): Color3; }
+  class Color4 { constructor(r?: number, g?: number, b?: number, a?: number); }
+  class Engine { constructor(canvas: HTMLCanvasElement, antialias?: boolean, options?: any, adaptToDeviceRatio?: boolean); runRenderLoop(fn: () => void): void; resize(): void; getFps(): number; getDeltaTime(): number; dispose(): void; }
+  class Scene {
+    constructor(engine: Engine);
+    clearColor: Color4;
+    ambientColor: Color3;
+    onBeforeRenderObservable: any;
+    onPointerDown: any;
+    onPointerObservable: any;
+    debugLayer: any;
+    render(): void;
+    dispose(): void;
+  }
+  class ArcRotateCamera {
+    constructor(name: string, alpha: number, beta: number, radius: number, target: Vector3, scene: Scene);
+    attachControl(element: HTMLElement, noPreventDefault?: boolean): void;
+    lowerBetaLimit?: number; upperBetaLimit?: number; lowerRadiusLimit?: number; upperRadiusLimit?: number;
+  }
+  class FreeCamera {
+    constructor(name: string, position: Vector3, scene: Scene);
+    setTarget(target: Vector3): void;
+    attachControl(element: HTMLElement, noPreventDefault?: boolean): void;
+  }
+  class HemisphericLight { constructor(name: string, direction: Vector3, scene: Scene); intensity: number; diffuse: Color3; }
+  class PointLight { constructor(name: string, position: Vector3, scene: Scene); intensity: number; diffuse: Color3; }
+  class SpotLight { constructor(name: string, position: Vector3, direction: Vector3, angle: number, exponent: number, scene: Scene); intensity: number; diffuse: Color3; }
+  class DirectionalLight { constructor(name: string, direction: Vector3, scene: Scene); intensity: number; diffuse: Color3; }
+  class StandardMaterial {
+    constructor(name: string, scene: Scene);
+    diffuseColor: Color3; specularColor: Color3; emissiveColor: Color3; specularPower: number; wireframe: boolean;
+  }
+  class TransformNode { constructor(name: string, scene: Scene); position: Vector3; rotation: Vector3; scaling: Vector3; parent?: any; }
+  class AbstractMesh {
+    name: string; position: Vector3; rotation: Vector3; scaling: Vector3; parent?: any; material?: StandardMaterial;
+    receiveShadows: boolean; isPickable: boolean; dispose(): void; clone(name: string): AbstractMesh;
+  }
+  class ShadowGenerator {
+    constructor(size: number, light: any);
+    useBlurExponentialShadowMap: boolean; blurKernel: number;
+    addShadowCaster(mesh: AbstractMesh): void;
+  }
+  namespace MeshBuilder {
+    function CreateBox(name: string, options: any, scene?: Scene): AbstractMesh;
+    function CreateSphere(name: string, options: any, scene?: Scene): AbstractMesh;
+    function CreateGround(name: string, options: any, scene?: Scene): AbstractMesh;
+    function CreateCylinder(name: string, options: any, scene?: Scene): AbstractMesh;
+    function CreateTorus(name: string, options: any, scene?: Scene): AbstractMesh;
+    function CreateTorusKnot(name: string, options: any, scene?: Scene): AbstractMesh;
+    function CreateCapsule(name: string, options: any, scene?: Scene): AbstractMesh;
+    function CreatePolyhedron(name: string, options: any, scene?: Scene): AbstractMesh;
+  }
+  namespace GUI {
+    class Control {
+      static HORIZONTAL_ALIGNMENT_LEFT: number;
+      static VERTICAL_ALIGNMENT_TOP: number;
+      width: string; height: string; left: string; top: string; spacing: number;
+      horizontalAlignment: number; verticalAlignment: number;
+    }
+    class StackPanel extends Control { addControl(control: Control): void; }
+    class Button extends Control {
+      static CreateSimpleButton(name: string, text: string): Button;
+      color: string; background: string; cornerRadius: number; thickness: number;
+      onPointerUpObservable: any;
+    }
+    class AdvancedDynamicTexture {
+      static CreateFullscreenUI(name: string, foreground?: boolean, scene?: Scene): AdvancedDynamicTexture;
+      addControl(control: Control): void;
+    }
+  }
+}
+`;
+
+  interface MonacoLike {
+    editor: {
+      create: (el: HTMLElement, options: Record<string, unknown>) => MonacoEditorLike;
+    };
+    languages: {
+      typescript: {
+        javascriptDefaults: {
+          addExtraLib: (content: string, filePath: string) => void;
+          setCompilerOptions: (options: Record<string, unknown>) => void;
+        };
+        ScriptTarget: { ES2020: number };
+      };
+    };
+    KeyMod: { CtrlCmd: number };
+    KeyCode: { Enter: number };
+  }
+
+  interface MonacoEditorLike {
+    getValue: () => string;
+    setValue: (value: string) => void;
+    addCommand: (keybinding: number, handler: () => void) => void;
+    layout: () => void;
+    dispose: () => void;
+  }
+
+  let monacoPromise: Promise<MonacoLike> | undefined;
+  const loadMonaco = (): Promise<MonacoLike> => {
+    if (!monacoPromise) {
+      monacoPromise = new Promise((resolve, reject) => {
+        const win = window as unknown as {
+          require?: { config: (opts: unknown) => void; (deps: string[], cb: () => void, err: (e: unknown) => void): void };
+          monaco?: MonacoLike;
+        };
+        const script = document.createElement("script");
+        script.src = `${MONACO_CDN}/loader.js`;
+        script.onload = () => {
+          if (!win.require) {
+            reject(new Error("Monaco loader missing"));
+            return;
+          }
+          win.require.config({ paths: { vs: MONACO_CDN } });
+          win.require(["vs/editor/editor.main"], () => {
+            if (win.monaco) resolve(win.monaco);
+            else reject(new Error("Monaco not initialized"));
+          }, reject);
+        };
+        script.onerror = () => reject(new Error("Monaco CDN load failed"));
+        document.head.appendChild(script);
+      });
+    }
+    return monacoPromise;
+  };
+
+  const encodeCode = (code: string): string => {
+    const bytes = deflate(new TextEncoder().encode(code));
+    let binary = "";
+    for (const b of bytes) binary += String.fromCharCode(b);
+    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  };
+
+  const decodeCode = (encoded: string): string => {
+    const binary = atob(encoded.replace(/-/g, "+").replace(/_/g, "/"));
+    const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+    return new TextDecoder().decode(inflate(bytes));
+  };
+
+  const sharedHash = location.hash.startsWith("#code=") ? location.hash.slice(6) : "";
+  let sharedCode = "";
+  if (sharedHash) {
+    try {
+      sharedCode = decodeCode(sharedHash);
+    } catch {
+      sharedCode = "";
+    }
   }
 
   const roots = document.querySelectorAll<HTMLElement>(".pg[data-editor]");
@@ -81,8 +245,10 @@ const runnerUrl = `${import.meta.env.BASE_URL}web3d/runner.html`;
   for (const root of roots) {
     const dataEl = root.querySelector<HTMLScriptElement>("script[data-pg-data]");
     const editorEl = root.querySelector<HTMLElement>("[data-editor]");
+    const previewEl = root.querySelector<HTMLElement>("[data-preview]");
     const frame = root.querySelector<HTMLIFrameElement>("iframe[data-frame]");
     const statusEl = root.querySelector<HTMLElement>("[data-status]");
+    const fpsEl = root.querySelector<HTMLElement>("[data-fps]");
     const logEl = root.querySelector<HTMLElement>("[data-log]");
     if (!dataEl || !editorEl || !frame || !statusEl || !logEl) continue;
 
@@ -91,7 +257,12 @@ const runnerUrl = `${import.meta.env.BASE_URL}web3d/runner.html`;
     const runnerUrl = frame.dataset.runner || "";
     let runCount = 0;
     let showingSolution = false;
+    let inspectorVisible = false;
     let runCurrent = () => {};
+    let getCode = () => payload.code;
+    let setCode = (code: string) => {
+      editorEl.textContent = code;
+    };
 
     const setStatus = (text: string, isError = false) => {
       statusEl.textContent = text;
@@ -118,10 +289,9 @@ const runnerUrl = `${import.meta.env.BASE_URL}web3d/runner.html`;
       logEl.scrollTop = logEl.scrollHeight;
     };
 
-    const postCode = () => {
-      const code = view.state.doc.toString();
+    const postToFrame = (message: Record<string, unknown>) => {
       frame.contentWindow?.postMessage(
-        { source: "babylon-playground-host", id, type: "run", code },
+        { source: "babylon-playground-host", id, ...message },
         "*"
       );
     };
@@ -134,42 +304,6 @@ const runnerUrl = `${import.meta.env.BASE_URL}web3d/runner.html`;
     };
     runCurrent = restart;
 
-    const setCode = (code: string) => {
-      view.dispatch({
-        changes: { from: 0, to: view.state.doc.length, insert: code },
-      });
-    };
-
-    const view = new EditorView({
-      doc: payload.code,
-      extensions: [
-        basicSetup,
-        javascript(),
-        oneDark,
-        EditorView.theme({
-          "&": { height: "100%", fontSize: "13px" },
-          ".cm-scroller": {
-            overflow: "auto",
-            fontFamily:
-              "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace",
-          },
-          ".cm-content": { padding: "10px 0" },
-          ".cm-gutters": { borderRight: "1px solid #30363d" },
-        }),
-        EditorView.domEventHandlers({
-          keydown: (event) => {
-            if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
-              event.preventDefault();
-              runCurrent();
-              return true;
-            }
-            return false;
-          },
-        }),
-      ],
-      parent: editorEl,
-    });
-
     window.addEventListener("message", (event) => {
       if (event.source !== frame.contentWindow) return;
       const data = event.data || {};
@@ -177,7 +311,8 @@ const runnerUrl = `${import.meta.env.BASE_URL}web3d/runner.html`;
 
       if (data.type === "ready") {
         setStatus("运行中");
-        postCode();
+        postToFrame({ type: "run", code: getCode() });
+        if (inspectorVisible) postToFrame({ type: "inspector", enabled: true });
       } else if (data.type === "log") {
         appendLog(String(data.text ?? ""), data.level || "log");
         setStatus(data.level === "error" ? "有错误" : "运行中", data.level === "error");
@@ -186,10 +321,83 @@ const runnerUrl = `${import.meta.env.BASE_URL}web3d/runner.html`;
         setStatus("有错误", true);
       } else if (data.type === "status") {
         setStatus(data.text === "error" ? "有错误" : "运行中", data.text === "error");
+      } else if (data.type === "fps" && fpsEl) {
+        fpsEl.textContent = String(data.text ?? "");
       }
     });
 
+    // 初始化 Monaco 编辑器（CDN 加载，失败时退回 textarea）
+    loadMonaco()
+      .then((monaco) => {
+        monaco.languages.typescript.javascriptDefaults.setCompilerOptions({
+          allowNonTsExtensions: true,
+          allowJs: true,
+          checkJs: false,
+          target: monaco.languages.typescript.ScriptTarget.ES2020,
+        });
+        monaco.languages.typescript.javascriptDefaults.addExtraLib(BABYLON_EXTRA_LIB, "babylon-api.d.ts");
+
+        const editor = monaco.editor.create(editorEl, {
+          value: sharedCode || payload.code,
+          language: "javascript",
+          theme: "vs-dark",
+          minimap: { enabled: true },
+          fontSize: 13,
+          lineHeight: 20,
+          tabSize: 2,
+          automaticLayout: true,
+          scrollBeyondLastLine: false,
+          folding: true,
+          renderLineHighlight: "all",
+          suggestOnTriggerCharacters: true,
+          quickSuggestions: true,
+          wordWrap: "off",
+          padding: { top: 10, bottom: 10 },
+        });
+        getCode = () => editor.getValue();
+        setCode = (code: string) => editor.setValue(code);
+        editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () => runCurrent());
+        window.addEventListener("resize", () => editor.layout());
+        restart();
+      })
+      .catch(() => {
+        const textarea = document.createElement("textarea");
+        textarea.className = "pg-fallback-editor";
+        textarea.spellcheck = false;
+        textarea.value = sharedCode || payload.code;
+        editorEl.appendChild(textarea);
+        getCode = () => textarea.value;
+        setCode = (code: string) => { textarea.value = code; };
+        textarea.addEventListener("keydown", (event) => {
+          if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+            event.preventDefault();
+            runCurrent();
+          }
+        });
+        setStatus("编辑器 CDN 加载失败，已切换简易模式");
+        restart();
+      });
+
+    const loadLocalFile = async (file: File) => {
+      if (!/\.(js|mjs|txt)$/i.test(file.name) && !/javascript|text\/plain/.test(file.type)) {
+        appendLog(`不支持的文件类型：${file.name}（请选择 .js 文件）`, "warn");
+        return;
+      }
+      const text = await file.text();
+      showingSolution = false;
+      const solutionBtn = root.querySelector<HTMLButtonElement>('[data-act="solution"]');
+      if (solutionBtn) solutionBtn.textContent = "💡 参考答案";
+      setCode(text);
+      appendLog(`已载入本地文件：${file.name}`, "info");
+      runCurrent();
+    };
+
     root.querySelector<HTMLButtonElement>('[data-act="run"]')?.addEventListener("click", () => runCurrent());
+    root.querySelector<HTMLButtonElement>('[data-act="inspector"]')?.addEventListener("click", (e) => {
+      inspectorVisible = !inspectorVisible;
+      (e.currentTarget as HTMLButtonElement).classList.toggle("is-active", inspectorVisible);
+      postToFrame({ type: "inspector", enabled: inspectorVisible });
+    });
     root.querySelector<HTMLButtonElement>('[data-act="reset"]')?.addEventListener("click", () => {
       showingSolution = false;
       const btn = root.querySelector<HTMLButtonElement>('[data-act="solution"]');
@@ -205,20 +413,61 @@ const runnerUrl = `${import.meta.env.BASE_URL}web3d/runner.html`;
       setCode(showingSolution ? payload.solution : payload.code);
       runCurrent();
     });
+    const fileInput = root.querySelector<HTMLInputElement>("input[data-file]");
+    root.querySelector<HTMLButtonElement>('[data-act="open"]')?.addEventListener("click", () => fileInput?.click());
+    fileInput?.addEventListener("change", async () => {
+      const file = fileInput.files?.[0];
+      if (file) await loadLocalFile(file);
+      fileInput.value = "";
+    });
+    root.querySelector<HTMLButtonElement>('[data-act="save"]')?.addEventListener("click", () => {
+      const blob = new Blob([getCode()], { type: "text/javascript;charset=utf-8" });
+      const objectUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = objectUrl;
+      a.download = `${id}.js`;
+      a.click();
+      URL.revokeObjectURL(objectUrl);
+    });
+    root.querySelector<HTMLButtonElement>('[data-act="share"]')?.addEventListener("click", async (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      const url = `${location.origin}${location.pathname}#code=${encodeCode(getCode())}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        location.hash = `code=${encodeCode(getCode())}`;
+        btn.textContent = "✓ 已复制链接";
+      } catch {
+        location.hash = `code=${encodeCode(getCode())}`;
+        btn.textContent = "✓ 已生成链接";
+      }
+      setTimeout(() => { btn.textContent = "🔗 分享"; }, 1800);
+    });
+    root.querySelector<HTMLButtonElement>('[data-act="fullscreen"]')?.addEventListener("click", () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else previewEl?.requestFullscreen?.();
+    });
     root.querySelector<HTMLButtonElement>('[data-act="copy"]')?.addEventListener("click", async (e) => {
       const btn = e.currentTarget as HTMLButtonElement;
       try {
-        await navigator.clipboard.writeText(view.state.doc.toString());
+        await navigator.clipboard.writeText(getCode());
         btn.textContent = "✓ 已复制";
-        setTimeout(() => { btn.textContent = "⤓ 复制"; }, 1500);
       } catch {
         btn.textContent = "复制失败";
-        setTimeout(() => { btn.textContent = "⤓ 复制"; }, 1500);
       }
+      setTimeout(() => { btn.textContent = "⤓ 复制"; }, 1500);
+    });
+    editorEl.addEventListener("dragover", (event) => {
+      event.preventDefault();
+      editorEl.classList.add("is-dragover");
+    });
+    editorEl.addEventListener("dragleave", () => editorEl.classList.remove("is-dragover"));
+    editorEl.addEventListener("drop", async (event) => {
+      event.preventDefault();
+      editorEl.classList.remove("is-dragover");
+      const file = event.dataTransfer?.files?.[0];
+      if (file) await loadLocalFile(file);
     });
     root.querySelector<HTMLButtonElement>('[data-act="clear"]')?.addEventListener("click", clearLog);
-
-    restart();
   }
 </script>
 
@@ -232,7 +481,7 @@ const runnerUrl = `${import.meta.env.BASE_URL}web3d/runner.html`;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    height: var(--pg-height, 600px);
+    height: var(--pg-height, 620px);
     font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     background: #0d1117;
   }
@@ -262,7 +511,7 @@ const runnerUrl = `${import.meta.env.BASE_URL}web3d/runner.html`;
     color: var(--pg-text);
     border: 1px solid var(--pg-border);
     border-radius: 0.375rem;
-    padding: 4px 10px;
+    padding: 4px 9px;
     font: inherit;
     font-size: 12px;
     cursor: pointer;
@@ -275,6 +524,11 @@ const runnerUrl = `${import.meta.env.BASE_URL}web3d/runner.html`;
   .pg-btn:disabled {
     opacity: 0.45;
     cursor: not-allowed;
+  }
+  .pg-btn.is-active {
+    background: #1f6feb;
+    border-color: #388bfd;
+    color: #fff;
   }
   .pg-btn-primary {
     background: #238636;
@@ -291,11 +545,20 @@ const runnerUrl = `${import.meta.env.BASE_URL}web3d/runner.html`;
     opacity: 0.8;
     margin-left: 3px;
   }
-  .pg-status {
+  .pg-status-wrap {
     margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .pg-fps {
+    color: #3fb950;
+    font-size: 11px;
+  }
+  .pg-status {
     color: #8b949e;
     font-size: 12px;
-    white-space: nowrap;
   }
   .pg-status.is-error {
     color: #f85149;
@@ -312,15 +575,52 @@ const runnerUrl = `${import.meta.env.BASE_URL}web3d/runner.html`;
     display: flex;
     flex-direction: column;
   }
-  .pg-editor {
-    overflow: hidden;
+  .pg-editor-pane {
     border-right: 1px solid var(--pg-border);
   }
-  .pg-editor :global(.cm-editor) {
+  .pg-tabbar {
+    height: 30px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: stretch;
+    background: #1e1e1e;
+    border-bottom: 1px solid var(--pg-border);
+  }
+  .pg-tab {
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    color: #e6edf3;
+    font-size: 12px;
+    background: #282c34;
+    border-right: 1px solid var(--pg-border);
+  }
+  .pg-editor {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: #1e1e1e;
+  }
+  .pg-editor.is-dragover {
+    outline: 2px dashed #58a6ff;
+    outline-offset: -4px;
+  }
+  .pg-fallback-editor {
+    width: 100%;
     height: 100%;
+    background: #1e1e1e;
+    color: #e6edf3;
+    border: 0;
+    padding: 10px;
+    resize: none;
+    outline: none;
+    font: inherit;
   }
   .pg-preview {
     background: #0b0f19;
+  }
+  .pg-preview:fullscreen {
+    height: 100vh;
   }
   .pg-preview iframe {
     flex: 1;
@@ -382,7 +682,7 @@ const runnerUrl = `${import.meta.env.BASE_URL}web3d/runner.html`;
     .pg-body {
       flex-direction: column;
     }
-    .pg-editor {
+    .pg-editor-pane {
       height: 340px;
       border-right: 0;
       border-bottom: 1px solid var(--pg-border);
@@ -391,7 +691,7 @@ const runnerUrl = `${import.meta.env.BASE_URL}web3d/runner.html`;
       height: 320px;
       flex: none;
     }
-    .pg-status {
+    .pg-status-wrap {
       margin-left: 0;
     }
   }

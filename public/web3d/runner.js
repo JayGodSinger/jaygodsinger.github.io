@@ -47,12 +47,42 @@
   let engine = null;
   let scene = null;
   let resizeHandler = null;
+  let inspectorVisible = false;
+  let fpsTimer = null;
+
+  const showInspector = () => {
+    if (!scene || !scene.debugLayer) return;
+    try {
+      scene.debugLayer.show({
+        embedMode: true,
+        overlay: false,
+        showExplorer: true,
+        showInspector: true,
+        handleResize: true,
+        enableClose: false,
+        enablePopup: false,
+      });
+    } catch (err) {
+      send('error', `Inspector 启动失败：${err && err.message ? err.message : String(err)}`);
+    }
+  };
+
+  const hideInspector = () => {
+    if (scene && scene.debugLayer && scene.debugLayer.isVisible()) {
+      scene.debugLayer.hide();
+    }
+  };
 
   const dispose = () => {
+    if (fpsTimer) {
+      clearInterval(fpsTimer);
+      fpsTimer = null;
+    }
     if (resizeHandler) {
       window.removeEventListener('resize', resizeHandler);
       resizeHandler = null;
     }
+    hideInspector();
     if (scene) {
       try {
         scene.dispose();
@@ -87,18 +117,26 @@
     engine.runRenderLoop(() => scene && scene.render());
     resizeHandler = () => engine && engine.resize();
     window.addEventListener('resize', resizeHandler);
+    fpsTimer = setInterval(() => send('fps', `${Math.round(engine.getFps())} fps`), 500);
+    if (inspectorVisible) showInspector();
     send('status', 'running');
   };
 
   window.addEventListener('message', (event) => {
     if (event.source !== parent) return;
     const data = event.data || {};
-    if (data.source !== 'babylon-playground-host' || data.id !== id || data.type !== 'run') return;
-    try {
-      run(String(data.code || ''));
-    } catch (err) {
-      send('error', err && err.stack ? err.stack : String(err));
-      send('status', 'error');
+    if (data.source !== 'babylon-playground-host' || data.id !== id) return;
+    if (data.type === 'run') {
+      try {
+        run(String(data.code || ''));
+      } catch (err) {
+        send('error', err && err.stack ? err.stack : String(err));
+        send('status', 'error');
+      }
+    } else if (data.type === 'inspector') {
+      inspectorVisible = !!data.enabled;
+      if (inspectorVisible) showInspector();
+      else hideInspector();
     }
   });
 
