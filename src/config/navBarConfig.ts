@@ -41,6 +41,14 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 	// AI 工具导航（顶层直达）
 	links.push(LinkPresets.Nav);
 
+	// Web3D 互动课堂（独立 Playground 页面，external 避开 swup 接管）
+	links.push({
+		name: "Web3D课堂",
+		url: "/web3d/",
+		icon: "mingcute:cube-3d-line",
+		external: true,
+	});
+
 	// 入门教程（合集入口）
 	links.push({
 		name: "入门教程",

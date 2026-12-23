@@ -1,0 +1,398 @@
+---
+// Babylon.js Playground 风格的在线代码编辑器：左写代码，右看 3D 实时结果
+interface Props {
+	code: string;
+	solution?: string;
+	height?: string;
+}
+
+const { code, solution = "", height = "600px" } = Astro.props;
+
+// 用代码内容生成稳定 id，避免多次构建产生随机差异
+let hash = 0;
+for (let i = 0; i < code.length; i++) {
+	hash = (Math.imul(31, hash) + code.charCodeAt(i)) | 0;
+}
+const instanceId = `pg-${(hash >>> 0).toString(36)}`;
+
+// JSON 数据块转义 < > &，防止代码中的 </script> 提前闭合标签
+const payload = JSON.stringify({ code, solution })
+	.replace(/</g, "\\u003c")
+	.replace(/>/g, "\\u003e")
+	.replace(/&/g, "\\u0026");
+const runnerUrl = `${import.meta.env.BASE_URL}web3d/runner.html`;
+---
+
+<div class="pg" id={instanceId} style={`--pg-height:${height}`}>
+  <div class="pg-toolbar">
+    <span class="pg-brand">Babylon.js Playground</span>
+    <div class="pg-actions">
+      <button type="button" class="pg-btn pg-btn-primary" data-act="run" title="运行代码 (Ctrl+Enter)">
+        ▶ 运行 <kbd>Ctrl+Enter</kbd>
+      </button>
+      <button type="button" class="pg-btn" data-act="reset" title="恢复初始代码">↺ 复原</button>
+      <button
+        type="button"
+        class="pg-btn"
+        data-act="solution"
+        title={solution ? "显示参考答案" : "本课暂无参考答案"}
+        disabled={!solution}
+      >
+        💡 参考答案
+      </button>
+      <button type="button" class="pg-btn" data-act="copy" title="复制当前代码">⤓ 复制</button>
+    </div>
+    <span class="pg-status" data-status>加载中…</span>
+  </div>
+
+  <div class="pg-body">
+    <div class="pg-pane pg-editor" data-editor></div>
+    <div class="pg-pane pg-preview">
+      <iframe
+        data-runner={runnerUrl}
+        sandbox="allow-scripts"
+        title="Babylon.js 3D 实时预览"
+        data-frame
+      ></iframe>
+      <div class="pg-console">
+        <div class="pg-console-bar">
+          <span>控制台</span>
+          <button type="button" data-act="clear">清空</button>
+        </div>
+        <div class="pg-console-log" data-log>等待运行…</div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" data-pg-data set:html={payload} />
+</div>
+
+<script>
+  import { EditorView, basicSetup } from "codemirror";
+  import { javascript } from "@codemirror/lang-javascript";
+  import { oneDark } from "@codemirror/theme-one-dark";
+
+  interface PlaygroundPayload {
+    code: string;
+    solution: string;
+  }
+
+  const roots = document.querySelectorAll<HTMLElement>(".pg[data-editor]");
+
+  for (const root of roots) {
+    const dataEl = root.querySelector<HTMLScriptElement>("script[data-pg-data]");
+    const editorEl = root.querySelector<HTMLElement>("[data-editor]");
+    const frame = root.querySelector<HTMLIFrameElement>("iframe[data-frame]");
+    const statusEl = root.querySelector<HTMLElement>("[data-status]");
+    const logEl = root.querySelector<HTMLElement>("[data-log]");
+    if (!dataEl || !editorEl || !frame || !statusEl || !logEl) continue;
+
+    const payload: PlaygroundPayload = JSON.parse(dataEl.textContent || "{}");
+    const id = root.id;
+    const runnerUrl = frame.dataset.runner || "";
+    let runCount = 0;
+    let showingSolution = false;
+    let runCurrent = () => {};
+
+    const setStatus = (text: string, isError = false) => {
+      statusEl.textContent = text;
+      statusEl.classList.toggle("is-error", isError);
+    };
+
+    const clearLog = () => {
+      logEl.textContent = "";
+      logEl.classList.remove("has-content");
+    };
+
+    const appendLog = (text: string, level = "log") => {
+      if (!logEl.classList.contains("has-content")) {
+        logEl.textContent = "";
+        logEl.classList.add("has-content");
+      }
+      const line = document.createElement("div");
+      line.className = `pg-log-line pg-log-${level}`;
+      line.textContent = text;
+      logEl.appendChild(line);
+      while (logEl.childElementCount > 200) {
+        logEl.firstElementChild?.remove();
+      }
+      logEl.scrollTop = logEl.scrollHeight;
+    };
+
+    const postCode = () => {
+      const code = view.state.doc.toString();
+      frame.contentWindow?.postMessage(
+        { source: "babylon-playground-host", id, type: "run", code },
+        "*"
+      );
+    };
+
+    const restart = () => {
+      clearLog();
+      setStatus("运行中…");
+      runCount++;
+      frame.src = `${runnerUrl}?id=${id}&r=${runCount}`;
+    };
+    runCurrent = restart;
+
+    const setCode = (code: string) => {
+      view.dispatch({
+        changes: { from: 0, to: view.state.doc.length, insert: code },
+      });
+    };
+
+    const view = new EditorView({
+      doc: payload.code,
+      extensions: [
+        basicSetup,
+        javascript(),
+        oneDark,
+        EditorView.theme({
+          "&": { height: "100%", fontSize: "13px" },
+          ".cm-scroller": {
+            overflow: "auto",
+            fontFamily:
+              "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace",
+          },
+          ".cm-content": { padding: "10px 0" },
+          ".cm-gutters": { borderRight: "1px solid #30363d" },
+        }),
+        EditorView.domEventHandlers({
+          keydown: (event) => {
+            if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+              event.preventDefault();
+              runCurrent();
+              return true;
+            }
+            return false;
+          },
+        }),
+      ],
+      parent: editorEl,
+    });
+
+    window.addEventListener("message", (event) => {
+      if (event.source !== frame.contentWindow) return;
+      const data = event.data || {};
+      if (data.source !== "babylon-playground" || data.id !== id) return;
+
+      if (data.type === "ready") {
+        setStatus("运行中");
+        postCode();
+      } else if (data.type === "log") {
+        appendLog(String(data.text ?? ""), data.level || "log");
+        setStatus(data.level === "error" ? "有错误" : "运行中", data.level === "error");
+      } else if (data.type === "error") {
+        appendLog(String(data.text ?? ""), "error");
+        setStatus("有错误", true);
+      } else if (data.type === "status") {
+        setStatus(data.text === "error" ? "有错误" : "运行中", data.text === "error");
+      }
+    });
+
+    root.querySelector<HTMLButtonElement>('[data-act="run"]')?.addEventListener("click", () => runCurrent());
+    root.querySelector<HTMLButtonElement>('[data-act="reset"]')?.addEventListener("click", () => {
+      showingSolution = false;
+      const btn = root.querySelector<HTMLButtonElement>('[data-act="solution"]');
+      if (btn) btn.textContent = "💡 参考答案";
+      setCode(payload.code);
+      runCurrent();
+    });
+    root.querySelector<HTMLButtonElement>('[data-act="solution"]')?.addEventListener("click", (e) => {
+      if (!payload.solution) return;
+      showingSolution = !showingSolution;
+      const btn = e.currentTarget as HTMLButtonElement;
+      btn.textContent = showingSolution ? "↩ 返回初始代码" : "💡 参考答案";
+      setCode(showingSolution ? payload.solution : payload.code);
+      runCurrent();
+    });
+    root.querySelector<HTMLButtonElement>('[data-act="copy"]')?.addEventListener("click", async (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      try {
+        await navigator.clipboard.writeText(view.state.doc.toString());
+        btn.textContent = "✓ 已复制";
+        setTimeout(() => { btn.textContent = "⤓ 复制"; }, 1500);
+      } catch {
+        btn.textContent = "复制失败";
+        setTimeout(() => { btn.textContent = "⤓ 复制"; }, 1500);
+      }
+    });
+    root.querySelector<HTMLButtonElement>('[data-act="clear"]')?.addEventListener("click", clearLog);
+
+    restart();
+  }
+</script>
+
+<style>
+  .pg {
+    --pg-bar: #161b22;
+    --pg-border: #30363d;
+    --pg-text: #c9d1d9;
+    border: 1px solid var(--pg-border);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: var(--pg-height, 600px);
+    font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: #0d1117;
+  }
+  .pg-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    background: var(--pg-bar);
+    border-bottom: 1px solid var(--pg-border);
+  }
+  .pg-brand {
+    color: #79c0ff;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .pg-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pg-btn {
+    background: #21262d;
+    color: var(--pg-text);
+    border: 1px solid var(--pg-border);
+    border-radius: 0.375rem;
+    padding: 4px 10px;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .pg-btn:hover:not(:disabled) {
+    background: #30363d;
+    border-color: #8b949e;
+  }
+  .pg-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .pg-btn-primary {
+    background: #238636;
+    border-color: #2ea043;
+    color: #fff;
+  }
+  .pg-btn-primary:hover:not(:disabled) {
+    background: #2ea043;
+    border-color: #3fb950;
+  }
+  .pg-btn kbd {
+    font: inherit;
+    font-size: 10px;
+    opacity: 0.8;
+    margin-left: 3px;
+  }
+  .pg-status {
+    margin-left: auto;
+    color: #8b949e;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .pg-status.is-error {
+    color: #f85149;
+  }
+  .pg-body {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+  }
+  .pg-pane {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .pg-editor {
+    overflow: hidden;
+    border-right: 1px solid var(--pg-border);
+  }
+  .pg-editor :global(.cm-editor) {
+    height: 100%;
+  }
+  .pg-preview {
+    background: #0b0f19;
+  }
+  .pg-preview iframe {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    background: #0b0f19;
+    min-height: 0;
+  }
+  .pg-console {
+    height: 118px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--pg-border);
+    background: #010409;
+  }
+  .pg-console-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 10px;
+    color: #8b949e;
+    font-size: 11px;
+    border-bottom: 1px solid #21262d;
+  }
+  .pg-console-bar button {
+    background: none;
+    border: 0;
+    color: #8b949e;
+    font: inherit;
+    cursor: pointer;
+    padding: 1px 4px;
+  }
+  .pg-console-bar button:hover {
+    color: #c9d1d9;
+  }
+  .pg-console-log {
+    flex: 1;
+    overflow: auto;
+    padding: 6px 10px;
+    color: #7ee787;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 12px;
+  }
+  .pg-log-line + .pg-log-line {
+    margin-top: 2px;
+  }
+  .pg-log-warn {
+    color: #d29922;
+  }
+  .pg-log-error {
+    color: #f85149;
+  }
+  @media (max-width: 900px) {
+    .pg {
+      height: auto;
+    }
+    .pg-body {
+      flex-direction: column;
+    }
+    .pg-editor {
+      height: 340px;
+      border-right: 0;
+      border-bottom: 1px solid var(--pg-border);
+    }
+    .pg-preview iframe {
+      height: 320px;
+      flex: none;
+    }
+    .pg-status {
+      margin-left: 0;
+    }
+  }
+</style>
