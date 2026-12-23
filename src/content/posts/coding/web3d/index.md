@@ -13,7 +13,8 @@ lang: "zh-CN"
 
 # 网页 3D
 
-学习 Web3D 最有效的方式不是先啃完一整本引擎文档，而是**改一行代码，立刻看到画面变化**。官方的 [Babylon.js Playground](https://playground.babylonjs.com/) 就是这种思路，但全英文界面和每次都要手动新建场景，对初学者并不友好。
+学习 Web3D 最有效的方式不是先啃完一整本引擎文档，而是**改一行代码，立刻看到画面变化**。
+官方的 [Babylon.js Playground](https://playground.babylonjs.com/) 就是这种思路，但全英文界面和每次都要手动新建场景，对初学者并不友好。
 
 为此博客搭了一个中文的 **Web3D 互动课堂**：[进入 /web3d/](https://jaygodsinger.github.io/web3d/)
 

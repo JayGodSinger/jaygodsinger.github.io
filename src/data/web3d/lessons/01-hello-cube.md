@@ -20,4 +20,4 @@ Babylon.js Playground 的核心约定只有一个：**写一个 `createScene()` 
 
 按 `Ctrl + Enter`（macOS 为 `Cmd + Enter`）或点「运行」即可看到结果；卡住时点「💡 参考答案」一键对照。
 
-> **提示**：`engine` 和 `canvas` 已经作为参数传给 `createScene(engine, canvas)`，可以直接使用；全局 `BABYLON` 包含 Babylon.js 全部 API，与官方 playground.babylonjs.com 完全一致。
+> **提示**：`engine` 和 `canvas` 已经作为参数传给 `createScene(engine, canvas)`，可以直接使用；全局 `BABYLON` 包含 Babylon.js 全部 API，与官方 playground.babylonjs.com 完全一致。也可以点「📂 打开 .js」或直接把本地 `.js` 文件拖进编辑器载入，用「⬇ 保存 .js」导出代码。
