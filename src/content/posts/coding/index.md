@@ -29,6 +29,7 @@ comment: true
 
 ## 网页3D
 [网页 3D](web3d/index.md)
+[巴比伦-IDE](https://playground.babylonjs.com/) 
 
 ## 网页开发工具
 [Web教学工具](https://github.com/stackblitz/tutorialkit)
