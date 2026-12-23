@@ -17,11 +17,25 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 	links.push(LinkPresets.Home);
 
 	// ── 三大内容栏目（顶层直达，转化入口）──
-	// AI 编程（学习进阶：先学编程）
+	// AI 编程（学习进阶：先学编程；下拉含 Web3D 互动课堂）
 	links.push({
 		name: "AI编程",
 		url: "/archive/?category=AI%E7%BC%96%E7%A8%8B",
 		icon: "mingcute:code-line",
+		children: [
+			{
+				name: "AI编程文章",
+				url: "/archive/?category=AI%E7%BC%96%E7%A8%8B",
+				icon: "mingcute:book-2-ai-line",
+			},
+			{
+				// Web3D 互动课堂（独立 Playground 页面，external 避开 swup 接管）
+				name: "Web3D课堂",
+				url: "/web3d/",
+				icon: "mingcute:cube-3d-line",
+				external: true,
+			},
+		],
 	});
 
 	// AI 音乐实验室
@@ -40,14 +54,6 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 
 	// AI 工具导航（顶层直达）
 	links.push(LinkPresets.Nav);
-
-	// Web3D 互动课堂（独立 Playground 页面，external 避开 swup 接管）
-	links.push({
-		name: "Web3D课堂",
-		url: "/web3d/",
-		icon: "mingcute:cube-3d-line",
-		external: true,
-	});
 
 	// 入门教程（合集入口）
 	links.push({
