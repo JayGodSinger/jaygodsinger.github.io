@@ -1,18 +1,18 @@
 import doc01 from "./lessons/01-hello-cube.md?raw";
-import start01 from "./lessons/01-hello-cube.start.js?raw";
 import solution01 from "./lessons/01-hello-cube.solution.js?raw";
+import start01 from "./lessons/01-hello-cube.start.js?raw";
 import doc02 from "./lessons/02-material-light.md?raw";
-import start02 from "./lessons/02-material-light.start.js?raw";
 import solution02 from "./lessons/02-material-light.solution.js?raw";
+import start02 from "./lessons/02-material-light.start.js?raw";
 import doc03 from "./lessons/03-transform-hierarchy.md?raw";
-import start03 from "./lessons/03-transform-hierarchy.start.js?raw";
 import solution03 from "./lessons/03-transform-hierarchy.solution.js?raw";
+import start03 from "./lessons/03-transform-hierarchy.start.js?raw";
 import doc04 from "./lessons/04-animation-interaction.md?raw";
-import start04 from "./lessons/04-animation-interaction.start.js?raw";
 import solution04 from "./lessons/04-animation-interaction.solution.js?raw";
+import start04 from "./lessons/04-animation-interaction.start.js?raw";
 import doc05 from "./lessons/05-showcase-gui.md?raw";
-import start05 from "./lessons/05-showcase-gui.start.js?raw";
 import solution05 from "./lessons/05-showcase-gui.solution.js?raw";
+import start05 from "./lessons/05-showcase-gui.start.js?raw";
 
 export interface Lesson {
 	slug: string;
@@ -29,7 +29,8 @@ export const lessons: Lesson[] = [
 		slug: "01-hello-cube",
 		index: 1,
 		title: "Hello Cube：第一个 3D 场景",
-		summary: "认识 Scene、ArcRotateCamera、HemisphericLight，让一个立方体转起来。",
+		summary:
+			"认识 Scene、ArcRotateCamera、HemisphericLight，让一个立方体转起来。",
 		markdown: doc01,
 		starterCode: start01,
 		solutionCode: solution01,
