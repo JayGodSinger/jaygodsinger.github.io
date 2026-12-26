@@ -29,12 +29,32 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 				icon: "mingcute:book-2-ai-line",
 			},
 			{
+				// 为什么学软件编程（系列总览，对应 posts/coding/why/index.md）
+				name: "为什么学软件编程",
+				url: "/posts/coding/why/",
+				icon: "mingcute:question-line",
+			},
+			{
 				// Web3D 互动课堂（独立 Playground 页面，external 避开 swup 接管）
 				name: "Web3D课堂",
 				url: "/web3d/",
 				icon: "mingcute:cube-3d-line",
 				external: true,
 			},
+			{
+				// Web3D 编程平台（IDE，课程编程与实战，附带课程源码）
+				name: "Web3D 编程平台",
+				url: "https://github.com/k18edu/ide-web3d",
+				icon: "mingcute:code-line",
+				external: true,
+			},
+			{
+				// Web3D 商业案例（课程宣传素材与实战项目展示）
+				name: "Web3D 商业案例",
+				url: "https://aieduverse.github.io/Web3D",
+				icon: "mingcute:cube-3d-line",
+				external: true,
+			}
 		],
 	});
 
@@ -43,6 +63,19 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		name: "AI音乐",
 		url: "/archive/?category=AI%E9%9F%B3%E4%B9%90",
 		icon: "mingcute:music-2-ai-line",
+		children: [
+			{
+				name: "AI音乐文章",
+				url: "/archive/?category=AI%E9%9F%B3%E4%B9%90",
+				icon: "mingcute:book-2-ai-line",
+			},
+			{
+				// 为什么学音乐（系列总览，对应 posts/aigc/ai-music/why/index.md）
+				name: "为什么学音乐",
+				url: "/posts/aigc/ai-music/why/",
+				icon: "mingcute:question-line",
+			},
+		],
 	});
 
 	// AI 短剧工坊
@@ -50,6 +83,19 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		name: "AI短剧",
 		url: "/archive/?category=AI%E7%9F%AD%E5%89%A7",
 		icon: "mingcute:video-ai-line",
+		children: [
+			{
+				name: "AI短剧文章",
+				url: "/archive/?category=AI%E7%9F%AD%E5%89%A7",
+				icon: "mingcute:book-2-ai-line",
+			},
+			{
+				// 为什么要学 AI 影视短剧（系列总览，对应 posts/aigc/ai-video/why/index.md）
+				name: "为什么要学 AI 影视短剧",
+				url: "/posts/aigc/ai-video/why/",
+				icon: "mingcute:question-line",
+			},
+		],
 	});
 
 	// AI 工具导航（顶层直达）
