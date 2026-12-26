@@ -1,7 +1,6 @@
 ---
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { Icon } from "astro-icon/components";
+import catalog from "@/data/web3d/catalog.json";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import { url } from "@/utils/url-utils";
 
@@ -11,13 +10,11 @@ type Course = {
 	title: string;
 	level: string;
 	summary: string;
+	example: string[];
 };
 
 // 课程目录副本，同步自 ../EduWeb3D/IDE/public/courses/catalog.json；EduBlog 独立构建，不能跨仓库读取
-const catalogPath = fileURLToPath(
-	new URL("../data/web3d/catalog.json", import.meta.url),
-);
-const courses: Course[] = JSON.parse(readFileSync(catalogPath, "utf-8"));
+const courses: Course[] = catalog;
 
 const groups = [
 	{ engine: "three", label: "Three.js", tagline: "场景、材质、光照与交互" },
@@ -29,6 +26,7 @@ const groups = [
 	courses: courses.filter((course) => course.engine === group.engine),
 }));
 
+const IDE_BASE = "https://k18edu.github.io/ide-web3d/";
 const title = "Web3D 互动课堂";
 const description =
 	"按 Three.js、Babylon.js、Shader、WebGPU 四个领域编排的 Web3D 课程目录。";
@@ -46,19 +44,46 @@ const description =
         返回课程
       </a>
 
-      <h1 class="text-3xl md:text-[2.25rem]/[2.75rem] font-bold leading-tight text-neutral-900 dark:text-neutral-100">
-        {title}
-      </h1>
-      <p class="mt-3 text-neutral-600 dark:text-neutral-400 leading-relaxed">
-        按领域浏览 Web3D 课程：Three.js、Babylon.js、Shader 与 WebGPU，共 {courses.length} 节。课程代码与课件在 Web3D IDE
-        中打开即可运行，无需安装环境。
-      </p>
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="flex items-start gap-3.5">
+          <div
+            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-(--line-divider) text-(--primary)"
+            aria-hidden="true"
+          >
+            <Icon name="material-symbols:menu-book" class="text-2xl" />
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-3xl md:text-[2.25rem]/[2.75rem] font-bold leading-tight text-neutral-900 dark:text-neutral-100">
+                {title}
+              </h1>
+              <span class="text-xs px-2.5 py-1 rounded-full border border-(--line-divider) text-neutral-500 dark:text-neutral-400">
+                {groups.length} 个领域 · {courses.length} 节课程
+              </span>
+            </div>
+            <p class="mt-2 text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              按领域浏览 Web3D 课程：Three.js、Babylon.js、Shader 与 WebGPU。点击课程卡片可打开对应的
+              3D 示例演示，无需安装环境。
+            </p>
+          </div>
+        </div>
+        <a
+          href={IDE_BASE}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-no-swup
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-(--line-divider) text-sm font-medium text-(--primary) hover:border-(--primary) transition-colors"
+        >
+          打开 Web3D IDE
+          <Icon name="material-symbols:arrow-forward" class="text-base" />
+        </a>
+      </div>
 
       <web3d-tabs class="mt-6 block">
         <div
           role="tablist"
           aria-label="Web3D 课程领域"
-          class="flex flex-wrap gap-2 border-b border-(--line-divider)"
+          class="web3d-tablist flex flex-nowrap overflow-x-auto border-b border-(--line-divider)"
         >
           {
             groups.map((group, index) => (
@@ -66,15 +91,15 @@ const description =
                 type="button"
                 role="tab"
                 data-engine={group.engine}
+                data-active={index === 0 ? "" : undefined}
                 aria-selected={index === 0 ? "true" : "false"}
-                class={`web3d-tab px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors ${
-                  index === 0
-                    ? "border-(--primary) text-(--primary)"
-                    : "border-transparent text-neutral-500 dark:text-neutral-400 hover:text-(--primary)"
-                }`}
+                tabindex={index === 0 ? "0" : "-1"}
+                class="web3d-tab inline-flex shrink-0 items-center gap-1.5 px-3 py-2.5 text-sm font-medium border-b-2 border-transparent text-neutral-500 dark:text-neutral-400 hover:text-(--primary) transition-colors"
               >
                 {group.label}
-                <span class="ml-1.5 text-xs opacity-70">{group.courses.length}</span>
+                <span class="web3d-tab-count text-xs px-1.5 py-0.5 rounded-full border border-(--line-divider)">
+                  {group.courses.length}
+                </span>
               </button>
             ))
           }
@@ -94,7 +119,7 @@ const description =
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {group.courses.map((course) => (
                   <a
-                    href="https://k18edu.github.io/ide-web3d/"
+                    href={`${IDE_BASE}${course.example[0]}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-no-swup
@@ -125,6 +150,42 @@ const description =
   </div>
 </MainGridLayout>
 
+<style>
+  .web3d-tablist {
+    scrollbar-width: none;
+  }
+
+  .web3d-tablist::-webkit-scrollbar {
+    display: none;
+  }
+
+  web3d-tabs [role="tablist"] button[data-active] {
+    border-bottom-color: var(--primary);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  web3d-tabs [role="tablist"] button[data-active] .web3d-tab-count {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  web3d-tabs [data-engine-panel]:not([hidden]) {
+    animation: web3d-panel-in 180ms ease-out;
+  }
+
+  @keyframes web3d-panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
 <script slot="head" is:inline>
   if (!customElements.get("web3d-tabs")) {
     class Web3dTabs extends HTMLElement {
@@ -134,12 +195,25 @@ const description =
         this.select(button.dataset.engine, true);
       };
 
+      handleKeydown = (event) => {
+        const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+        if (!step) return;
+        const buttons = [...this.querySelectorAll("button[data-engine]")];
+        const index = buttons.indexOf(document.activeElement);
+        if (index < 0) return;
+        event.preventDefault();
+        const next = buttons[(index + step + buttons.length) % buttons.length];
+        next.focus();
+        this.select(next.dataset.engine, true);
+      };
+
       handleHashChange = () => {
         this.select(location.hash.slice(1), false);
       };
 
       connectedCallback() {
         this.addEventListener("click", this.handleClick);
+        this.addEventListener("keydown", this.handleKeydown);
         window.addEventListener("hashchange", this.handleHashChange);
         const hashEngine = location.hash.slice(1);
         this.select(
@@ -152,6 +226,7 @@ const description =
 
       disconnectedCallback() {
         this.removeEventListener("click", this.handleClick);
+        this.removeEventListener("keydown", this.handleKeydown);
         window.removeEventListener("hashchange", this.handleHashChange);
       }
 
@@ -159,12 +234,9 @@ const description =
         if (!engine) return;
         this.querySelectorAll("button[data-engine]").forEach((button) => {
           const active = button.dataset.engine === engine;
+          button.toggleAttribute("data-active", active);
           button.setAttribute("aria-selected", String(active));
-          button.classList.toggle("border-(--primary)", active);
-          button.classList.toggle("text-(--primary)", active);
-          button.classList.toggle("border-transparent", !active);
-          button.classList.toggle("text-neutral-500", !active);
-          button.classList.toggle("dark:text-neutral-400", !active);
+          button.tabIndex = active ? 0 : -1;
         });
         this.querySelectorAll("[data-engine-panel]").forEach((panel) => {
           panel.hidden = panel.dataset.enginePanel !== engine;

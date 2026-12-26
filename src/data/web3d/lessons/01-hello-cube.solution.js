@@ -12,7 +12,11 @@ const createScene = function (engine, canvas) {
 	);
 	camera.attachControl(canvas, true);
 
-	const light = new BABYLON.HemisphericLight("light",	new BABYLON.Vector3(0, 1, 0),	scene);
+	const light = new BABYLON.HemisphericLight(
+		"light",
+		new BABYLON.Vector3(0, 1, 0),
+		scene,
+	);
 	light.intensity = 0.9;
 
 	const box = BABYLON.MeshBuilder.CreateBox("box", { size: 2 }, scene);
