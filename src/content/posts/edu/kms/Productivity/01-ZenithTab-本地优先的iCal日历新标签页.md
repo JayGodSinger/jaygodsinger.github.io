@@ -1,3 +1,16 @@
+---
+title: ZenithTab：本地优先，iCal 直连
+published: 2026-12-27T00:00:00Z
+description: ZenithTab 新标签页日历插件评测。本地优先、MIT 开源、无账号无跟踪，粘 .ics iCal 链接接入日历，支持多日历分色与重复日程，适合在意隐私的用户。
+image: ""
+tags: ["新标签页", "ZenithTab", "iCal", "日历", "隐私", "Chrome 扩展", "开源", "生产力工具", "KMS", "知识管理"]
+category: "知识管理"
+lang: "zh"
+series: "浏览器工作台插件"
+seriesOrder: 2
+sourceLink: "https://jaygodsinger.github.io/"
+---
+
 # ZenithTab：本地优先，iCal 直连
 
 > 《浏览器工作台插件》系列 · 第 01 篇
@@ -108,3 +121,5 @@ ZenithTab 的倒计时部件不预设一堆节日，而是让你自己填：生�
 > 相关篇目：导览见 `00-系列导览-把日历和倒计时搬进新标签页.md`；现成假期倒数见 iTab 篇；卡片联动见 WeTab 篇；Google 日历真同步见 PresentBoard 篇；动手步骤见 `05-实操-从零摆一个日历加一个倒计时.md`；术语与路径速查见 `附录-术语与操作路径速查.md`。
 >
 > 文中涉及的版本号、许可协议、功能描述以扩展商店与项目页面实时信息为准。
+
+> 本系列所属博客：[知识教育博客网站 — 所有教学入口](https://jaygodsinger.github.io/) | 课程方向：AI 音乐、AI 影视短剧、Web3D / 编程案例与工程源码。

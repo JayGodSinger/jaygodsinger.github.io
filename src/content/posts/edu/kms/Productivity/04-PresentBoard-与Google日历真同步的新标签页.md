@@ -1,3 +1,16 @@
+---
+title: PresentBoard：和 Google 日历真同步的新标签页
+published: 2026-12-27T00:00:00Z
+description: PresentBoard 新标签页插件评测。Google 日历直连 OAuth 实时同步，月/周/年/日程四种视图，倒计时精确到时分秒，只申请替换新标签页权限，适合重度 Google 日历用户。
+image: ""
+tags: ["新标签页", "PresentBoard", "Google 日历", "iCal", "OAuth", "实时同步", "Chrome 扩展", "生产力工具", "KMS", "知识管理"]
+category: "知识管理"
+lang: "zh"
+series: "浏览器工作台插件"
+seriesOrder: 5
+sourceLink: "https://jaygodsinger.github.io/"
+---
+
 # PresentBoard：和 Google 日历真同步的新标签页
 
 > 《浏览器工作台插件》系列 · 第 04 篇
@@ -158,3 +171,5 @@ PresentBoard **只申请「替换新标签页」这一个权限**，不碰你的
 > 相关篇目：导览见 `00-系列导览-把日历和倒计时搬进新标签页.md`；偏好本地存储、零授权见 ZenithTab 篇；想要现成假期倒数见 iTab 篇；偏好卡片联动见 WeTab 篇。
 >
 > 文中涉及的评分、版本、权限与功能描述以扩展商店页面实时信息为准。
+
+> 本系列所属博客：[知识教育博客网站 — 所有教学入口](https://jaygodsinger.github.io/) | 课程方向：AI 音乐、AI 影视短剧、Web3D / 编程案例与工程源码。

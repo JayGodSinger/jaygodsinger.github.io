@@ -1,3 +1,16 @@
+---
+title: WeTab：日历和纪念日联动的 iOS 风工作台
+published: 2026-12-27T00:00:00Z
+description: WeTab 新标签页插件评测。iOS 风卡片组件，二十多个部件，日历与倒计时/纪念日联动，支持账号云同步与深色模式，适合喜欢部件互通的用户。
+image: ""
+tags: ["新标签页", "WeTab", "日历", "倒计时", "纪念日", "iOS", "卡片", "云同步", "Chrome 扩展", "生产力工具", "KMS", "知识管理"]
+category: "知识管理"
+lang: "zh"
+series: "浏览器工作台插件"
+seriesOrder: 4
+sourceLink: "https://jaygodsinger.github.io/"
+---
+
 # WeTab：日历和纪念日联动的 iOS 风工作台
 
 > 《浏览器工作台插件》系列 · 第 03 篇
@@ -128,3 +141,5 @@ WeTab 走的是小组件卡片的路子，视觉上接近 iOS 的组件风格。
 > 相关篇目：导览见 `00-系列导览-把日历和倒计时搬进新标签页.md`；本地优先方案见 ZenithTab 篇；现成假期倒数见 iTab 篇；Google 日历真同步见 PresentBoard 篇；动手步骤见 `05-实操-从零摆一个日历加一个倒计时.md`；术语与路径速查见 `附录-术语与操作路径速查.md`。
 >
 > 文中涉及的用户数、部件数量、功能描述以扩展商店页面实时信息为准。
+
+> 本系列所属博客：[知识教育博客网站 — 所有教学入口](https://jaygodsinger.github.io/) | 课程方向：AI 音乐、AI 影视短剧、Web3D / 编程案例与工程源码。

@@ -1,3 +1,16 @@
+---
+title: 浏览器工作台插件 · 把日历和倒计时搬进新标签页
+published: 2026-12-27T00:00:00Z
+description: 新标签页日历与倒计时工具选型全记录。ZenithTab、iTab、WeTab、PresentBoard 四款工作台插件对比，原生零安装方案、OPML/iCal 接入、农历调休与部件联动，以及动手摆一个日历加一个倒计时的完整步骤。
+image: ""
+tags: ["新标签页", "RSS", "iCal", "日历", "倒计时", "ZenithTab", "iTab", "WeTab", "PresentBoard", "Chrome 扩展", "生产力工具", "KMS", "知识管理"]
+category: "知识管理"
+lang: "zh"
+series: "浏览器工作台插件"
+seriesOrder: 0
+sourceLink: "https://jaygodsinger.github.io/"
+---
+
 # 浏览器工作台插件 · 把日历和倒计时搬进新标签页
 
 一套关于「新标签页日历 + 倒计时」工具的博客系列文档，共 7 个文件。全文不使用表格，对比一律用分点叙述。
@@ -48,3 +61,5 @@
 **数据会变**：文中提到的用户数、评分、版本号、更新日期、放假安排，都是会变的数字，以各扩展商店页面实时显示为准。
 
 **路径会变**：菜单路径和权限文案随浏览器与扩展版本更新而变化，以实际界面为准。
+
+> 本系列所属博客：[知识教育博客网站 — 所有教学入口](https://jaygodsinger.github.io/) | 课程方向：AI 音乐、AI 影视短剧、Web3D / 编程案例与工程源码。
