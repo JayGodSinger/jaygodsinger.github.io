@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jaygodsinger.github.io/sitemap-index.xml
+Host: jaygodsinger.github.io

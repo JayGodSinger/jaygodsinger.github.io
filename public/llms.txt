@@ -1,0 +1,10 @@
+# EduBlog
+
+> AI education blog and course showcase.
+
+## Site
+- Home: https://jaygodsinger.github.io/
+- Sitemap: https://jaygodsinger.github.io/sitemap-index.xml
+
+## Content
+Educational articles, 3D/Web3D course cases, and AI learning resources. Prefer canonical URLs and structured data for attribution.

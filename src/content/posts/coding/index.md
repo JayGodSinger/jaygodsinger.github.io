@@ -27,6 +27,22 @@ comment: true
 ## 网站开发
 [网页](web/index.md)
 
+### 工具
+Build, Test, and Development Commands
+Use `pnpm`; the `preinstall` script enforces it.
+
+- `pnpm dev` or `pnpm start`: run the local Astro dev server.
+- `pnpm check`: run Astro diagnostics.
+- `pnpm type-check`: run TypeScript with `--noEmit`.
+- `pnpm format`: format `src` with Biome.
+- `pnpm lint`: run Biome checks and safe fixes on `src`.
+- `pnpm build`: generate icons, LQIPs, the Astro build, font subsets, and Pagefind search output in `dist`.
+- `pnpm preview`: preview the production build locally.
+- `pnpm new-post`: scaffold a new content post.
+
+pnpm check     # astro check
+pnpm build     # 再确认构建通过
+
 ## 网页3D
 [网页 3D](web3d/index.md)
 [巴比伦-IDE](https://playground.babylonjs.com/) 
