@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UE5 中的 DirectX 12 与 Shader Model 6 完全指南</title>
+<style>
+  :root{
+    --bg:#0f1216; --card:#161b22; --card2:#1c232c; --text:#e6edf3;
+    --muted:#9aa7b4; --accent:#4da3ff; --accent2:#7ee787;
+    --warn:#f0c674; --danger:#ff7b72; --border:#2a323d;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    line-height:1.8; font-size:16px;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:0 22px 100px;}
+  header.hero{
+    padding:70px 22px 50px; text-align:center;
+    background:radial-gradient(1200px 400px at 50% -100px, rgba(77,163,255,.25), transparent);
+    border-bottom:1px solid var(--border);
+  }
+  header.hero .tag{
+    display:inline-block; font-size:13px; letter-spacing:2px; color:var(--accent);
+    border:1px solid var(--border); border-radius:20px; padding:5px 16px; margin-bottom:22px;
+  }
+  header.hero h1{font-size:40px; margin:0 0 16px; line-height:1.25; font-weight:800;
+    background:linear-gradient(90deg,#4da3ff,#7ee787); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  header.hero p{color:var(--muted); font-size:17px; max-width:640px; margin:0 auto;}
+  .meta{margin-top:22px; color:var(--muted); font-size:14px;}
+  h2{font-size:27px; margin:56px 0 18px; padding-left:14px; border-left:4px solid var(--accent);}
+  h3{font-size:20px; margin:34px 0 12px; color:#cfe3ff;}
+  p{margin:14px 0;}
+  a{color:var(--accent);}
+  code{background:#0a0d11; color:#e6edf3; padding:2px 7px; border-radius:5px; font-size:14px;
+    font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;}
+  pre{background:#0a0d11; border:1px solid var(--border); border-radius:10px; padding:18px 20px;
+    overflow-x:auto; font-size:14px; line-height:1.6;}
+  pre code{background:none; padding:0;}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px 26px; margin:22px 0;}
+  .callout{border-radius:12px; padding:16px 20px; margin:22px 0; font-size:15px;}
+  .tip{background:rgba(126,231,135,.08); border:1px solid rgba(126,231,135,.35);}
+  .warn{background:rgba(240,198,116,.08); border:1px solid rgba(240,198,116,.35);}
+  .danger{background:rgba(255,123,114,.08); border:1px solid rgba(255,123,114,.35);}
+  .callout b{display:block; margin-bottom:6px;}
+  table{width:100%; border-collapse:collapse; margin:22px 0; font-size:15px;}
+  th,td{border:1px solid var(--border); padding:12px 14px; text-align:left; vertical-align:top;}
+  th{background:var(--card2); color:#cfe3ff;}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02);}
+  ul,ol{padding-left:24px;}
+  li{margin:8px 0;}
+  .steps{counter-reset:step; list-style:none; padding:0;}
+  .steps li{position:relative; padding:14px 16px 14px 56px; background:var(--card);
+    border:1px solid var(--border); border-radius:10px; margin:12px 0;}
+  .steps li::before{counter-increment:step; content:counter(step);
+    position:absolute; left:14px; top:50%; transform:translateY(-50%);
+    width:30px; height:30px; background:var(--accent); color:#04121f; font-weight:800;
+    border-radius:50%; display:flex; align-items:center; justify-content:center;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr} header.hero h1{font-size:30px}}
+  .kbd{font-size:13px; color:var(--muted);}
+  footer{text-align:center; color:var(--muted); font-size:14px; margin-top:70px;
+    padding-top:26px; border-top:1px solid var(--border);}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="tag">UNREAL ENGINE · 图形渲染</div>
+  <h1>DirectX 12 与 Shader Model 6<br>在 UE5 中的完全指南</h1>
+  <p>从底层原理到项目配置，一次讲清 DX12 与 SM6 是什么、为什么重要、怎么开，以及核显/离线渲染场景下的实战取舍。</p>
+  <div class="meta">虚幻引擎 5 · Windows 平台 · 教学长文</div>
+</header>
+
+<div class="wrap">
+
+  <h2>一、先理清三个概念</h2>
+  <p>很多人把 DirectX 12、Shader Model 6、RHI 混为一谈。它们其实是三个不同层次的东西：</p>
+  <table>
+    <tr><th>概念</th><th>是什么</th><th>谁决定它</th></tr>
+    <tr><td><b>DirectX 12 (DX12)</b></td><td>微软的底层图形 API，负责 CPU 与 GPU 的通信调度，比 DX11 更接近硬件、开销更低</td><td>操作系统 + 显卡驱动 + 引擎 RHI 设置</td></tr>
+    <tr><td><b>Shader Model 6 (SM6)</b></td><td>着色器模型的版本，定义了着色器能用哪些指令（如 Wave 波内操作、16 位数据类型）</td><td>显卡硬件能力 + 引擎编译的着色器格式</td></tr>
+    <tr><td><b>RHI</b></td><td>渲染硬件接口，UE 在 DX12 / DX11 / Vulkan 之上做的抽象层</td><td>项目设置（Project Settings）</td></tr>
+  </table>
+  <div class="callout tip">
+    <b>一句话关系</b>
+    UE 通过 <b>RHI</b> 选择用哪个图形 API（比如 DX12），而 DX12 之上又能编译出 <b>SM6</b> 版本的着色器。SM6 必须搭配 DX12 使用，<b>DX11 不支持 SM6</b>。
+  </div>
+
+  <h2>二、为什么 UE5 离不开 SM6</h2>
+  <p>UE5 的几大招牌功能，底层都依赖 DX12 + SM6 提供的能力。没有它们，这些功能直接灰掉或报错：</p>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">Nanite 虚拟几何体</h3><p style="margin:0;color:var(--muted)">海量三角形自动流式加载，无需手做 LOD。<b>官方明确：Nanite 在 Windows 上要求 DX12，不再支持 DX11。</b></p></div>
+    <div class="card"><h3 style="margin-top:0">Lumen 全局光照</h3><p style="margin:0;color:var(--muted)">实时动态间接光与反射。软件光追需要 SM6；硬件光追还需 RTX 20 系 / RX 6000 系以上显卡。</p></div>
+    <div class="card"><h3 style="margin-top:0">虚拟阴影贴图 VSM</h3><p style="margin:0;color:var(--muted)">任意距离都保持清晰的动态阴影，同样依赖 DX12 + SM6。</p></div>
+    <div class="card"><h3 style="margin-top:0">硬件光线追踪</h3><p style="margin:0;color:var(--muted)">路径追踪、Lumen 硬件模式的前提，只在 DX12 下可用。</p></div>
+  </div>
+  <p style="margin-top:20px">从 <b>UE 5.1 起，新建项目默认就是「DX12 + SM6」</b>。引擎在 PC 上会按降序尝试已启用的着色器模型——SM5 和 SM6 都勾时优先用 SM6，硬件不支持再回退 SM5。</p>
+
+  <h2>三、SM6 到底强在哪（技术向）</h2>
+  <p>SM6 相比 SM5 的核心升级，是引入了 <b>Wave 波内操作（Wave Intrinsics）</b>：</p>
+  <ul>
+    <li>早期着色器模型只暴露「单个线程」，SM6 允许显式利用 GPU 的 SIMD 并行能力——同一核心上数十个线程锁步执行时可直接互通数据。</li>
+    <li>可消除部分屏障（barrier）结构，加速流压缩、归约、排序、直方图等算法。</li>
+    <li>配合 DXC 新编译器，支持 16 位数据类型，着色器编译更快、体积更小。</li>
+  </ul>
+  <div class="callout tip"><b>对 UE 的意义</b>Nanite 的剔除与集群渲染、GPU Scene 等系统大量依赖 Wave 操作，这正是它们「必须 SM6」的底层原因。</div>
+
+  <h2>四、如何开启 SM6（实操）</h2>
+  <h3>方法一：编辑器设置（推荐）</h3>
+  <ol class="steps">
+    <li>菜单 <b>编辑 → 项目设置 → 平台（Platforms）→ Windows</b></li>
+    <li>在「目标 RHI / Targeted RHIs」中，把 <b>默认 RHI（Default RHI）</b> 设为 <b>DirectX 12</b></li>
+    <li>勾选 <b>DirectX 12 (SM6)</b>（部分版本显示为「SM6, Experimental」）</li>
+    <li><b>重启编辑器</b>——RHI 更改必须重启才生效，引擎会重新编译全部着色器</li>
+  </ol>
+  <div class="callout tip"><b>验证是否生效</b>鼠标悬停在编辑器右上角项目名上，弹出的信息里看到 <b>D3D12 / SM6</b> 即成功。</div>
+
+  <h3>方法二：改配置文件</h3>
+  <p>编辑器打不开时，直接编辑项目目录 <code>Config/DefaultEngine.ini</code>：</p>
+  <pre><code>[/Script/WindowsTargetPlatform.WindowsTargetSettings]
+DefaultGraphicsRHI=DefaultGraphicsRHI_DX12
+-D3D12TargetedShaderFormats=PCD3D_SM5
++D3D12TargetedShaderFormats=PCD3D_SM6</code></pre>
+
+  <h2>五、进阶：只在离线渲染（MRQ）时启用 SM6</h2>
+  <p>SM6 属于 RHI 层面，<b>不是影片渲染队列（MRQ）里的独立开关</b>。想「平时编辑器跑 DX11 保持流畅，出图时用 DX12/SM6」，正确做法是：</p>
+  <ol class="steps">
+    <li>项目设置里默认 RHI 保持 <b>DX11</b>，但<b>仍勾选</b> D3D12 目标着色器格式里的 <b>SM6</b>（把 SM6 着色器编出来备用，日常不受影响）</li>
+    <li>关闭编辑器，用命令行强制 DX12 渲染：<br>
+    <pre style="margin-top:10px"><code>UnrealEditor-Cmd.exe "工程路径\xxx.uproject" ^
+  -dx12 -game ^
+  -MoviePipelineConfig="/Game/你的MRQ预设.你的MRQ预设" ^
+  -windowed -resx=1920 -resy=1080 -log -notexturestreaming</code></pre></li>
+  </ol>
+  <p><code>-dx12</code> 强制本次走 DX12/SM6，配合第一步编好的 SM6 着色器即可离线出高质量图，而平时双击打开编辑器仍是 DX11，互不干扰。</p>
+
+  <h2>六、常见问题排查</h2>
+  <table>
+    <tr><th>现象</th><th>原因 / 解决</th></tr>
+    <tr><td>SM6 选项灰色点不动</td><td>先确认「默认 RHI = DirectX 12」，再勾 SM6；重启后仍灰则更新显卡驱动与 Windows 版本</td></tr>
+    <tr><td>提示 Missing support for advanced rendering features</td><td>显卡或系统过旧、驱动未更新；或项目 RHI 未正确设为 DX12</td></tr>
+    <tr><td>GPU crashed / D3D Device Removed</td><td>显存不足或 GPU 超时。核显可降画质；MRQ 渲染可设 <code>r.D3D12.GPUTimeout=0</code>（谨慎，可能死机）</td></tr>
+    <tr><td>开启后编辑器极卡</td><td>Nanite/Lumen/VSM 很吃性能，集显建议用软件光追、降低采样、关闭硬件光追</td></tr>
+  </table>
+
+  <div class="callout warn">
+    <b>核显 / 入门显卡用户提醒</b>
+    像 AMD Radeon 760M（Ryzen 8600G 核显）这类 RDNA3 核显硬件层面支持 DX12/SM6，功能能开，但 Nanite + Lumen 全开会很吃力。学习练手没问题；追求流畅就把全局光照改成 SSGI、阴影改回常规阴影图，内存尽量上 32GB 双通道（核显共享内存）。
+  </div>
+
+  <h2>七、一句话总结</h2>
+  <div class="card">
+    <p style="margin:0;font-size:17px"><b>DX12</b> 是更高效的图形 API，<b>SM6</b> 是解锁 UE5 次世代功能（Nanite / Lumen / VSM / 光追）的着色器门槛，二者绑定使用。开启方式：项目设置里把默认 RHI 设为 DX12 并勾选 SM6，重启即可。硬件不够时，可用「日常 DX11 + 离线 MRQ 强制 DX12」的组合兼顾流畅与画质。</p>
+  </div>
+
+  <footer>
+    UE5 · DirectX 12 & Shader Model 6 教学指南<br>
+    本文为技术科普与实操总结，具体选项位置可能随引擎版本略有差异，请以你使用的版本官方文档为准。
+  </footer>
+
+</div>
+</body>
+</html>

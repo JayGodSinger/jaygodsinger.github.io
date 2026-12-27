@@ -1,3 +1,16 @@
+---
+title: VideoClaw 实战手记 · AI 影视短剧制作全流程
+published: 2026-12-27T00:00:00Z
+description: 从剧本到成片，VideoClaw AI 影视短剧制作全流程实战指南。涵盖剧本解析、角色与场景资产、Nano Banana 分镜图生成、LTX/Veo 3.1/MiniMax H3/Wan 3.0/Seedance 2.0/Agnes Video 2.5 模型选型，以及 5 分钟短片 2 小时完整实战。
+image: ""
+tags: ["AI 影视短剧", "AI 视频", "VideoClaw", "分镜", "Nano Banana", "Veo 3.1", "Wan 3.0", "LTX", "Seedance 2.0", "Agnes Video 2.5", "AIGC"]
+category: "AI 影视短剧"
+lang: "zh"
+series: "VideoClaw 实战手记"
+seriesOrder: 0
+sourceLink: "https://jaygodsinger.github.io/"
+---
+
 # VideoClaw 实战手记 · 系列索引
 
 > 从一段剧本到一支成片，AI 影视制作到底怎么落地？
