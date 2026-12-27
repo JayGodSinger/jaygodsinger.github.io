@@ -1,3 +1,16 @@
+---
+title: 拾页 · Shiye Tab —— 好看的中文信息看板，但缺快捷链接
+published: 2026-12-27T00:00:00Z
+description: 拾页 · Shiye Tab 国产中文新标签页信息看板评测。支持自定义 RSS/Atom/JSON Feed，卡片式布局，但缺常用网站快捷入口；给出 Tabloid/Speedtab/Webdoka/ARC Tab 替代方案。
+image: ""
+tags: ["RSS", "拾页", "Shiye", "新标签页", "KMS", "知识管理"]
+category: "知识管理"
+lang: "zh"
+series: "RSS 工具选型实录"
+seriesOrder: 5
+sourceLink: "https://jaygodsinger.github.io/"
+---
+
 # 拾页 · Shiye Tab —— 好看的中文信息看板，但缺快捷链接
 
 > 这是博客系列的第 5 篇。完整背景见《00-总览》。
@@ -46,3 +59,5 @@
 ## 下一篇
 
 如果要“开源、可定制、真正融合 Panda 看板和 RSS”，重点看 **ZenithTab**。
+
+> 本系列所属博客：[知识教育博客网站 — 所有教学入口](https://jaygodsinger.github.io/) | 课程方向：AI 音乐、AI 影视短剧、Web3D / 编程案例与工程源码。

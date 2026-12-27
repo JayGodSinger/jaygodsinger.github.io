@@ -1,3 +1,16 @@
+---
+title: 从 Feeder 到开源新标签页：一个 RSS 工具的选型实录
+published: 2026-12-27T00:00:00Z
+description: RSS 工具选型全记录：为什么放弃 Feeder.co、Panda New Tab 的局限、传统 RSS 阅读器对比、Webdoka/拾页/ZenithTab 新标签页方案、开源综合体备选，以及 OPML 订阅迁移实操。
+image: ""
+tags: ["RSS", "RSS 阅读器", "新标签页", "Feeder", "Panda", "Webdoka", "ZenithTab", "拾页", "FreshRSS", "OPML", "KMS", "知识管理"]
+category: "知识管理"
+lang: "zh"
+series: "RSS 工具选型实录"
+seriesOrder: 0
+sourceLink: "https://jaygodsinger.github.io/"
+---
+
 # 从 Feeder 到开源新标签页：一个 RSS 工具的选型实录
 
 这是一个真实对话整理而成的博客系列。起因很简单：想找一个“在 Chrome 里能看到订阅列表、点标题就能读文章”的 RSS 工具，结果发现常推荐的 Feeder.co 国内用不了，从此踏上了选型之路。
@@ -38,3 +51,5 @@
 ## 关于 OPML 的提醒
 
 OPML 只是一份“订阅地址清单”，**不包含**已读未读、收藏、标签、过滤规则。换工具时这些状态通常带不走，需要单独处理。
+
+> 本系列所属博客：[知识教育博客网站 — 所有教学入口](https://jaygodsinger.github.io/) | 课程方向：AI 音乐、AI 影视短剧、Web3D / 编程案例与工程源码。

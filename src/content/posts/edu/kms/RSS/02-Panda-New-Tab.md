@@ -1,3 +1,16 @@
+---
+title: Panda New Tab —— 漂亮，但不是你要的 RSS 阅读器
+published: 2026-12-27T00:00:00Z
+description: Panda New Tab 新标签页资讯仪表盘评测。预设 200+ 资讯源、9 种布局，但不支持自由添加任意 RSS 源，RSS/OPML 导入失效，不适合订阅自定义网站。
+image: ""
+tags: ["RSS", "Panda", "新标签页", "Chrome 扩展", "KMS", "知识管理"]
+category: "知识管理"
+lang: "zh"
+series: "RSS 工具选型实录"
+seriesOrder: 2
+sourceLink: "https://jaygodsinger.github.io/"
+---
+
 # Panda New Tab —— 漂亮，但不是你要的 RSS 阅读器
 
 > 这是博客系列的第 2 篇。完整背景见《00-总览》。
@@ -46,3 +59,5 @@ Panda New Tab（原名 Panda 5，开发者 Panda Network）是一个**“新标�
 ## 下一篇
 
 转向真正能“加任意订阅源”的**传统 RSS 阅读器**。
+
+> 本系列所属博客：[知识教育博客网站 — 所有教学入口](https://jaygodsinger.github.io/) | 课程方向：AI 音乐、AI 影视短剧、Web3D / 编程案例与工程源码。

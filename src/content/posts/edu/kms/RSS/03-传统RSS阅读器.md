@@ -1,3 +1,16 @@
+---
+title: 传统 RSS 阅读器 —— 能加任意源的纯阅读方案
+published: 2026-12-27T00:00:00Z
+description: 传统 RSS 阅读器全景：Feedbro、流光 RSS、Fluent Reader、QuiteRSS、NetNewsWire、FreshRSS、Miniflux，以及 FreshRSS Docker 一键启动。适合订阅任意源、纯阅读、自建后端。
+image: ""
+tags: ["RSS", "传统阅读器", "Feedbro", "流光", "FreshRSS", "Miniflux", "KMS", "知识管理"]
+category: "知识管理"
+lang: "zh"
+series: "RSS 工具选型实录"
+seriesOrder: 3
+sourceLink: "https://jaygodsinger.github.io/"
+---
+
 # 传统 RSS 阅读器 —— 能加任意源的纯阅读方案
 
 > 这是博客系列的第 3 篇。完整背景见《00-总览》。
@@ -51,3 +64,5 @@ services:
 ## 下一篇
 
 回到浏览器新标签页，看看 **Webdoka** 怎么把“快捷链接 + RSS”塞进一页。
+
+> 本系列所属博客：[知识教育博客网站 — 所有教学入口](https://jaygodsinger.github.io/) | 课程方向：AI 音乐、AI 影视短剧、Web3D / 编程案例与工程源码。

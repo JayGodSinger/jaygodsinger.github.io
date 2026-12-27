@@ -1,3 +1,16 @@
+---
+title: Webdoka New Tab —— 新标签页里的 RSS 组件
+published: 2026-12-27T00:00:00Z
+description: Webdoka New Tab 新标签页仪表盘与 RSS 小组件使用说明。卡片式书签、快捷网站链接与 RSS 订阅流合一，但最多 8 个源且不支持 OPML 导入。
+image: ""
+tags: ["RSS", "Webdoka", "新标签页", "Chrome 扩展", "KMS", "知识管理"]
+category: "知识管理"
+lang: "zh"
+series: "RSS 工具选型实录"
+seriesOrder: 4
+sourceLink: "https://jaygodsinger.github.io/"
+---
+
 # Webdoka New Tab —— 新标签页里的 RSS 组件
 
 > 这是博客系列的第 4 篇。完整背景见《00-总览》。
@@ -41,3 +54,5 @@ Webdoka 的 RSS 是作为**小组件（Widget）**存在的，添加过程就是
 ## 下一篇
 
 如果喜欢中文信息看板，可以看 **拾页 · Shiye Tab**；但它在快捷链接上有取舍。
+
+> 本系列所属博客：[知识教育博客网站 — 所有教学入口](https://jaygodsinger.github.io/) | 课程方向：AI 音乐、AI 影视短剧、Web3D / 编程案例与工程源码。

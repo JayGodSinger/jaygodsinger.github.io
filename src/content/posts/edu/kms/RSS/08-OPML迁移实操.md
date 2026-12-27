@@ -1,3 +1,16 @@
+---
+title: OPML 迁移实操 —— 把 feeds.opml 搬进各个工具
+published: 2026-12-27T00:00:00Z
+description: OPML 订阅迁移实操指南。OPML 结构、各工具支持情况（Feedbro/FreshRSS/Feedly/Webdoka/ZenithTab）、手动提取 xmlUrl、中转方案、OPML 转 ZenithTab JSON 脚本思路。
+image: ""
+tags: ["RSS", "OPML", "迁移", "Webdoka", "ZenithTab", "KMS", "知识管理"]
+category: "知识管理"
+lang: "zh"
+series: "RSS 工具选型实录"
+seriesOrder: 8
+sourceLink: "https://jaygodsinger.github.io/"
+---
+
 # OPML 迁移实操 —— 把 feeds.opml 搬进各个工具
 
 > 这是博客系列的第 8 篇。完整背景见《00-总览》。
@@ -105,3 +118,5 @@ for outline in root.iter('outline'):
 - 想彻底自动化 → 脚本把 OPML 转成目标工具的 JSON（ZenithTab）
 
 到这里，从“Feeder 用不了”到“开源自建 + OPML 迁移”的完整选型路径就走完了。
+
+> 本系列所属博客：[知识教育博客网站 — 所有教学入口](https://jaygodsinger.github.io/) | 课程方向：AI 音乐、AI 影视短剧、Web3D / 编程案例与工程源码。

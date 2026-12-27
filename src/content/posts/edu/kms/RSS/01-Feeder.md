@@ -1,3 +1,16 @@
+---
+title: Feeder.co —— 起点，以及为什么放弃它
+published: 2026-12-27T00:00:00Z
+description: Feeder.co 在线 RSS 阅读服务国内访问不稳定，不适合作为主力订阅管理工具。文中给出 Inoreader/Feedly/语鲸对比、OPML 导出建议，并说明为什么应转向国内可直连、本地扩展或自建方案。
+image: ""
+tags: ["RSS", "Feeder", "RSS 阅读器", "OPML", "KMS", "知识管理"]
+category: "知识管理"
+lang: "zh"
+series: "RSS 工具选型实录"
+seriesOrder: 1
+sourceLink: "https://jaygodsinger.github.io/"
+---
+
 # Feeder.co —— 起点，以及为什么放弃它
 
 > 这是博客系列的第 1 篇。完整背景见《00-总览》。
@@ -26,3 +39,5 @@ Feeder.co 是一个在线 RSS 阅读服务，提供了 `feeder.co/reader` 这样
 ## 下一篇
 
 既然在线服务不稳，那就回到浏览器本地 —— 下一篇聊聊 **Panda New Tab**。
+
+> 本系列所属博客：[知识教育博客网站 — 所有教学入口](https://jaygodsinger.github.io/) | 课程方向：AI 音乐、AI 影视短剧、Web3D / 编程案例与工程源码。

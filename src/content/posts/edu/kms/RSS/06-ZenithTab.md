@@ -1,3 +1,16 @@
+---
+title: ZenithTab —— 最接近“Panda + RSS 综合体”的开源方案
+published: 2026-12-27T00:00:00Z
+description: ZenithTab 开源新标签页评测。MIT 许可、Manifest V3、本地优先、无跟踪。支持快捷链接、RSS/Atom 小部件、自由网格、多页面，附安装、源码结构与 OPML 迁移方案。
+image: ""
+tags: ["RSS", "ZenithTab", "新标签页", "开源", "Chrome 扩展", "KMS", "知识管理"]
+category: "知识管理"
+lang: "zh"
+series: "RSS 工具选型实录"
+seriesOrder: 6
+sourceLink: "https://jaygodsinger.github.io/"
+---
+
 # ZenithTab —— 最接近“Panda + RSS 综合体”的开源方案
 
 > 这是博客系列的第 6 篇。完整背景见《00-总览》。这是整个系列的落点。
@@ -84,3 +97,5 @@ ZenithTab 支持“添加任意 RSS / Atom 源”和“整个仪表盘导出 / �
 ## 下一篇
 
 看看其他开源备选，以及 OPML 迁移的具体操作。
+
+> 本系列所属博客：[知识教育博客网站 — 所有教学入口](https://jaygodsinger.github.io/) | 课程方向：AI 音乐、AI 影视短剧、Web3D / 编程案例与工程源码。
