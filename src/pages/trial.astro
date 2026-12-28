@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>零基础也能做出来 · 免费试学 Web 3D 编程</title>
+<meta name="description" content="不用装环境，点一下就在浏览器跑出第一个 3D / 网页作品。试学免费，配套在线 IDE 边写边看。" />
+<style is:global>
+  :root{
+    --bg:#0b0f17; --bg2:#111826; --card:#161f30; --line:#24304440;
+    --txt:#e6ebf2; --txt2:#9fb0c8; --brand:#5b8cff; --brand2:#7c5cff;
+    --ok:#37d39b; --warn:#ffcc4d; --radius:16px;
+    --max:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%,#1a2438 0%,transparent 60%),
+               radial-gradient(1000px 500px at 0% 10%,#151d2e 0%,transparent 55%),
+               var(--bg);
+    color:var(--txt);line-height:1.7;padding-top:64px;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  /* 顶栏 */
+  header{position:fixed;top:0;left:0;right:0;height:64px;z-index:50;
+    background:#0b0f17cc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;letter-spacing:.5px;font-size:18px}
+  .logo span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav a.btn{padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600}
+  .btn{display:inline-block;cursor:pointer;border:none;font-family:inherit}
+  .btn-primary{background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;
+    padding:13px 26px;border-radius:999px;font-weight:700;font-size:15px;
+    box-shadow:0 8px 24px #5b8cff33;transition:transform .15s,box-shadow .15s}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px #5b8cff55}
+  .btn-ghost{background:transparent;border:1px solid #2c3a55;color:var(--txt);
+    padding:12px 24px;border-radius:999px;font-weight:600;font-size:15px}
+  .btn-ghost:hover{border-color:var(--brand);color:#fff}
+  /* Hero */
+  .hero{padding:70px 0 50px;text-align:center}
+  .badge{display:inline-block;font-size:13px;color:var(--txt2);
+    border:1px solid #2c3a55;border-radius:999px;padding:5px 14px;margin-bottom:22px}
+  .badge b{color:var(--ok)}
+  h1{font-size:44px;line-height:1.15;font-weight:900;letter-spacing:-.5px;margin-bottom:18px}
+  h1 .g{background:linear-gradient(90deg,#5b8cff,#7c5cff,#37d39b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.sub{font-size:18px;color:var(--txt2);max-width:640px;margin:0 auto 30px}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+  .cta-note{font-size:13px;color:var(--txt2)}
+  .cta-note kbd{background:#1c2740;border:1px solid #2c3a55;border-radius:5px;padding:1px 7px;font-size:12px}
+  /* Demo 预览框 */
+  .demo{max-width:860px;margin:44px auto 0;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 60px #0006}
+  .demo-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#0e1420;border-bottom:1px solid var(--line)}
+  .demo-bar .dot{width:12px;height:12px;border-radius:50%;background:#2c3a55}
+  .demo-bar .dot:nth-child(1){background:#ff5f56}.demo-bar .dot:nth-child(2){background:#ffbd2e}.demo-bar .dot:nth-child(3){background:#27c93f}
+  .demo-bar .url{margin-left:12px;font-size:12px;color:var(--txt2);background:#0b0f17;padding:4px 12px;border-radius:6px}
+  .demo-body{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(400px 200px at 50% 40%,#1a2embed 0%,transparent),
+               linear-gradient(135deg,#0f1626,#131c30);position:relative}
+  .demo-body .cube{width:90px;height:90px;border-radius:14px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));
+    animation:spin 4s linear infinite;box-shadow:0 20px 50px #5b8cff55}
+  @keyframes spin{0%{transform:rotateX(-20deg) rotateY(0)}100%{transform:rotateX(-20deg) rotateY(360deg)}}
+  .demo-body .play{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+    font-size:12px;color:var(--txt2);background:#0b0f17cc;padding:6px 14px;border-radius:999px;border:1px solid #2c3a55}
+  /* 通用 section */
+  section{padding:64px 0}
+  .kicker{color:var(--brand);font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+  h2{font-size:32px;font-weight:800;letter-spacing:-.3px;margin-bottom:14px}
+  .lead{color:var(--txt2);font-size:17px;max-width:640px}
+  .center{text-align:center}.center .lead{margin:0 auto}
+  /* 能做清单 */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:transform .15s,border-color .15s}
+  .card:hover{transform:translateY(-4px);border-color:#2c3a66}
+  .card .ico{font-size:30px;margin-bottom:12px}
+  .card h3{font-size:17px;margin-bottom:8px}
+  .card p{color:var(--txt2);font-size:14px}
+  /* 三步 */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
+  .step .n{width:34px;height:34px;border-radius:50%;background:linear-gradient(90deg,var(--brand),var(--brand2));
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;margin-bottom:14px}
+  .step h3{font-size:17px;margin-bottom:8px}
+  .step p{color:var(--txt2);font-size:14px}
+  /* 对比 */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+  .vs .col{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .vs .col.pro{border-color:#37d39b66;background:linear-gradient(180deg,#12251d,var(--card))}
+  .vs h3{font-size:18px;margin-bottom:6px}
+  .vs .tag{font-size:12px;color:var(--txt2);margin-bottom:16px}
+  .vs ul{list-style:none}
+  .vs li{padding:8px 0 8px 26px;position:relative;font-size:15px;color:var(--txt2)}
+  .vs li.no::before{content:"✕";position:absolute;left:0;color:#ff6b6b;font-weight:700}
+  .vs li.yes::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+  /* 讲师 */
+  .author{display:flex;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:24px;margin-top:30px;text-align:left;max-width:720px;margin-left:auto;margin-right:auto}
+  .author .avatar{width:64px;height:64px;border-radius:50%;flex:none;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+  .author p{color:var(--txt2);font-size:14px;margin-top:6px}
+  /* FAQ */
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 20px;margin-bottom:10px}
+  .faq summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:16px}
+  .faq details p{color:var(--txt2);font-size:14px;padding:0 0 16px}
+  /* 最终 CTA */
+  .final{text-align:center;background:radial-gradient(600px 300px at 50% 0%,#1a2740 0%,transparent),
+         linear-gradient(180deg,#0e1524,#0b0f17);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .final h2{font-size:34px}
+  .perks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 26px}
+  .perk{font-size:13px;color:var(--txt2);background:#131c2e;border:1px solid #2c3a55;border-radius:999px;padding:6px 14px}
+  .perk b{color:var(--ok)}
+  /* 页脚 */
+  footer{padding:40px 0;color:var(--txt2);font-size:13px;text-align:center}
+  footer .links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+  footer a:hover{color:#fff}
+  /* 吸底移动端 CTA */
+  .sticky{display:none}
+  @media(max-width:820px){
+    h1{font-size:33px}h2{font-size:26px}
+    .grid,.steps,.vs{grid-template-columns:1fr}
+    .hero{padding:48px 0 36px}
+    .sticky{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;
+      background:#0b0f17ee;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px;gap:10px}
+    .sticky .btn{flex:1;text-align:center;padding:12px;font-size:14px}
+    body{padding-bottom:64px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">Web<span>3D</span> · 试学</div>
+    <a class="btn btn-primary" href="#trial">▶ 免费试学</a>
+  </div>
+</header>
+
+<!-- ① Hero -->
+<section class="hero wrap" id="trial">
+  <span class="badge">🎁 <b>不用装环境</b> · 点开就能写、能跑、能改</span>
+  <h1>不会写代码，<br/><span class="g">也能做出能跑的 3D / 网页</span></h1>
+  <p class="sub">先用浏览器免费试学：改一行代码，立刻看到画面变化。觉得能做下去，再系统学完整作品。</p>
+  <div class="cta">
+    <a class="btn btn-primary" href="https://k18edu.github.io/ide-web3d/?lesson=solar-system&autorun=1" target="_blank" rel="noopener">▶ 点此在线试玩 · 免安装</a>
+    <a class="btn btn-ghost" href="#can">先看看能做出什么 ↓</a>
+  </div>
+  <div class="cta-note">打开即用 · 无需 Node / 无需配置 · 支持 <kbd>电脑</kbd> <kbd>平板</kbd> <kbd>手机</kbd></div>
+
+  <!-- Demo 预览框 -->
+  <div class="demo">
+    <div class="demo-bar">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="url">ide-web3d · 在线试学 · solar-system</span>
+    </div>
+    <div class="demo-body">
+      <div class="cube"></div>
+      <span class="play">▲ 真实 IDE 里可编辑、可运行、可实时预览</span>
+    </div>
+  </div>
+</section>
+
+<!-- ② 能做出什么 -->
+<section id="can">
+  <div class="wrap">
+    <div class="center">
+      <div class="kicker">What you can build</div>
+      <h2>学完，你能亲手做出这些</h2>
+      <p class="lead">不是看懂，是做出来。每一个都有在线可运行版本，试学就能上手改。</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ico">🌐</div><h3>能用的小网页</h3><p>个人主页、作品集、落地页——半小时做出第一个能发给别人的网页。</p></div>
+      <div class="card"><div class="ico">🧊</div><h3>3D 交互场景</h3><p>旋转的立方体、可拖拽模型、产品 3D 展示，用 three.js 跑在浏览器里。</p></div>
+      <div class="card"><div class="ico">🪐</div><h3>太阳系 / 粒子动画</h3><p>行星公转、粒子特效、Shader 光影，改参数就能看到画面实时变化。</p></div>
+      <div class="card"><div class="ico">🎮</div><h3>小游戏 & 互动</h3><p>用代码控制画面与交互，做出能玩、能分享的小作品。</p></div>
+      <div class="card"><div class="ico">✨</div><h3>AI + 编程</h3><p>IDE 内置 AI，不会写就让 AI 帮你写、帮你改、帮你找 bug。</p></div>
+      <div class="card"><div class="ico">📦</div><h3>能发布的完整作品</h3><p>从试学 Demo，到能上线、能放进作品集的完整项目。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ③ 三步上手 -->
+<section id="how">
+  <div class="wrap">
+    <div class="center">
+      <div class="kicker">How it works</div>
+      <h2>三步，从零到跑起来</h2>
+      <p class="lead">全程在浏览器里完成，不用装任何软件。</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>点开试玩</h3><p>点上方按钮，在线 IDE 直接打开一个能运行的案例，免安装。</p></div>
+      <div class="step"><div class="n">2</div><h3>改一行看变化</h3><p>改个数字、换个颜色，点运行，右侧画面立刻更新——这就是编程的爽感。</p></div>
+      <div class="step"><div class="n">3</div><h3>跟着做出作品</h3><p>试学够用后，进知识星球跟着做完整作品，有答疑、有作业批改。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ④ 对比 -->
+<section id="why">
+  <div class="wrap">
+    <div class="center">
+      <div class="kicker">Free vs. Deeper</div>
+      <h2>试学够你入门，星球带你做完整作品</h2>
+      <p class="lead">免费的部分已经能让你体验到做出东西的快乐；想更快、更深，就往下走一步。</p>
+    </div>
+    <div class="vs">
+      <div class="col">
+        <h3>🆓 免费试学 + 在线 IDE</h3>
+        <div class="tag">零门槛，先体验</div>
+        <ul>
+          <li class="yes">免安装在线 IDE，边写边看</li>
+          <li class="yes">多个可运行案例，随手改</li>
+          <li class="yes">AI 辅助写代码</li>
+          <li class="no">完整作品的逐行拆解</li>
+          <li class="no">报错有人帮你答</li>
+          <li class="no">作业批改 & 学习路径</li>
+        </ul>
+      </div>
+      <div class="col pro">
+        <h3>🚀 知识星球 · 系统学</h3>
+        <div class="tag">做出能发布的完整作品</div>
+        <ul>
+          <li class="yes">完整作品线：从 0 到上线</li>
+          <li class="yes">源码级逐行拆解</li>
+          <li class="yes">遇到报错，随时提问有人答</li>
+          <li class="yes">作业批改 + 学习路径</li>
+          <li class="yes">持续更新 + 同伴一起学</li>
+          <li class="yes">试学里「故意没讲全」的部分</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ 讲师 -->
+<section id="who">
+  <div class="wrap">
+    <div class="center">
+      <div class="kicker">Who's behind</div>
+      <h2>谁在做这套课</h2>
+    </div>
+    <div class="author">
+      <div class="avatar">J</div>
+      <div>
+        <strong>JayGodSinger</strong>
+        <p>前端 / Web3D 开发者，自研在线教学 IDE（ide-web3d），把「边写边看」做成零门槛体验。已沉淀 25 门 three.js / Babylon.js / GLSL / WebGPU 课程，配套可运行案例与作业。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="center">
+      <div class="kicker">FAQ</div>
+      <h2>常见疑问</h2>
+    </div>
+    <div class="faq" style="max-width:720px;margin:30px auto 0">
+      <details><summary>真的不用装任何软件吗？</summary><p>对，全程在浏览器里完成。在线 IDE 打开就能写代码、运行、看效果，不需要装 Node、不用配环境。</p></details>
+      <details><summary>我完全零基础，能学会吗？</summary><p>试学就是为零基础设计的：先让你改一行代码就看到画面变化，先尝到甜头。之后跟着星球的学习路径一步步做完整作品。</p></details>
+      <details><summary>试学免费吗？要多久？</summary><p>试学完全免费。十来分钟就能跑出第一个效果，你可以先体验再决定要不要深入。</p></details>
+      <details><summary>免费的和星球里的有什么区别？</summary><p>免费部分让你「跑起来、体验到乐趣」；星球给的是「能发布的完整作品」做法、源码逐行拆解、报错答疑和作业批改。</p></details>
+      <details><summary>手机 / 平板能用吗？</summary><p>能。IDE 做了响应式适配，电脑、平板、手机都能打开试玩，电脑体验最佳。</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ⑦ 最终 CTA -->
+<section class="final">
+  <div class="wrap" style="padding:60px 20px">
+    <h2>先免费跑出你的第一个作品 🚀</h2>
+    <p class="lead" style="margin:12px auto 0">点开就能写、能跑、能改。觉得能做下去，再进星球系统学。</p>
+    <div class="perks">
+      <span class="perk"><b>免安装</b> 打开即用</span>
+      <span class="perk"><b>免费</b> 试学</span>
+      <span class="perk"><b>AI</b> 辅助</span>
+      <span class="perk"><b>3D</b> 实时预览</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://k18edu.github.io/ide-web3d/?lesson=solar-system&autorun=1" target="_blank" rel="noopener">▶ 免费在线试玩</a>
+      <a class="btn btn-ghost" href="https://wx.zsxq.com/group/15551218841422" target="_blank" rel="noopener">进知识星球 · 系统学 →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://jaygodsinger.github.io/" target="_blank" rel="noopener">主页</a>
+      <a href="https://github.com/k18edu/ide-web3d" target="_blank" rel="noopener">在线 IDE · GitHub</a>
+      <a href="#trial">免费试学</a>
+      <a href="https://wx.zsxq.com/group/15551218841422" target="_blank" rel="noopener">知识星球</a>
+    </div>
+    <div>© 2026 Web3D 试学 · 用 ide-web3d 构建 · AGPL-3.0</div>
+  </div>
+</footer>
+
+<!-- 移动端吸底 CTA -->
+<div class="sticky">
+  <a class="btn btn-primary" href="https://k18edu.github.io/ide-web3d/?lesson=solar-system&autorun=1" target="_blank" rel="noopener">▶ 免费试玩</a>
+  <a class="btn btn-ghost" href="https://wx.zsxq.com/group/15551218841422" target="_blank" rel="noopener">进星球 →</a>
+</div>
+
+</body>
+</html>
