@@ -1,23 +1,83 @@
 ---
 import { Icon } from "astro-icon/components";
 
-// 试学 → 在线 IDE → 知识星球：首页漏斗入口（链接统一在这里改）
+// 首页知识付费漏斗：为什么学 → 在线编程/实时渲染/所见即所得 → 系统学进星球
 const IDE_URL = "https://k18edu.github.io/ide-web3d/?lesson=solar-system&autorun=1";
 const TRIAL_URL = "/trial/";
-// TODO: 替换成真实的知识星球链接
 const PLANET_URL = "https://wx.zsxq.com/group/15551218841422";
+
+const reasons = [
+	{
+		icon: "material-symbols:workspace-premium",
+		title: "作品本身就是说服力",
+		text: "一个能打开、能运行、能分享的在线作品，比证书和「学过」更有说服力——不管是简历、面试、接单，还是做自己的产品。",
+	},
+	{
+		icon: "material-symbols:deployed-code",
+		title: "3D 与网页，最直观的创作载体",
+		text: "实时渲染的交互场景、随手可分享的网页，做出来立刻能被看见。AI 时代，你只需要把想法变成能跑的东西。",
+	},
+	{
+		icon: "material-symbols:rocket-launch",
+		title: "边写边看，零基础也能坚持",
+		text: "不用先啃几个月语法。改一行代码，画面立刻变化，每一步都有正反馈——这是最容易坚持下来的学习方式。",
+	},
+];
+
+const features = [
+	{
+		icon: "material-symbols:cloud-done",
+		title: "在线编程 · 免安装",
+		text: "打开浏览器就能写代码、运行、预览，不用装 Node，不用配环境，换台设备也能接着做。",
+	},
+	{
+		icon: "material-symbols:bolt",
+		title: "实时渲染",
+		text: "代码改动即时生效，3D 场景、光影与动画边写边看，不用等打包、不用切窗口。",
+	},
+	{
+		icon: "material-symbols:visibility",
+		title: "所见即所得",
+		text: "写到哪就看到哪：改个数字、换个颜色，右侧画面立刻更新，效果一眼确认。",
+	},
+	{
+		icon: "material-symbols:devices",
+		title: "便捷查看效果",
+		text: "电脑、平板、手机打开链接就能查看与操作，作品发给朋友也能直接看。",
+	},
+];
 
 const steps = [
 	{ n: "1", title: "点开试玩", text: "在线 IDE 直接打开一个能运行的案例，免安装。" },
 	{ n: "2", title: "改一行看变化", text: "改个数字、换个颜色，点运行，右侧画面立刻更新。" },
 	{ n: "3", title: "进星球做完整作品", text: "完整作品线、源码级拆解、报错答疑与作业批改。" },
 ];
+
+const planetPerks = [
+	{
+		icon: "material-symbols:flag",
+		title: "完整作品线",
+		text: "从 0 到上线的完整路径：每个阶段做什么、交付什么，一路跟着做出能发布的完整作品。",
+	},
+	{
+		icon: "material-symbols:code",
+		title: "源码级拆解",
+		text: "逐行讲解每个效果背后的代码，理解原理，而不是复制粘贴。",
+	},
+	{
+		icon: "material-symbols:forum",
+		title: "报错答疑",
+		text: "卡住、报错随时提问，有人帮你定位问题，不用一个人干耗。",
+	},
+	{
+		icon: "material-symbols:assignment-turned-in",
+		title: "作业批改",
+		text: "每次作业有人看、有人改，确认真正学会再进入下一阶段。",
+	},
+];
 ---
 
-<section
-	class="card-base mb-4 p-6 md:p-8 onload-animation"
-	aria-labelledby="home-funnel-title"
->
+<section class="card-base mb-4 p-6 md:p-8 onload-animation" aria-labelledby="home-funnel-title">
 	<div class="flex flex-wrap items-center gap-2 text-xs">
 		<span class="rounded-full bg-(--primary)/10 px-3 py-1 font-medium text-(--primary)">免费试学 · 免安装</span>
 		<span class="text-neutral-500 dark:text-neutral-400">打开浏览器就能写、能跑、能改</span>
@@ -81,4 +141,104 @@ const steps = [
 			))
 		}
 	</ol>
+</section>
+
+<section class="card-base mb-4 p-6 md:p-8 onload-animation" aria-labelledby="home-why-title">
+	<p class="text-xs font-semibold tracking-wide text-(--primary)">WHY LEARN</p>
+	<h2 id="home-why-title" class="mt-1 text-xl md:text-2xl font-bold text-neutral-900 dark:text-neutral-100">
+		为什么现在学这门课
+	</h2>
+	<div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+		{
+			reasons.map((item) => (
+				<div class="rounded-xl border border-(--line-divider) p-5">
+					<Icon name={item.icon} class="text-2xl text-(--primary)" />
+					<h3 class="mt-2 text-base font-semibold text-neutral-900 dark:text-neutral-100">
+						{item.title}
+					</h3>
+					<p class="mt-1.5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+						{item.text}
+					</p>
+				</div>
+			))
+		}
+	</div>
+</section>
+
+<section class="card-base mb-4 p-6 md:p-8 onload-animation" aria-labelledby="home-online-title">
+	<div class="flex flex-wrap items-end justify-between gap-3">
+		<div>
+			<p class="text-xs font-semibold tracking-wide text-(--primary)">ONLINE IDE</p>
+			<h2 id="home-online-title" class="mt-1 text-xl md:text-2xl font-bold text-neutral-900 dark:text-neutral-100">
+				在线编程：实时渲染，所见即所得
+			</h2>
+			<p class="mt-2 max-w-2xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+				不用装环境，打开浏览器就能写、能跑、能改。代码改动即时渲染，效果一眼可见。
+			</p>
+		</div>
+		<a
+			href={IDE_URL}
+			target="_blank"
+			rel="noopener noreferrer"
+			data-no-swup
+			class="inline-flex items-center gap-1.5 rounded-lg bg-(--primary) px-4 py-2 text-sm font-semibold text-white dark:text-black/70 transition-colors hover:bg-(--primary)/90"
+		>
+			<Icon name="material-symbols:play-arrow" class="text-base" />
+			点此在线试玩 · 免安装
+		</a>
+	</div>
+	<div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+		{
+			features.map((item) => (
+				<div class="rounded-xl border border-(--line-divider) p-5">
+					<Icon name={item.icon} class="text-2xl text-(--primary)" />
+					<h3 class="mt-2 text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+						{item.title}
+					</h3>
+					<p class="mt-1.5 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+						{item.text}
+					</p>
+				</div>
+			))
+		}
+	</div>
+</section>
+
+<section class="card-base p-6 md:p-8 onload-animation" aria-labelledby="home-planet-title">
+	<div class="flex flex-wrap items-end justify-between gap-3">
+		<div>
+			<p class="text-xs font-semibold tracking-wide text-(--primary)">GO DEEPER</p>
+			<h2 id="home-planet-title" class="mt-1 text-xl md:text-2xl font-bold text-neutral-900 dark:text-neutral-100">
+				最后一步：进知识星球，系统学做完整作品
+			</h2>
+			<p class="mt-2 max-w-2xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+				试学带你做出第一个 Demo；想跟着做出能发布的完整作品，就进知识星球。
+			</p>
+		</div>
+		<a
+			href={PLANET_URL}
+			target="_blank"
+			rel="noopener noreferrer"
+			data-no-swup
+			class="inline-flex items-center gap-1.5 rounded-lg bg-(--primary) px-4 py-2 text-sm font-semibold text-white dark:text-black/70 transition-colors hover:bg-(--primary)/90"
+		>
+			<Icon name="material-symbols:auto-awesome" class="text-base" />
+			进知识星球 · 系统学
+		</a>
+	</div>
+	<div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+		{
+			planetPerks.map((item) => (
+				<div class="rounded-xl border border-(--line-divider) p-5">
+					<Icon name={item.icon} class="text-2xl text-(--primary)" />
+					<h3 class="mt-2 text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+						{item.title}
+					</h3>
+					<p class="mt-1.5 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+						{item.text}
+					</p>
+				</div>
+			))
+		}
+	</div>
 </section>
