@@ -10,6 +10,18 @@ category: "工具"
 
 # 常用电脑工具
 
+## 文件管理
+
+### 文件内容搜索
+```bash
+# 搜索指定类型文件内容
+rg "关键字" --glob '*.md'
+
+# 搜索执行类型文件名
+rg --files -g '*guide*.md'
+
+```
+
 ## 操作系统
 
 ### Windows
@@ -26,10 +38,7 @@ C:\Program Files\WindowsApps 多余程序
 ```bash
 Remove-AppxPackage -Package "目录名"
 
-
-
-
-### 日常工具
+#### 日常工具
 
 [系统常用工具](https://www.mefcl.com/)
 
