@@ -99,7 +99,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 	});
 
 	// AI 工具导航（顶层直达）
-	links.push(LinkPresets.Nav);
+	// links.push(LinkPresets.Nav);
 
 	// 入门教程（合集入口）
 	links.push({
