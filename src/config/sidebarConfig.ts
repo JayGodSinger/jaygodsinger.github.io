@@ -188,7 +188,7 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 			specificConfig: {
 				ad: {
 					image: {
-						src: "/assets/images/ad/ad1.webp",
+						src: "/assets/images/ad/zsxq-wechat.png",
 						alt: "广告横幅",
 						link: "https://haoka.lot-ml.com/plugreg.html?agentid=1423316",
 						external: true,

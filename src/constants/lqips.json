@@ -1,6 +1,5 @@
 {
   "public:assets/images/avatar.avif": "dcd8d5d1cecabea9a9",
-  "public:assets/images/ad/ad1.webp": "a1b8b68a8e918c8f93",
   "public:gallery/2026-music/国风-男女主100.avif": "cdc4b6cbc1b3cfc6b8",
   "public:gallery/2026-life/cover.avif": "7588a28a8f989e8d88",
   "public:gallery/2026-life/1.avif": "c8bca9dde6d2babfb5",
@@ -12,5 +11,6 @@
   "src:content/posts/aigc/ai-video/Pixelle-Video/resources/webui.png": "f9f9f9f9f7f7f1f2f2",
   "src:content/posts/aigc/ai-video/Pixelle-Video/resources/flow_en.png": "faf8f2faf8ebfaf8eb",
   "src:content/posts/aigc/ai-video/Pixelle-Video/resources/flow.png": "faf8f1f9f7ebfaf7e8",
-  "src:content/posts/aigc/ai-video/Pixelle-Video/resources/example.png": "f6f6f6f8f8f8f1f1f0"
+  "src:content/posts/aigc/ai-video/Pixelle-Video/resources/example.png": "f6f6f6f8f8f8f1f1f0",
+  "public:assets/images/ad/zsxq-wechat.png": "56bea960c1aebdd0cc"
 }
