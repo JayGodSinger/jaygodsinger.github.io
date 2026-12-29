@@ -41,20 +41,20 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 				icon: "mingcute:cube-3d-line",
 				external: true,
 			},
-			{
-				// Web3D 编程平台（IDE，课程编程与实战，附带课程源码）
-				name: "Web3D 编程平台",
-				url: "https://github.com/k18edu/ide-web3d",
-				icon: "mingcute:code-line",
-				external: true,
-			},
-			{
-				// Web3D 商业案例（课程宣传素材与实战项目展示）
-				name: "Web3D 商业案例",
-				url: "https://aieduverse.github.io/Web3D",
-				icon: "mingcute:cube-3d-line",
-				external: true,
-			}
+			// {
+			// 	// Web3D 编程平台（IDE，课程编程与实战，附带课程源码）
+			// 	name: "Web3D 编程平台",
+			// 	url: "https://github.com/k18edu/ide-web3d",
+			// 	icon: "mingcute:code-line",
+			// 	external: true,
+			// },
+			// {
+			// 	// Web3D 商业案例（课程宣传素材与实战项目展示）
+			// 	name: "Web3D 商业案例",
+			// 	url: "https://aieduverse.github.io/Web3D",
+			// 	icon: "mingcute:cube-3d-line",
+			// 	external: true,
+			// }
 		],
 	});
 
