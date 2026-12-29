@@ -1,0 +1,86 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { PLANET_URL, withUtm } from "@/consts/conversion";
+
+export const prerender = true;
+
+const title = "加入知识星球 · 系统学 AI 创作";
+const description =
+  "价格、服务清单、退款政策、学员反馈一次讲清。加入后获得 AI 音乐 / 短剧 / 编程 / 绘图全套课程与持续更新。";
+const joinUrl = withUtm(PLANET_URL, { source: "site", medium: "planet_page", campaign: "join" });
+---
+
+<Layout title={title} description={description}>
+  <main class="planet-page">
+    <header class="hero">
+      <h1>加入知识星球 · 系统学 AI 创作</h1>
+      <p class="sub">先免费试学，觉得有用再加入。加入即获全套课程 + 持续更新 + 答疑。</p>
+      <a class="btn primary" href={joinUrl} rel="noopener" target="_blank">立即加入 →</a>
+      <p class="hint">还没准备好？<a href="/trial/">先免费试学 →</a></p>
+    </header>
+
+    <section>
+      <h2>你会得到什么</h2>
+      <ul class="list">
+        <li>✅ AI 音乐 / 短剧 / 编程 / 绘图 <strong>全套实战课程</strong>（持续更新）</li>
+        <li>✅ 每首歌、每部短剧的<strong>提示词与完整做法</strong>公开</li>
+        <li>✅ 群内<strong>答疑</strong>：卡在哪、花了多少、怎么解决</li>
+        <li>✅ 新工具/新玩法的<strong>第一时间拆解</strong></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>价格</h2>
+      <p>具体价格与当前优惠以星球页为准（<a href={joinUrl} target="_blank" rel="noopener">查看最新价格 →</a>）。</p>
+      <p class="muted">价格调整只改一处常量，本站与所有入口同步生效。</p>
+    </section>
+
+    <section>
+      <h2>常见问题</h2>
+      <details>
+        <summary>零基础能学会吗？</summary>
+        <p>能。所有课程都有「不装环境、不背语法」的入门路径，跟着做就能出第一个作品。</p>
+      </details>
+      <details>
+        <summary>加入后怎么学习？</summary>
+        <p>星球内有课程索引，从「从这里开始」依次学；配合本站免费教程与试学 IDE。</p>
+      </details>
+      <details>
+        <summary>可以退款吗？</summary>
+        <p>详见星球页退款规则。试学完全免费，建议先试学再决定是否加入。</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>学员反馈</h2>
+      <p class="muted">（此处可放学员作品与评价截图，建立信任背书）</p>
+    </section>
+
+    <div class="sticky-cta">
+      <a class="btn primary" href={joinUrl} rel="noopener" target="_blank">立即加入</a>
+      <a class="btn ghost" href="/trial/">免费试学</a>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .planet-page { max-width: 820px; margin: 0 auto; padding: 2rem 1rem 6rem; }
+  .hero { text-align: center; margin-bottom: 2rem; }
+  .hero h1 { font-size: 1.7rem; margin-bottom: .5rem; }
+  .sub { opacity: .85; margin-bottom: 1.2rem; }
+  .hint { margin-top: .8rem; font-size: .9rem; opacity: .8; }
+  .btn { padding: .6rem 1.2rem; border-radius: 999px; text-decoration: none; font-weight: 600; display: inline-block; }
+  .btn.primary { background: var(--theme-color, #6c5ce7); color: #fff; }
+  .btn.ghost { border: 1px solid currentColor; }
+  .list { line-height: 1.9; }
+  .muted { opacity: .6; font-size: .9rem; }
+  section { margin-bottom: 1.8rem; }
+  details { margin-bottom: .6rem; }
+  summary { cursor: pointer; font-weight: 600; }
+  .sticky-cta {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    display: flex; gap: .6rem; justify-content: center;
+    padding: .7rem; background: var(--card-bg, rgba(0,0,0,.6));
+    backdrop-filter: blur(6px); z-index: 50;
+  }
+</style>

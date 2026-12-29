@@ -329,6 +329,9 @@ export const ja: Translation = {
 	[Key.notFoundDescription]:
 		"申し訳ありませんが、アクセスしたページは存在しないか、移動されています。",
 	[Key.backToHome]: "ホームに戻る",
+	[Key.notFoundTrial]: "無料体験",
+	[Key.notFoundIde]: "オンライン体験",
+	[Key.notFoundCourses]: "すべてのコース",
 
 	// RSSページ
 	[Key.rss]: "RSSフィード",

@@ -329,6 +329,9 @@ export const ko: Translation = {
 	[Key.notFoundDescription]:
 		"죄송합니다. 방문하신 페이지가 존재하지 않거나 이동되었습니다.",
 	[Key.backToHome]: "홈으로 돌아가기",
+	[Key.notFoundTrial]: "무료 체험",
+	[Key.notFoundIde]: "온라인 체험",
+	[Key.notFoundCourses]: "모든 강의",
 
 	// RSS Page
 	[Key.rss]: "RSS 피드",

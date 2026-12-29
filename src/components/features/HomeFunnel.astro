@@ -1,10 +1,11 @@
 ---
 import { Icon } from "astro-icon/components";
+import { PLANET_URL as CONVERSION_PLANET_URL, IDE_DEMO_URL, withUtm } from "@/consts/conversion";
 
 // 首页知识付费漏斗：为什么学 → 在线编程/实时渲染/所见即所得 → 系统学进星球
-const IDE_URL = "https://k18edu.github.io/ide-web3d/?lesson=solar-system&autorun=1";
+// IDE_URL：直接指向酷炫的圣诞树 WebGL 演示（xmas-tree），作为吸引付费学习的案例。
+const IDE_URL = IDE_DEMO_URL;
 const TRIAL_URL = "/trial/";
-const PLANET_URL = "https://wx.zsxq.com/group/15551218841422";
 
 const reasons = [
 	{
@@ -106,11 +107,11 @@ const planetPerks = [
 			data-no-swup
 			class="inline-flex items-center gap-1.5 rounded-lg border border-(--line-divider) px-4 py-2 text-sm font-medium text-(--primary) transition-colors hover:border-(--primary)"
 		>
-			点此在线试玩 · 免安装
+			点此在线体验 · 免安装
 			<Icon name="material-symbols:arrow-forward" class="text-base" />
 		</a>
 		<a
-			href={PLANET_URL}
+			href={withUtm(CONVERSION_PLANET_URL, { source: "site", medium: "home_funnel", campaign: "join" })}
 			target="_blank"
 			rel="noopener noreferrer"
 			data-no-swup
@@ -184,7 +185,7 @@ const planetPerks = [
 			class="inline-flex items-center gap-1.5 rounded-lg bg-(--primary) px-4 py-2 text-sm font-semibold text-white dark:text-black/70 transition-colors hover:bg-(--primary)/90"
 		>
 			<Icon name="material-symbols:play-arrow" class="text-base" />
-			点此在线试玩 · 免安装
+			点此在线体验 · 免安装
 		</a>
 	</div>
 	<div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -216,7 +217,7 @@ const planetPerks = [
 			</p>
 		</div>
 		<a
-			href={PLANET_URL}
+			href={withUtm(CONVERSION_PLANET_URL, { source: "site", medium: "home_funnel", campaign: "join" })}
 			target="_blank"
 			rel="noopener noreferrer"
 			data-no-swup

@@ -1,3 +1,6 @@
+---
+import { PLANET_URL, IDE_DEMO_URL, TRIAL_EXAMPLE_ID, buildIdeUrl, withUtm } from "@/consts/conversion";
+---
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -144,7 +147,7 @@
   <h1>不会写代码，<br/><span class="g">也能做出能跑的 3D / 网页</span></h1>
   <p class="sub">先用浏览器免费试学：改一行代码，立刻看到画面变化。觉得能做下去，再系统学完整作品。</p>
   <div class="cta">
-    <a class="btn btn-primary" href="https://k18edu.github.io/ide-web3d/?lesson=solar-system&autorun=1" target="_blank" rel="noopener">▶ 点此在线试玩 · 免安装</a>
+    <a class="btn btn-primary" href={buildIdeUrl(TRIAL_EXAMPLE_ID)} target="_blank" rel="noopener">▶ 点此在线体验 · 免安装</a>
     <a class="btn btn-ghost" href="#can">先看看能做出什么 ↓</a>
   </div>
   <div class="cta-note">打开即用 · 无需 Node / 无需配置 · 支持 <kbd>电脑</kbd> <kbd>平板</kbd> <kbd>手机</kbd></div>
@@ -153,7 +156,7 @@
   <div class="demo">
     <div class="demo-bar">
       <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-      <span class="url">ide-web3d · 在线试学 · solar-system</span>
+      <span class="url">ide-web3d · 在线试学 · xmas-tree</span>
     </div>
     <div class="demo-body">
       <div class="cube"></div>
@@ -280,8 +283,8 @@
       <span class="perk"><b>3D</b> 实时预览</span>
     </div>
     <div class="cta">
-      <a class="btn btn-primary" href="https://k18edu.github.io/ide-web3d/?lesson=solar-system&autorun=1" target="_blank" rel="noopener">▶ 免费在线试玩</a>
-      <a class="btn btn-ghost" href="https://wx.zsxq.com/group/15551218841422" target="_blank" rel="noopener">进知识星球 · 系统学 →</a>
+      <a class="btn btn-primary" href={IDE_DEMO_URL} target="_blank" rel="noopener">▶ 免费在线体验</a>
+      <a class="btn btn-ghost" href={withUtm(PLANET_URL, { source: "site", medium: "trial_page", campaign: "join" })} target="_blank" rel="noopener">进知识星球 · 系统学 →</a>
     </div>
   </div>
 </section>
@@ -292,7 +295,7 @@
       <a href="https://jaygodsinger.github.io/" target="_blank" rel="noopener">主页</a>
       <a href="https://github.com/k18edu/ide-web3d" target="_blank" rel="noopener">在线 IDE · GitHub</a>
       <a href="#trial">免费试学</a>
-      <a href="https://wx.zsxq.com/group/15551218841422" target="_blank" rel="noopener">知识星球</a>
+      <a href={withUtm(PLANET_URL, { source: "site", medium: "footer", campaign: "join" })} target="_blank" rel="noopener">知识星球</a>
     </div>
     <div>© 2026 Web3D 试学 · 用 ide-web3d 构建 · AGPL-3.0</div>
   </div>
@@ -300,8 +303,8 @@
 
 <!-- 移动端吸底 CTA -->
 <div class="sticky">
-  <a class="btn btn-primary" href="https://k18edu.github.io/ide-web3d/?lesson=solar-system&autorun=1" target="_blank" rel="noopener">▶ 免费试玩</a>
-  <a class="btn btn-ghost" href="https://wx.zsxq.com/group/15551218841422" target="_blank" rel="noopener">进星球 →</a>
+  <a class="btn btn-primary" href={IDE_DEMO_URL} target="_blank" rel="noopener">▶ 免费体验</a>
+  <a class="btn btn-ghost" href={withUtm(PLANET_URL, { source: "site", medium: "sticky_cta", campaign: "join" })} target="_blank" rel="noopener">进星球 →</a>
 </div>
 
 </body>

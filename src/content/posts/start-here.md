@@ -48,11 +48,11 @@ comment: true
 
 | 课程 | 你会交付 | 先免费试看 |
 |---|---|---|
-| [AI 音乐实战课](/projects/courses/ai-music/) | 一首能发网易云的原创歌 | [第一首歌](/posts/2026/12/ai-music-first-song) |
-| [AI 短剧实战课](/projects/courses/ai-drama/) | 一条 15 秒以上的成片 | [3 分钟成片](/posts/2026/12/ai-drama-first/) |
-| [AI 小应用实战课](/projects/courses/ai-app/) | 一个能打开、能部署的小工具 | [第一个小网页](/posts/2026/12/ai-app-first/) |
+| [AI 音乐实战课](/courses/) | 一首能发网易云的原创歌 | [第一首歌](/posts/2026/12/ai-music-first-song) |
+| [AI 短剧实战课](/courses/) | 一条 15 秒以上的成片 | [3 分钟成片](/posts/2026/12/ai-drama-first/) |
+| [AI 小应用实战课](/courses/) | 一个能打开、能部署的小工具 | [第一个小网页](/posts/2026/12/ai-app-first/) |
 
-进阶方向还有 [AI 建站实战课](/projects/courses/ai-website/) 与 [AI 3D 实战课](/projects/courses/ai-3d/)。
+进阶方向还有 [AI 建站实战课](/courses/) 与 [AI 3D 实战课](/courses/)。
 
 先做出第一个作品，我们再聊后面的事。
 

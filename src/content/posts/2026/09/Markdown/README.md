@@ -492,4 +492,5 @@ star历史可以使用这个网站[star-history.com](https://star-history.com/)
 ---
 
 >
-> 🧭 **继续探索**：[入门教程](/posts/start-here/) · [免费课程总览](/projects/courses/)
+> 🧭 **继续探索**：[入门教程](/posts/start-here/) · [免费课程总览](/courses/)
+

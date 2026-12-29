@@ -737,4 +737,5 @@ https://zhuanlan.zhihu.com/p/402055590
 ---
 
 >
-> 🧭 **继续探索**：[入门教程](/posts/start-here/) · [免费课程总览](/projects/courses/)
+> 🧭 **继续探索**：[入门教程](/posts/start-here/) · [免费课程总览](/courses/)
+

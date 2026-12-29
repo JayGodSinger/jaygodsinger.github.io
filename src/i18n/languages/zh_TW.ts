@@ -325,6 +325,9 @@ export const zh_TW: Translation = {
 	[Key.notFoundTitle]: "頁面未找到",
 	[Key.notFoundDescription]: "抱歉，您訪問的頁面不存在或已被移動。",
 	[Key.backToHome]: "返回首頁",
+	[Key.notFoundTrial]: "免費試學",
+	[Key.notFoundIde]: "線上體驗",
+	[Key.notFoundCourses]: "全部課程",
 
 	// RSS頁面
 	[Key.rss]: "RSS 訂閱",

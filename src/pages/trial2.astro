@@ -1,0 +1,82 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { PLANET_URL, IDE_DEMO_URL, withUtm, SITE_ORIGIN } from "@/consts/conversion";
+import { COURSES } from "@/content/courses/index";
+
+export const prerender = true;
+
+const ideUrl = IDE_DEMO_URL;
+const planetUrl = withUtm(PLANET_URL, { source: "site", medium: "trial_page", campaign: "join" });
+
+const title = "免费试学 · 3 分钟看懂 AI 创作";
+const description =
+  "打开在线 IDE 亲手跑一遍 3D / 编程案例，零基础也能 3 分钟出第一个作品。试完再决定要不要系统学。";
+const ogImage = `${SITE_ORIGIN}/og-trial.png`;
+---
+
+<Layout
+  title={title}
+  description={description}
+  postCoverImage={ogImage}
+>
+  <main class="trial-page">
+    <header class="hero">
+      <h1>🎁 免费试学 · 3 分钟看懂 AI 创作</h1>
+      <p class="sub">不装环境、不背语法。打开在线 IDE，挑一个案例亲手跑一遍，先感受再决定。</p>
+      <div class="cta-row">
+        <a class="btn primary" href={ideUrl} data-track="ide_try">点此在线体验 →</a>
+        <a class="btn ghost" href={planetUrl} data-track="planet_join" target="_blank" rel="noopener">进知识星球 →</a>
+      </div>
+      <p class="hint">试玩为在线 IDE，选择 3D / 编程案例即可运行；无需本地安装。</p>
+    </header>
+
+    <section>
+      <h2>试完想系统学？</h2>
+      <div class="grid">
+        {COURSES.map((c) => (
+          <a class="card" href={c.url} target={c.url.startsWith("http") ? "_blank" : undefined} rel="noopener">
+            <h3>{c.title}</h3>
+            <p>{c.desc}</p>
+            <span class="price">{c.price}</span>
+          </a>
+        ))}
+      </div>
+      <p class="muted">课程链接统一指向知识星球（唯一真实付费入口）；Web3D 为免费试学。</p>
+    </section>
+
+    <section>
+      <h2>三步走</h2>
+      <ol class="steps">
+        <li><strong>试玩</strong>：打开 IDE 跑一个案例，3 分钟看懂。</li>
+        <li><strong>跟做</strong>：照着免费教程做出你的第一个作品。</li>
+        <li><strong>系统学</strong>：加入星球，拿全套课程 + 答疑 + 更新。</li>
+      </ol>
+    </section>
+
+    <div class="sticky-cta">
+      <a class="btn primary" href={ideUrl}>免费试玩</a>
+      <a class="btn ghost" href={planetUrl} target="_blank" rel="noopener">进星球</a>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .trial-page { max-width: 860px; margin: 0 auto; padding: 2rem 1rem 6rem; }
+  .hero { text-align: center; margin-bottom: 2rem; }
+  .hero h1 { font-size: 1.7rem; margin-bottom: .5rem; }
+  .sub { opacity: .85; margin-bottom: 1.2rem; }
+  .cta-row { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+  .btn { padding: .6rem 1.2rem; border-radius: 999px; text-decoration: none; font-weight: 600; display: inline-block; }
+  .btn.primary { background: var(--theme-color, #6c5ce7); color: #fff; }
+  .btn.ghost { border: 1px solid currentColor; }
+  .hint { margin-top: .8rem; font-size: .85rem; opacity: .7; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: .8rem; margin-bottom: 1rem; }
+  .card { display: block; border: 1px solid var(--line, rgba(128,128,128,.25)); border-radius: 10px; padding: .9rem; text-decoration: none; color: inherit; }
+  .card h3 { margin: 0 0 .4rem; font-size: 1rem; }
+  .card p { font-size: .85rem; opacity: .85; margin-bottom: .5rem; }
+  .price { font-size: .8rem; font-weight: 700; color: var(--theme-color, #6c5ce7); }
+  .muted { opacity: .6; font-size: .85rem; }
+  .steps { line-height: 2; }
+  section { margin-bottom: 1.8rem; }
+  .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: .6rem; justify-content: center; padding: .7rem; background: var(--card-bg, rgba(0,0,0,.6)); backdrop-filter: blur(6px); z-index: 50; }
+</style>

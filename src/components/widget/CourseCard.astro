@@ -1,0 +1,66 @@
+---
+interface Props {
+	title: string
+	description: string
+	price: string
+	tags: string[]
+	href: string
+}
+
+const { title, description, price, tags, href } = Astro.props
+---
+
+<a
+	class="course-card"
+	href={href}
+	target={href.startsWith("http") ? "_blank" : undefined}
+	rel="noopener"
+>
+	{tags.map((tag) => (
+		<span class="tag">{tag}</span>
+	))}
+	<h3>{title}</h3>
+	<p>{description}</p>
+	<span class="price">{price}</span>
+</a>
+
+<style>
+	.course-card {
+		display: block;
+		border: 1px solid var(--line, rgba(128, 128, 128, 0.25));
+		border-radius: 10px;
+		padding: 0.9rem;
+		text-decoration: none;
+		color: inherit;
+		background: var(--card-bg, #ffffff);
+		transition: transform 0.15s, border-color 0.15s;
+	}
+	.course-card:hover {
+		transform: translateY(-2px);
+		border-color: var(--theme-color, #6c5ce7);
+	}
+	.tag {
+		display: inline-block;
+		font-size: 0.75rem;
+		background: var(--theme-bg, rgba(108, 92, 231, 0.1));
+		color: var(--theme-color, #6c5ce7);
+		padding: 0.15rem 0.5rem;
+		border-radius: 4px;
+		margin-right: 0.4rem;
+		margin-bottom: 0.4rem;
+	}
+	.course-card h3 {
+		margin: 0 0 0.4rem;
+		font-size: 1rem;
+	}
+	.course-card p {
+		font-size: 0.85rem;
+		opacity: 0.85;
+		margin-bottom: 0.5rem;
+	}
+	.course-card .price {
+		font-size: 0.8rem;
+		font-weight: 700;
+		color: var(--theme-color, #6c5ce7);
+	}
+</style>

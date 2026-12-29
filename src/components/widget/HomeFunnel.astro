@@ -1,0 +1,51 @@
+---
+import { PLANET_URL, buildIdeUrl, withUtm } from "@/consts/conversion";
+
+// 试玩链接：不再写死 ?lesson=solar-system&autorun=1（IDE 不解析、案例不存在）。
+// 由 buildIdeUrl 统一决定：IDE 支持参数则自动开案例，否则只跳 IDE 首页。
+const ideUrl = buildIdeUrl();
+const planetUrl = withUtm(PLANET_URL, { source: "site", medium: "home_funnel", campaign: "join" });
+const trialUrl = withUtm("/trial/", { source: "site", medium: "home_funnel", campaign: "trial" });
+---
+
+<section class="funnel">
+  <div class="step">
+    <div class="num">1</div>
+    <h3>为什么学</h3>
+    <p>AI 创作不是炫技，是把创意变成作品的表达力。60 首歌、短剧、小工具，全过程公开。</p>
+    <a class="link" href="/posts/why-learn-ai/">看我是怎么起步的 →</a>
+  </div>
+
+  <div class="step">
+    <div class="num">2</div>
+    <h3>免费试学</h3>
+    <p>打开在线 IDE，挑一个 3D / 编程案例亲手跑一遍，3 分钟看懂 AI 创作能做什么。</p>
+    <a class="btn primary" href={ideUrl} data-track="ide_try">点此在线体验 →</a>
+    <a class="link" href={trialUrl}>看完整试学流程 →</a>
+  </div>
+
+  <div class="step">
+    <div class="num">3</div>
+    <h3>系统学 · 报班</h3>
+    <p>试完觉得有用，再加入知识星球：全套课程 + 提示词 + 答疑 + 持续更新。</p>
+    <a class="btn ghost" href={planetUrl} data-track="planet_join" target="_blank" rel="noopener">进知识星球 →</a>
+    <a class="link" href="/courses/">看全部课程 →</a>
+  </div>
+</section>
+
+<style>
+  .funnel { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .step { border: 1px solid var(--line, rgba(128,128,128,.25)); border-radius: 12px; padding: 1.1rem; position: relative; }
+  .num { width: 26px; height: 26px; border-radius: 50%; background: var(--theme-color, #6c5ce7); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: .6rem; }
+  .step h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
+  .step p { font-size: .9rem; opacity: .85; margin-bottom: .8rem; }
+  .btn { display: inline-block; padding: .5rem 1rem; border-radius: 999px; text-decoration: none; font-weight: 600; margin-right: .4rem; }
+  .btn.primary { background: var(--theme-color, #6c5ce7); color: #fff; }
+  .btn.ghost { border: 1px solid currentColor; }
+  .link { font-size: .85rem; opacity: .8; text-decoration: none; }
+  /* 移动端 sticky CTA（P1-8） */
+  .funnel { padding-bottom: 3.5rem; }
+  @media (max-width: 640px) {
+    .step { padding-bottom: 1rem; }
+  }
+</style>

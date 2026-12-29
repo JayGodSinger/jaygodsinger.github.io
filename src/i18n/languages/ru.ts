@@ -331,6 +331,9 @@ export const ru: Translation = {
 	[Key.notFoundDescription]:
 		"Извините, страница, которую вы посетили, не существует или была перемещена.",
 	[Key.backToHome]: "Вернуться на главную",
+	[Key.notFoundTrial]: "Бесплатное обучение",
+	[Key.notFoundIde]: "Онлайн-практика",
+	[Key.notFoundCourses]: "Все курсы",
 
 	// RSS Страница
 	[Key.rss]: "RSS лента",

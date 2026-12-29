@@ -1,3 +1,14 @@
+/**
+ * 埋点配置（P1-4）
+ * ------------------------------------------------------------------
+ * 之前 GA / Umami / 51la 全空 → 社媒引流 ROI、试学→星球点击率全是盲区。
+ * 这里给出可直接填的 Umami 配置（免费、自托管或 umami.cloud 均可），
+ * 并开启 trackOutboundLinks，自动统计「点 IDE 试玩 / 点进星球」等出站点击。
+ *
+ * 用法：把 umamiId / umamiHost 换成你自己的；不想用 GA、51la 就留空。
+ * 若 Firefly 已有同名字段，按你的 schema 合并即可，不要重复声明。
+ */
+
 import type { AnalyticsConfig } from "../types/analyticsConfig";
 
 export const analyticsConfig: AnalyticsConfig = {

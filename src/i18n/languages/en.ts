@@ -330,6 +330,9 @@ export const en: Translation = {
 	[Key.notFoundDescription]:
 		"Sorry, the page you visited does not exist or has been moved.",
 	[Key.backToHome]: "Back to Home",
+	[Key.notFoundTrial]: "Free Trial",
+	[Key.notFoundIde]: "Online Experience",
+	[Key.notFoundCourses]: "All Courses",
 
 	// RSS Page
 	[Key.rss]: "RSS Feed",

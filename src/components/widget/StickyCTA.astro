@@ -1,0 +1,41 @@
+---
+import { PLANET_URL, IDE_DEMO_URL, withUtm } from "@/consts/conversion";
+
+// 移动端底部固定 CTA（P1-8）：手机滚到文章/区块中部，想试学/报班不用滚回顶部。
+const ideUrl = IDE_DEMO_URL;
+const planetUrl = withUtm(PLANET_URL, { source: "site", medium: "sticky_cta", campaign: "join" });
+---
+
+<div class="sticky-cta" data-sticky-cta>
+  <a class="btn primary" href={ideUrl} data-track="ide_try">免费试玩</a>
+  <a class="btn ghost" href={planetUrl} data-track="planet_join" target="_blank" rel="noopener">进星球</a>
+</div>
+
+<style>
+  .sticky-cta {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    display: flex; gap: .6rem; justify-content: center;
+    padding: .7rem; background: var(--card-bg, rgba(0,0,0,.6));
+    backdrop-filter: blur(6px); z-index: 50;
+  }
+  .btn { padding: .55rem 1.1rem; border-radius: 999px; text-decoration: none; font-weight: 600; }
+  .btn.primary { background: var(--theme-color, #6c5ce7); color: #fff; }
+  .btn.ghost { border: 1px solid currentColor; }
+  /* 桌面端隐藏，避免遮挡；只在移动端展示 */
+  @media (min-width: 641px) { .sticky-cta { display: none; } }
+</style>
+
+<script>
+  // 滚动到一定程度再出现，避免一进页面就挡内容
+  const el = document.querySelector("[data-sticky-cta]") as HTMLElement | null;
+  if (el) {
+    el.style.display = "none";
+    let shown = false;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y > 400 && !shown) { el.style.display = "flex"; shown = true; }
+      else if (y <= 400 && shown) { el.style.display = "none"; shown = false; }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+</script>

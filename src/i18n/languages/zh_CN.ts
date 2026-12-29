@@ -323,6 +323,9 @@ export const zh_CN: Translation = {
 	[Key.notFoundTitle]: "页面未找到",
 	[Key.notFoundDescription]: "抱歉，您访问的页面不存在或已被移动。",
 	[Key.backToHome]: "返回首页",
+	[Key.notFoundTrial]: "免费试学",
+	[Key.notFoundIde]: "在线体验",
+	[Key.notFoundCourses]: "全部课程",
 
 	// RSS页面
 	[Key.rss]: "RSS 订阅",

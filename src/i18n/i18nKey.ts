@@ -320,6 +320,9 @@ enum I18nKey {
 	notFoundTitle = "notFoundTitle",
 	notFoundDescription = "notFoundDescription",
 	backToHome = "backToHome",
+	notFoundTrial = "notFoundTrial",
+	notFoundIde = "notFoundIde",
+	notFoundCourses = "notFoundCourses",
 
 	// RSS页面
 	rss = "rss",
