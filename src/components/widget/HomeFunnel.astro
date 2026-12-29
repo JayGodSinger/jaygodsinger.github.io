@@ -1,11 +1,19 @@
 ---
-import { PLANET_URL, buildIdeUrl, withUtm } from "@/consts/conversion";
+import { buildIdeUrl, PLANET_URL, withUtm } from "@/consts/conversion";
 
 // 试玩链接：不再写死 ?lesson=solar-system&autorun=1（IDE 不解析、案例不存在）。
 // 由 buildIdeUrl 统一决定：IDE 支持参数则自动开案例，否则只跳 IDE 首页。
 const ideUrl = buildIdeUrl();
-const planetUrl = withUtm(PLANET_URL, { source: "site", medium: "home_funnel", campaign: "join" });
-const trialUrl = withUtm("/trial/", { source: "site", medium: "home_funnel", campaign: "trial" });
+const planetUrl = withUtm(PLANET_URL, {
+	source: "site",
+	medium: "home_funnel",
+	campaign: "join",
+});
+const trialUrl = withUtm("/trial/", {
+	source: "site",
+	medium: "home_funnel",
+	campaign: "trial",
+});
 ---
 
 <section class="funnel">

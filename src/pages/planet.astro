@@ -1,13 +1,17 @@
 ---
-import Layout from "@/layouts/Layout.astro";
 import { PLANET_URL, withUtm } from "@/consts/conversion";
+import Layout from "@/layouts/Layout.astro";
 
 export const prerender = true;
 
 const title = "加入知识星球 · 系统学 AI 创作";
 const description =
-  "价格、服务清单、退款政策、学员反馈一次讲清。加入后获得 AI 音乐 / 短剧 / 编程 / 绘图全套课程与持续更新。";
-const joinUrl = withUtm(PLANET_URL, { source: "site", medium: "planet_page", campaign: "join" });
+	"价格、服务清单、退款政策、学员反馈一次讲清。加入后获得 AI 音乐 / 短剧 / 编程 / 绘图全套课程与持续更新。";
+const joinUrl = withUtm(PLANET_URL, {
+	source: "site",
+	medium: "planet_page",
+	campaign: "join",
+});
 ---
 
 <Layout title={title} description={description}>

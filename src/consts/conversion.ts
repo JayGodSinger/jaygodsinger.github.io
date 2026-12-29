@@ -29,7 +29,8 @@ export const IDE_BASE_URL = "/ide-web3d/";
  *  让用户先看到酷炫 3D 效果，再决定付费学习。
  *  部署后对应 https://k18edu.github.io/ide-web3d/demo/xmas-tree/index.html
  */
-export const IDE_DEMO_URL = "https://k18edu.github.io/ide-web3d/demo/xmas-tree/index.html";
+export const IDE_DEMO_URL =
+	"https://k18edu.github.io/ide-web3d/demo/xmas-tree/index.html";
 
 /**
  * 是否让 IDE 支持 URL 参数自动打开案例。
@@ -41,29 +42,35 @@ export const IDE_SUPPORTS_EXAMPLE_PARAM = true;
 
 /** 生成试玩链接（唯一出口） */
 export function buildIdeUrl(exampleId: string = TRIAL_EXAMPLE_ID): string {
-  if (IDE_SUPPORTS_EXAMPLE_PARAM) {
-    return `${IDE_BASE_URL}?example=${encodeURIComponent(exampleId)}&autorun=1`;
-  }
-  return IDE_BASE_URL;
+	if (IDE_SUPPORTS_EXAMPLE_PARAM) {
+		return `${IDE_BASE_URL}?example=${encodeURIComponent(exampleId)}&autorun=1`;
+	}
+	return IDE_BASE_URL;
 }
 
 /** 带 UTM 的出站链接（社媒分平台统计转化用，P2-UTM） */
 export function withUtm(
-  url: string,
-  opts: { source: string; medium?: string; campaign?: string; term?: string; content?: string }
+	url: string,
+	opts: {
+		source: string;
+		medium?: string;
+		campaign?: string;
+		term?: string;
+		content?: string;
+	},
 ): string {
-  const u = new URL(url, "https://jaygodsinger.github.io");
-  u.searchParams.set("utm_source", opts.source);
-  if (opts.medium) u.searchParams.set("utm_medium", opts.medium);
-  if (opts.campaign) u.searchParams.set("utm_campaign", opts.campaign);
-  if (opts.term) u.searchParams.set("utm_term", opts.term);
-  if (opts.content) u.searchParams.set("utm_content", opts.content);
-  // 若是相对路径，返回 pathname+search，避免 absolUTM 破坏站内相对链接
-  return url.startsWith("http") ? u.toString() : `${u.pathname}${u.search}`;
+	const u = new URL(url, "https://jaygodsinger.github.io");
+	u.searchParams.set("utm_source", opts.source);
+	if (opts.medium) u.searchParams.set("utm_medium", opts.medium);
+	if (opts.campaign) u.searchParams.set("utm_campaign", opts.campaign);
+	if (opts.term) u.searchParams.set("utm_term", opts.term);
+	if (opts.content) u.searchParams.set("utm_content", opts.content);
+	// 若是相对路径，返回 pathname+search，避免 absolUTM 破坏站内相对链接
+	return url.startsWith("http") ? u.toString() : `${u.pathname}${u.search}`;
 }
 
 /** 站点信息（OG / canonical 用） */
 export const SITE_ORIGIN = "https://jaygodsinger.github.io";
 export const SITE_NAME = "Jay神 · 云歌手";
 export const SITE_DESC =
-  "用业余时间做 AI：60 首原创歌曲 · 从零搭的博客 · 在做的 AI 短剧。全过程公开——花了多少、卡在哪、怎么解决。";
+	"用业余时间做 AI：60 首原创歌曲 · 从零搭的博客 · 在做的 AI 短剧。全过程公开——花了多少、卡在哪、怎么解决。";

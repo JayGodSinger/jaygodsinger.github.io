@@ -1,14 +1,14 @@
 ---
-import Layout from "@/layouts/Layout.astro";
 import CourseCard from "@/components/widget/CourseCard.astro";
-import { COURSES } from "@/content/courses/index";
 import { PLANET_URL } from "@/consts/conversion";
+import { COURSES } from "@/content/courses/index";
+import Layout from "@/layouts/Layout.astro";
 
 export const prerender = true;
 
 const title = "系统课程 · 从试学到报班";
 const description =
-  "AI 音乐 / AI 短剧 / AI 编程 / AI 绘图 / Web3D —— 先免费试学，再决定要不要系统学。全过程公开，花了多少、卡在哪、怎么解决。";
+	"AI 音乐 / AI 短剧 / AI 编程 / AI 绘图 / Web3D —— 先免费试学，再决定要不要系统学。全过程公开，花了多少、卡在哪、怎么解决。";
 ---
 
 <Layout title={title} description={description}>

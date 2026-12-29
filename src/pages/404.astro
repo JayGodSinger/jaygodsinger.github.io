@@ -1,16 +1,24 @@
 ---
 import { Icon } from "astro-icon/components";
+import { IDE_DEMO_URL, withUtm } from "@/consts/conversion";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import { url } from "@/utils/url-utils";
-import { IDE_DEMO_URL, withUtm } from "@/consts/conversion";
 
 export const prerender = true;
 
 const ideUrl = IDE_DEMO_URL;
-const trialUrl = withUtm("/trial/", { source: "site", medium: "404", campaign: "recover" });
-const coursesUrl = withUtm("/courses/", { source: "site", medium: "404", campaign: "recover" });
+const trialUrl = withUtm("/trial/", {
+	source: "site",
+	medium: "404",
+	campaign: "recover",
+});
+const coursesUrl = withUtm("/courses/", {
+	source: "site",
+	medium: "404",
+	campaign: "recover",
+});
 ---
 
 <MainGridLayout title={i18n(I18nKey.notFound)} description={i18n(I18nKey.notFoundDescription)}>

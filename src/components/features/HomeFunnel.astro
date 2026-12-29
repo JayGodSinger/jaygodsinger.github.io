@@ -1,6 +1,10 @@
 ---
 import { Icon } from "astro-icon/components";
-import { PLANET_URL as CONVERSION_PLANET_URL, IDE_DEMO_URL, withUtm } from "@/consts/conversion";
+import {
+	PLANET_URL as CONVERSION_PLANET_URL,
+	IDE_DEMO_URL,
+	withUtm,
+} from "@/consts/conversion";
 
 // 首页知识付费漏斗：为什么学 → 在线编程/实时渲染/所见即所得 → 系统学进星球
 // IDE_URL：直接指向酷炫的圣诞树 WebGL 演示（xmas-tree），作为吸引付费学习的案例。
@@ -49,9 +53,21 @@ const features = [
 ];
 
 const steps = [
-	{ n: "1", title: "点开试玩", text: "在线 IDE 直接打开一个能运行的案例，免安装。" },
-	{ n: "2", title: "改一行看变化", text: "改个数字、换个颜色，点运行，右侧画面立刻更新。" },
-	{ n: "3", title: "进星球做完整作品", text: "完整作品线、源码级拆解、报错答疑与作业批改。" },
+	{
+		n: "1",
+		title: "点开试玩",
+		text: "在线 IDE 直接打开一个能运行的案例，免安装。",
+	},
+	{
+		n: "2",
+		title: "改一行看变化",
+		text: "改个数字、换个颜色，点运行，右侧画面立刻更新。",
+	},
+	{
+		n: "3",
+		title: "进星球做完整作品",
+		text: "完整作品线、源码级拆解、报错答疑与作业批改。",
+	},
 ];
 
 const planetPerks = [

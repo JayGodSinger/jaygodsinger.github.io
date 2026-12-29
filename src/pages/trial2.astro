@@ -1,16 +1,25 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import { PLANET_URL, IDE_DEMO_URL, withUtm, SITE_ORIGIN } from "@/consts/conversion";
+import {
+	IDE_DEMO_URL,
+	PLANET_URL,
+	SITE_ORIGIN,
+	withUtm,
+} from "@/consts/conversion";
 import { COURSES } from "@/content/courses/index";
+import Layout from "@/layouts/Layout.astro";
 
 export const prerender = true;
 
 const ideUrl = IDE_DEMO_URL;
-const planetUrl = withUtm(PLANET_URL, { source: "site", medium: "trial_page", campaign: "join" });
+const planetUrl = withUtm(PLANET_URL, {
+	source: "site",
+	medium: "trial_page",
+	campaign: "join",
+});
 
 const title = "免费试学 · 3 分钟看懂 AI 创作";
 const description =
-  "打开在线 IDE 亲手跑一遍 3D / 编程案例，零基础也能 3 分钟出第一个作品。试完再决定要不要系统学。";
+	"打开在线 IDE 亲手跑一遍 3D / 编程案例，零基础也能 3 分钟出第一个作品。试完再决定要不要系统学。";
 const ogImage = `${SITE_ORIGIN}/og-trial.png`;
 ---
 

@@ -1,9 +1,13 @@
 ---
-import { PLANET_URL, IDE_DEMO_URL, withUtm } from "@/consts/conversion";
+import { IDE_DEMO_URL, PLANET_URL, withUtm } from "@/consts/conversion";
 
 // 移动端底部固定 CTA（P1-8）：手机滚到文章/区块中部，想试学/报班不用滚回顶部。
 const ideUrl = IDE_DEMO_URL;
-const planetUrl = withUtm(PLANET_URL, { source: "site", medium: "sticky_cta", campaign: "join" });
+const planetUrl = withUtm(PLANET_URL, {
+	source: "site",
+	medium: "sticky_cta",
+	campaign: "join",
+});
 ---
 
 <div class="sticky-cta" data-sticky-cta>
