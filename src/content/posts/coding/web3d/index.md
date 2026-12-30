@@ -37,8 +37,14 @@ lang: "zh-CN"
 4. **动画、拾取交互与调试**：每帧动画、鼠标点击拾取与控制台排错
 5. **综合展厅与 GUI 按钮**：相机限制、聚光灯、`BABYLON.GUI` 控制面板
 
+## 引擎专题
+
+- [Babylon.js](/posts/coding/web3d/babylonjs/)
+- [Three.js](/posts/coding/web3d/threejs/)
+
 ## 相关链接
 
+- [软件编程总览](/posts/coding/)
 - [Babylon.js Playground](https://playground.babylonjs.com/)
 - [Babylon.js 官方文档](https://doc.babylonjs.com/)
 - [Web3D 互动课堂（/web3d/）](https://jaygodsinger.github.io/web3d/)

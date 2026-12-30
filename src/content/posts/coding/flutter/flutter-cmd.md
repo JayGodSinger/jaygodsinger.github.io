@@ -1,6 +1,12 @@
 ---
 title: Flutter 常用命令
 published: 2026-11-01
+description: "Flutter 开发环境要求与常用命令速查：创建、运行、测试与打包。"
+tags:
+  - AI编程
+  - Flutter
+  - 命令速查
+category: "AI编程"
 draft: true
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: 软件编程
 published: 2026-12-23
-description: 计算机基础、应用开发、网站开发、网页 3D 与 Web 教学工具等编程学习资料总索引。
+description: 面向编程学习的资料总索引：为什么学编程、计算机基础、应用开发、网页 3D、游戏开发、服务端开发与程序员自我修养。
 image: /assets/images/avatar.avif
 tags:
   - AI编程
@@ -14,51 +14,52 @@ draft: false
 pinned: false
 comment: true
 ---
+
 # 软件编程
 
-## 计算机基础
+面向**编程学习**的总索引：从「为什么学」到具体技术方向，再到程序员的成长与工具链。
 
+## 板块索引
 
-## 应用开发
+| 板块 | 索引 | 内容 |
+| --- | --- | --- |
+| 为什么学编程 | [why](/posts/coding/why/) | 学生、小白、初中级开发者与 AI 时代的四重视角 |
+| 计算机基础 | [computer](/posts/coding/computer/) | 操作系统、编码与压缩、常用工具 |
+| 应用开发 | [flutter](/posts/coding/flutter/) | Flutter 命令与跨端开发 |
+| 网页 3D | [web3d](/posts/coding/web3d/) | Web3D 互动课堂、Babylon.js、Three.js |
+| 游戏开发 | [unity](/posts/coding/unity/) · [unreal](/posts/coding/unreal/) | Unity / Unreal 引擎学习笔记 |
+| 服务端开发 | [server](/posts/coding/server/) | 后端、API、数据库与部署 |
+| 程序员的自我修养 | [programmer](/posts/coding/programmer/) | 工程习惯、特质与画图工具 |
 
-### Flutter
+## 全部文章
 
+### 学习动机
 
-## 网站开发
-[网页](web/index.md)
+- [为什么学软件编程：从学生到 AI 时代的四重视角](/posts/coding/why/)
+  - [学生篇：跨学科放大器与升学新赛道](/posts/coding/why/01-学生篇-跨学科放大器与升学新赛道/)
+  - [小白篇：零基础的搞钱利器与第二曲线](/posts/coding/why/02-编程小白篇-零基础的搞钱利器与第二曲线/)
+  - [初中级开发者篇：AI 破局之道](/posts/coding/why/03-初中级开发者篇-AI破局之道/)
+  - [未来篇：AI 时代的新文盲与编程终极变革](/posts/coding/why/04-未来篇-ai时代的新文盲与编程终极变革/)
 
-### 工具
-Build, Test, and Development Commands
-Use `pnpm`; the `preinstall` script enforces it.
+### 计算机基础
 
-- `pnpm dev` or `pnpm start`: run the local Astro dev server.
-- `pnpm check`: run Astro diagnostics.
-- `pnpm type-check`: run TypeScript with `--noEmit`.
-- `pnpm format`: format `src` with Biome.
-- `pnpm lint`: run Biome checks and safe fixes on `src`.
-- `pnpm build`: generate icons, LQIPs, the Astro build, font subsets, and Pagefind search output in `dist`.
-- `pnpm preview`: preview the production build locally.
-- `pnpm new-post`: scaffold a new content post.
+- [操作系统与常用工具记录](/posts/coding/computer/OperatingSystem/)
+- [信号、通信与视频编码笔记](/posts/coding/computer/encoding/压缩-编码解码/)
 
-pnpm check     # astro check
-pnpm build     # 再确认构建通过
+### 应用与开发实践
 
-## 网页3D
-[网页 3D](web3d/index.md)
-[巴比伦-IDE](https://playground.babylonjs.com/) 
+- [Flutter 常用命令](/posts/coding/flutter/flutter-cmd/)（草稿）
+- [Web3D 互动课堂：像 Babylon.js Playground 一样边写边看](/posts/coding/web3d/)
+- [明星软件工程师的 10 种特质](/posts/coding/programmer/明星软件工程师的10种特质/)
+- [流程图与 ASCII 画图工具整理](/posts/coding/programmer/流程图/)
 
-## 网页开发工具
-[Web教学工具](https://github.com/stackblitz/tutorialkit)
+## 工具与平台
 
-## 游戏开发
-
-### Unreal
-
-### Unity
-
-
-## 服务端开发
-
-## 程序员的自我修养
-
-[开源雷达](https://github.shaouai.com/)
+| 工具 | 用途 |
+| --- | --- |
+| [Web3D 互动课堂](/web3d/) | 打开浏览器即写即看 3D 示例，无需安装环境 |
+| [Web3D 编程平台（含课程源码）](https://github.com/k18edu/ide-web3d) | 本地优先的 Web 编程 IDE，附带课程源码 |
+| [Babylon.js Playground](https://playground.babylonjs.com/) | 官方在线 Babylon.js 代码演练场 |
+| [Web3D 商业案例](https://aieduverse.github.io/Web3D) | 商业级互动项目展示 |
+| [TutorialKit](https://github.com/stackblitz/tutorialkit) | 网页交互式编程教程框架 |
+| [开源雷达](https://github.shaouai.com/) | 开源项目与工具发现 |

@@ -61,19 +61,25 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 	// AI 音乐实验室
 	links.push({
 		name: "AI音乐",
-		url: "/archive/?category=AI%E9%9F%B3%E4%B9%90",
+		url: "/posts/aigc/ai-music/",
 		icon: "mingcute:music-2-ai-line",
 		children: [
 			{
-				name: "AI音乐文章",
-				url: "/archive/?category=AI%E9%9F%B3%E4%B9%90",
-				icon: "mingcute:book-2-ai-line",
+				// 栏目总览（对应 posts/aigc/ai-music/index.md）
+				name: "AI音乐栏目",
+				url: "/posts/aigc/ai-music/",
+				icon: "mingcute:book-open-text-line",
 			},
 			{
 				// 为什么学音乐（系列总览，对应 posts/aigc/ai-music/why/index.md）
 				name: "为什么学音乐",
 				url: "/posts/aigc/ai-music/why/",
 				icon: "mingcute:question-line",
+			},
+			{
+				name: "AI音乐文章",
+				url: "/archive/?category=AI%E9%9F%B3%E4%B9%90",
+				icon: "mingcute:book-2-ai-line",
 			},
 		],
 	});
@@ -100,7 +106,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 
 	// AI 工具导航（顶层直达）
 	// links.push(LinkPresets.Nav);
-	// 学生教学（面向学生：k18 学科 / 年级）
+	// 学生教学（面向学生：k18 阶段 / 学科）
 	links.push({
 		name: "学生教学",
 		url: "/posts/edu/k18/",
@@ -112,33 +118,33 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 				icon: "mingcute:book-open-text-line",
 			},
 			{
-				name: "语文",
-				url: "/posts/edu/k18/chinese/",
-				icon: "mingcute:book-2-line",
-			},
-			{
-				name: "数学",
-				url: "/posts/edu/k18/math/",
-				icon: "mingcute:chart-bar-line",
-			},
-			{
-				name: "英语",
-				url: "/posts/edu/k18/english/",
-				icon: "mingcute:globe-line",
-			},
-			{
-				name: "音乐",
-				url: "/posts/edu/k18/music/",
-				icon: "mingcute:music-2-ai-line",
-			},
-			{
-				name: "儿童教育",
-				url: "/posts/edu/k18/common/儿童教育/",
+				name: "小学",
+				url: "/posts/edu/k18/elementary/",
 				icon: "mingcute:book-3-line",
 			},
 			{
+				name: "初中",
+				url: "/posts/edu/k18/junior/",
+				icon: "mingcute:book-2-line",
+			},
+			{
+				name: "高中",
+				url: "/posts/edu/k18/high/",
+				icon: "mingcute:chart-bar-line",
+			},
+			{
+				name: "大学",
+				url: "/posts/edu/k18/college/",
+				icon: "mingcute:globe-line",
+			},
+			{
+				name: "跨学段专题",
+				url: "/posts/edu/k18/专题/",
+				icon: "mingcute:layers-line",
+			},
+			{
 				name: "大脑开发",
-				url: "/posts/edu/k18/common/大脑开发/",
+				url: "/posts/edu/k18/专题/大脑开发/",
 				icon: "mingcute:brain-line",
 			},
 		],
