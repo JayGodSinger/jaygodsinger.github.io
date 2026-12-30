@@ -1,13 +1,30 @@
 ---
-title: "教育"
+title: "学生教学资源"
 published: 2026-12-22
-description: "大学课程"
+description: "面向学生的 K18 教学资源：按学科 / 年级组织语文、数学、英语、音乐、生物、美术、历史等学科资料。"
 tags:
   - k18
-category: "k18"
+  - 学生
+category: "教学资源"
 ---
 
-# 教育
+# 学生教学资源
+
+面向**学生**的教学资源，按「学科 / 年级」组织。职场向内容见[教育与职场资源总览](/posts/edu/)。
+
+## 学科索引（学科 / 年级）
+
+| 学科 | 索引 | 已收录内容 |
+| --- | --- | --- |
+| 语文 | [chinese](/posts/edu/k18/chinese/) | 文学史、古籍资源 |
+| 数学 | [math](/posts/edu/k18/math/) | 数学史 |
+| 英语 | [english](/posts/edu/k18/english/) | 英语学习、在线翻译 |
+| 音乐 | [music](/posts/edu/k18/music/) | 12 课音乐入门、制作流程 |
+| 生物 | [biology](/posts/edu/k18/biology/) | 农业与养殖专题 |
+| 美术 | [art](/posts/edu/k18/art/) | 待补充 |
+| 历史 | [history](/posts/edu/k18/history/) | 待补充 |
+
+相关栏目：[儿童教育](/posts/edu/k18/common/儿童教育/)、[大脑开发](/posts/edu/k18/common/大脑开发/)、[海外升学与移民](/posts/edu/overseas/出国移民/)
 
 ## 家庭教育
 [数智家校](https://szjx.xxt.cn/)
@@ -27,37 +44,34 @@ category: "k18"
 ### 起名
 [欧美网名大全-起名网](https://www.yw11.com/wangmingdaquang/qqwangmingdaquan/16406.html)
 
-## K12
+## 学生教育
+
+### 大脑开发
+[大脑开发](/posts/edu/k18/common/大脑开发/)
 
 ### 儿童教育
-[上海童锐网络科技有限公司](https://www.idaddy.cn/)
-[宝宝吧 - 学习、游戏伴随宝宝每一天！](http://www.baobao88.com/)
-[聚优网 - 优秀的实用文写作网站](https://www.jy135.com/)
-[宝宝树 - 怀孕 育儿 大型育儿网站社区](https://www.babytree.com/baby202208_index/)
-[上海学前教育网](https://www.age06.com/age06web3)
-[妈妈育儿网-致力于打造国内全面而体贴的中文育儿网站](https://www.mmyuer.com/)
-[幼儿识字|早教启蒙|免费识字软件|亲宝识字-亲宝学汉字](https://www.iqinbao.com/shizi/)
-[摇篮网 - 专业的育儿网站和母婴门户](http://www.yaolan.com/)
-[好孩子官网](https://www.goodbaby.com/)
-[妈妈网](https://www.mama.cn/)
-[妈妈网_官方网站 - 妈妈首选怀孕、育儿、女人门户网站](http://www.mamacn.com/)
-[宝宝巴士 - Google Play 上的 Android 应用](https://play.google.com/store/search?q=%E5%AE%9D%E5%AE%9D%E5%B7%B4%E5%A3%AB&hl=zh-CN&c=apps)
+[儿童教育](/posts/edu/k18/common/儿童教育/)
 
-## 初中
+### 小学教育
+
+### 初中教育
 [教育 - Google Play 上的 Android 应用](https://play.google.com/store/apps/category/EDUCATION)
 
-## 高中
+### 高中教育
 
 
 
-## 大学
+### 大学教育
 大学课程
 [麻省理工学院开放课件 |免费在线课程材料](https://ocw.mit.edu/)
 
 
-## 研究生
+### 研究生
 [在职研究生招生联展网_在职研究生招生信息发布平台](https://www.eduour.cn/)
 [在职研究生招生信息网](https://www.eduego.com/)
+
+## 成人教育
+- [领英学习: 创意、技术和商务在线课程](https://www.linkedin.com/learning/)
 
 ## 工作面试
 [CS-Notes 面试笔记](http://www.cyc2018.xyz/)
@@ -83,3 +97,17 @@ category: "k18"
 
 ## 时间管理
 [褪墨・时间管理，个人提升，生活健康与习惯](https://www.mifengtd.cn/)
+
+## 网站
+
+- [在线教育资讯 | Your e-Learning Guide](http://www.online-edu.org/)
+- [创智教育网-创智互动教育网](http://www2.czedu.cc/)
+
+
+- [【网易科技2010年终策划：关系】 \_网易科技专题](http://tech.163.com/special/2010end/#z)
+- [在线文档系统- MrDoc 觅思文档](https://gitee.com/zmister/mrdoc-desktop-release)
+
+
+### 英文网站
+
+- [Kaltura Video Cloud Platform - Powering Any Video Experience](https://corp.kaltura.com/)

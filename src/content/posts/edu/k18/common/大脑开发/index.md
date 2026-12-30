@@ -16,6 +16,14 @@ comment: true
 ---
 # 大脑开发
 
+## 配套资料索引
+
+- [大脑认知系列（9 册）](/posts/edu/k18/common/大脑开发/大脑认知系列/)
+- [脑的阅读：破解人类阅读之谜](/posts/edu/k18/common/大脑开发/脑的阅读：破解人类阅读之谜/)
+- [大脑如何思维：智力演化的今昔](/posts/edu/k18/common/大脑开发/大脑如何思维——智力演化的今昔/)
+
+## 在线资源
+
 - [大脑开发 \| 战隼的学习探索](http://www.read.org.cn/html/category/brain-development)
 - [Powerful Sleep 教你如何管理睡眠，顶Mike时间管理！ - 【MBA申请】 - www.sharewithu.com](http://www.sharewithu.com/thread-440662-1-1.html)
 - [Powerful Sleep 中文版](http://wordpress.lixiaolai.com/archives/327.html)

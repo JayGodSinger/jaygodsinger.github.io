@@ -100,15 +100,15 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 
 	// AI 工具导航（顶层直达）
 	// links.push(LinkPresets.Nav);
-	// 学生教学
+	// 学生教学（面向学生：k18 学科 / 年级）
 	links.push({
 		name: "学生教学",
-		url: "/archive/?category=edu",
+		url: "/posts/edu/k18/",
 		icon: "mingcute:book-3-line",
 		children: [
 			{
-				name: "文化课",
-				url: "/posts/edu/",
+				name: "学生资源总览",
+				url: "/posts/edu/k18/",
 				icon: "mingcute:book-open-text-line",
 			},
 			{
@@ -117,19 +117,83 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 				icon: "mingcute:book-2-line",
 			},
 			{
-				name: "哲学",
+				name: "数学",
+				url: "/posts/edu/k18/math/",
+				icon: "mingcute:chart-bar-line",
+			},
+			{
+				name: "英语",
+				url: "/posts/edu/k18/english/",
+				icon: "mingcute:globe-line",
+			},
+			{
+				name: "音乐",
+				url: "/posts/edu/k18/music/",
+				icon: "mingcute:music-2-ai-line",
+			},
+			{
+				name: "儿童教育",
+				url: "/posts/edu/k18/common/儿童教育/",
+				icon: "mingcute:book-3-line",
+			},
+			{
+				name: "大脑开发",
+				url: "/posts/edu/k18/common/大脑开发/",
+				icon: "mingcute:brain-line",
+			},
+		],
+	});
+
+	// 职场（面向职场人士）
+	links.push({
+		name: "职场",
+		url: "/posts/edu/",
+		icon: "mingcute:briefcase-line",
+		children: [
+			{
+				name: "职场资源总览",
+				url: "/posts/edu/",
+				icon: "mingcute:book-open-text-line",
+			},
+			{
+				name: "商业",
+				url: "/posts/edu/business/",
+				icon: "mingcute:briefcase-line",
+			},
+			{
+				name: "经济",
+				url: "/posts/edu/economy/",
+				icon: "mingcute:chart-line-line",
+			},
+			{
+				name: "知识管理",
+				url: "/posts/edu/kms/",
+				icon: "mingcute:compass-line",
+			},
+			{
+				name: "哲学与人生思考",
 				url: "/posts/edu/philosophy/",
 				icon: "mingcute:brain-line",
 			},
 			{
-				name: "科学",
-				url: "/posts/edu/science/",
-				icon: "mingcute:science-line",
+				name: "人文阅读",
+				url: "/posts/edu/culture/",
+				icon: "mingcute:book-2-line",
 			},
 			{
-				name: "商业与经济",
-				url: "/posts/edu/business/",
-				icon: "mingcute:briefcase-line",
+				name: "海外发展",
+				url: "/posts/edu/overseas/",
+				icon: "mingcute:globe-line",
+			},
+			{
+				name: "科技前沿",
+				url: "/posts/edu/tech/",
+				icon: "mingcute:flask-line",
+			},
+			{
+				name: "职场书单",
+				url: "/posts/edu/booklist/worker/",
+				icon: "mingcute:bookmark-line",
 			},
 		],
 	});
