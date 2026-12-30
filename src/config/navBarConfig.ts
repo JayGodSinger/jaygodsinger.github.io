@@ -100,64 +100,96 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 
 	// AI 工具导航（顶层直达）
 	// links.push(LinkPresets.Nav);
-
-	// 入门教程（合集入口）
+	// 学生教学
 	links.push({
-		name: "入门教程",
-		url: "/archive/",
-		icon: "mingcute:book-2-ai-line",
+		name: "学生教学",
+		url: "/archive/?category=edu",
+		icon: "mingcute:book-3-line",
 		children: [
 			{
-				name: "免费工具箱", // 免费工具箱（收集相关工具的文章）
-				url: "/posts/toolkit/",
-				icon: "mingcute:construction-line",
-				children: [
-					{
-						name: "AI 音乐",
-						url: "/posts/toolkit/ai-music/",
-						icon: "mingcute:music-2-ai-line",
-					},
-					{
-						name: "AI 短剧",
-						url: "/posts/toolkit/ai-video/",
-						icon: "mingcute:video-ai-line",
-					},
-					{
-						name: "AI 绘图",
-						url: "/posts/toolkit/ai-art/",
-						icon: "mingcute:palette-line",
-					},
-					{
-						name: "AI 编程",
-						url: "/posts/toolkit/ai-coding/",
-						icon: "mingcute:code-line",
-					},
-					{
-						name: "AI 建站",
-						url: "/posts/toolkit/ai-website/",
-						icon: "mingcute:globe-line",
-					},
-					{
-						name: "AI 3D",
-						url: "/posts/toolkit/ai-3d/",
-						icon: "mingcute:cube-3d-line",
-					},
-					{
-						name: "AI 游戏",
-						url: "/posts/toolkit/ai-game/",
-						icon: "mingcute:game-1-line",
-					},
-				],
+				name: "文化课",
+				url: "/posts/edu/",
+				icon: "mingcute:book-open-line",
 			},
-
-			// 从零开始路线
 			{
-				name: "从零开始",
-				url: "/posts/start-here/",
+				name: "语文",
+				url: "/posts/edu/k18/chinese/",
 				icon: "mingcute:book-2-line",
+			},
+			{
+				name: "哲学",
+				url: "/posts/edu/philosophy/",
+				icon: "mingcute:brain-line",
+			},
+			{
+				name: "科学",
+				url: "/posts/edu/science/",
+				icon: "mingcute:atom-line",
+			},
+			{
+				name: "商业与经济",
+				url: "/posts/edu/business/",
+				icon: "mingcute:briefcase-line",
 			},
 		],
 	});
+	// 入门教程（合集入口）
+	// links.push({
+	// 	name: "入门教程",
+	// 	url: "/archive/",
+	// 	icon: "mingcute:book-2-ai-line",
+	// 	children: [
+	// 		{
+	// 			name: "免费工具箱", // 免费工具箱（收集相关工具的文章）
+	// 			url: "/posts/toolkit/",
+	// 			icon: "mingcute:construction-line",
+	// 			children: [
+	// 				{
+	// 					name: "AI 音乐",
+	// 					url: "/posts/toolkit/ai-music/",
+	// 					icon: "mingcute:music-2-ai-line",
+	// 				},
+	// 				{
+	// 					name: "AI 短剧",
+	// 					url: "/posts/toolkit/ai-video/",
+	// 					icon: "mingcute:video-ai-line",
+	// 				},
+	// 				{
+	// 					name: "AI 绘图",
+	// 					url: "/posts/toolkit/ai-art/",
+	// 					icon: "mingcute:palette-line",
+	// 				},
+	// 				{
+	// 					name: "AI 编程",
+	// 					url: "/posts/toolkit/ai-coding/",
+	// 					icon: "mingcute:code-line",
+	// 				},
+	// 				{
+	// 					name: "AI 建站",
+	// 					url: "/posts/toolkit/ai-website/",
+	// 					icon: "mingcute:globe-line",
+	// 				},
+	// 				{
+	// 					name: "AI 3D",
+	// 					url: "/posts/toolkit/ai-3d/",
+	// 					icon: "mingcute:cube-3d-line",
+	// 				},
+	// 				{
+	// 					name: "AI 游戏",
+	// 					url: "/posts/toolkit/ai-game/",
+	// 					icon: "mingcute:game-1-line",
+	// 				},
+	// 			],
+	// 		},
+
+	// 		// 从零开始路线
+	// 		{
+	// 			name: "从零开始",
+	// 			url: "/posts/start-here/",
+	// 			icon: "mingcute:book-2-line",
+	// 		},
+	// 	],
+	// });
 
 	// 我的及其子菜单
 	links.push({
