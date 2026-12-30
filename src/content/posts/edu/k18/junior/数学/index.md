@@ -26,4 +26,4 @@ category: "k18"
 
 待补充。
 
-返回：[初中阶段](/posts/edu/k18/junior/) · [学生教学资源总览](/posts/edu/k18/)
+返回：[初中阶段](/posts/edu/k18/junior/) · [学生学习资源总览](/posts/edu/k18/)

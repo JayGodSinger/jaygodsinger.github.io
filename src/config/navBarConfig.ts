@@ -106,9 +106,9 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 
 	// AI 工具导航（顶层直达）
 	// links.push(LinkPresets.Nav);
-	// 学生教学（面向学生：k18 阶段 / 学科）
+	// 学生资源（面向学生：k18 阶段 / 学科）
 	links.push({
-		name: "学生教学",
+		name: "学生",
 		url: "/posts/edu/k18/",
 		icon: "mingcute:book-3-line",
 		children: [

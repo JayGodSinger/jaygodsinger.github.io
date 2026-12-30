@@ -24,4 +24,4 @@ category: "k18"
 - [养牛学](/posts/edu/k18/college/生物/养牛学/)
 - [农业养殖：牛](/posts/edu/k18/college/生物/农业养殖-牛/)
 
-返回：[大学阶段](/posts/edu/k18/college/) · [学生教学资源总览](/posts/edu/k18/)
+返回：[大学阶段](/posts/edu/k18/college/) · [学生学习资源总览](/posts/edu/k18/)
