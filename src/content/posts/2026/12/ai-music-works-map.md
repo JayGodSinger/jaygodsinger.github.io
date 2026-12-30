@@ -30,11 +30,11 @@ comment: true
 
 ## 每条线的代表作与拆解
 
-- 📖 **国学文化**：《长恨绵绵》《饮马长城》《禅意音疗·薤露行》《流行·从军歌》→ 见 [把唐诗宋词唱成歌](/posts/2026/12/guoxue-album)
-- 🎸 **摇滚·少年音乐梦**：《拼尽全力》（致敬 Linkin Park《In The End》）《Heartbeat Storm》《Burning Flowers》→ 见 [一个人撑起一张摇滚专辑](/posts/2026/12/rock-album)
-- ⚔️ **武侠江湖 / 家国天下**：《国潮·少年游》《龙吟九霄》《书剑长歌·归田庐》《戏腔·薛仁贵》→ 见 [用 AI 做国潮和戏腔](/posts/2026/12/guochao-album)
-- 🕯️ **国潮电音**：《电音·禅—雪夜禅爆》《机械之心》→ 见 [雪夜禅爆复盘](/projects/ai-music/xueye-chanbao)
-- 🏡 **亲情民谣**：《最初的翅膀》→ 见 [写给爷爷奶奶的第一首歌](/posts/2026/12/first-wings)
+- 📖 **国学文化**：《长恨绵绵》《饮马长城》《禅意音疗·薤露行》《流行·从军歌》→ 见 [把唐诗宋词唱成歌](/posts/2026/12/guoxue-album/)
+- 🎸 **摇滚·少年音乐梦**：《拼尽全力》（致敬 Linkin Park《In The End》）《Heartbeat Storm》《Burning Flowers》→ 见 [一个人撑起一张摇滚专辑](/posts/2026/12/rock-album/)
+- ⚔️ **武侠江湖 / 家国天下**：《国潮·少年游》《龙吟九霄》《书剑长歌·归田庐》《戏腔·薛仁贵》→ 见 [用 AI 做国潮和戏腔](/posts/2026/12/guochao-album/)
+- 🕯️ **国潮电音**：《电音·禅—雪夜禅爆》《机械之心》→ 见 [雪夜禅爆复盘](/course/ai-music/)
+- 🏡 **亲情民谣**：《最初的翅膀》→ 见 [写给爷爷奶奶的第一首歌](/posts/2026/12/first-wings/)
 
 ## 60 首下来，我总结出 3 条最值钱的经验
 
@@ -44,9 +44,9 @@ comment: true
 
 ## 想自己做出第一首
 
-- 零基础看这篇：[我用 AI 做出第一首能发网易云的歌](/posts/2026/12/ai-music-first-song)
+- 零基础看这篇：[我用 AI 做出第一首能发网易云的歌](/posts/2026/12/ai-music-first-song/)
 - 要工具清单和提示词模板：去 **入门教程 → 免费工具箱**
-- 想系统跟着做一条完整作品线：从 [从这里开始](/posts/start-here) 看路线
+- 想系统跟着做一条完整作品线：从 [从这里开始](/posts/start-here/) 看路线
 
 > 这些歌都是我用 AI 辅助、自己改词改结构、自己发布的**真实作品**，点开网易云就能听。课程里讲的每一步，也都能在这 60 首里找到对应成品。
 
@@ -54,5 +54,5 @@ comment: true
 
 这篇是「AI音乐成果笔记」第 1 站，也是整个案例库的目录。完整工程（逐段生成参数、废稿对比、封面/MV 与发布）在课程里拆解：
 
-→ [AI 音乐实战课](/courses/ai-music/) · [免费工具箱](/projects/ai-music/toolkit/) · [从这里开始](/posts/start-here/)
+→ [AI 音乐实战课](/course/ai-music/) · [免费工具箱](/posts/toolkit/ai-music/) · [从这里开始](/posts/start-here/)
 

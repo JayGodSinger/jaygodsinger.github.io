@@ -10,17 +10,39 @@ export const prerender = true;
 const RECENT_POSTS_COUNT = 20;
 
 type KeyPage = {
-	labelKey: I18nKey;
-	path: string;
+	labelKey?: I18nKey;
+	label?: string;
 	descKey?: I18nKey;
+	desc?: string;
+	path: string;
 	pageKey?: keyof typeof siteConfig.pages;
 };
 
-// 主要页面：首页 / 归档 / 关于始终包含；其余按 siteConfig.pages 开关过滤
+// 主要页面：首页 / 归档 / 关于与转化入口始终包含；其余按 siteConfig.pages 开关过滤
 const KEY_PAGES: KeyPage[] = [
 	{ labelKey: I18nKey.home, path: "/" },
 	{ labelKey: I18nKey.archive, path: "/archive/" },
 	{ labelKey: I18nKey.about, path: "/about/" },
+	{
+		label: "系统课程",
+		path: "/course/",
+		desc: "从免费试学到系统报班的完整课程索引",
+	},
+	{
+		label: "免费试学",
+		path: "/trial/",
+		desc: "免安装在线 IDE 试学 Web3D 编程",
+	},
+	{
+		label: "加入知识星球",
+		path: "/planet/",
+		desc: "价格、服务清单、退款政策与常见问题",
+	},
+	{
+		label: "Web3D 互动课堂",
+		path: "/web3d/",
+		desc: "Three.js / Babylon.js / Shader / WebGPU 课程目录",
+	},
 	{
 		labelKey: I18nKey.friends,
 		path: "/friends/",
@@ -44,12 +66,6 @@ const KEY_PAGES: KeyPage[] = [
 		path: "/projects/",
 		descKey: I18nKey.projectsDescription,
 		pageKey: "projects",
-	},
-	{
-		labelKey: I18nKey.course,
-		path: "/course/",
-		descKey: I18nKey.courseDescription,
-		pageKey: "course",
 	},
 	{
 		labelKey: I18nKey.gallery,
@@ -112,9 +128,12 @@ export const GET: APIRoute = async ({ site }) => {
 		"## Key Pages",
 	];
 	for (const pageEntry of enabledPages) {
-		const label = i18n(pageEntry.labelKey);
+		const label =
+			pageEntry.label ??
+			(pageEntry.labelKey ? i18n(pageEntry.labelKey) : pageEntry.path);
 		const link = abs(pageEntry.path);
-		const desc = pageEntry.descKey ? i18n(pageEntry.descKey) : "";
+		const desc =
+			pageEntry.desc ?? (pageEntry.descKey ? i18n(pageEntry.descKey) : "");
 		lines.push(
 			desc ? `- [${label}](${link}): ${desc}` : `- [${label}](${link})`,
 		);

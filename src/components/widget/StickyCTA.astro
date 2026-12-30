@@ -1,8 +1,8 @@
 ---
-import { IDE_DEMO_URL, PLANET_URL, withUtm } from "@/consts/conversion";
+import { buildIdeUrl, PLANET_URL, withUtm } from "@/consts/conversion";
 
-// 移动端底部固定 CTA（P1-8）：手机滚到文章/区块中部，想试学/报班不用滚回顶部。
-const ideUrl = IDE_DEMO_URL;
+// 移动端底部固定 CTA：滚过首屏后出现，文章/落地页随时可试学或进星球
+const ideUrl = buildIdeUrl();
 const planetUrl = withUtm(PLANET_URL, {
 	source: "site",
 	medium: "sticky_cta",
@@ -10,18 +10,20 @@ const planetUrl = withUtm(PLANET_URL, {
 });
 ---
 
-<div class="sticky-cta" data-sticky-cta>
-  <a class="btn primary" href={ideUrl} data-track="ide_try">免费试玩</a>
-  <a class="btn ghost" href={planetUrl} data-track="planet_join" target="_blank" rel="noopener">进星球</a>
+<div class="sticky-cta" data-sticky-cta hidden>
+  <a class="btn primary" href={ideUrl} data-track="ide_try" target="_blank" rel="noopener noreferrer">免费试学</a>
+  <a class="btn ghost" href={planetUrl} data-track="planet_join" target="_blank" rel="noopener noreferrer">进星球</a>
 </div>
 
 <style>
   .sticky-cta {
     position: fixed; left: 0; right: 0; bottom: 0;
     display: flex; gap: .6rem; justify-content: center;
-    padding: .7rem; background: var(--card-bg, rgba(0,0,0,.6));
+    padding: .7rem .7rem calc(.7rem + env(safe-area-inset-bottom));
+    background: var(--card-bg, rgba(0,0,0,.6));
     backdrop-filter: blur(6px); z-index: 50;
   }
+  .sticky-cta[hidden] { display: none; }
   .btn { padding: .55rem 1.1rem; border-radius: 999px; text-decoration: none; font-weight: 600; }
   .btn.primary { background: var(--theme-color, #6c5ce7); color: #fff; }
   .btn.ghost { border: 1px solid currentColor; }
@@ -33,13 +35,10 @@ const planetUrl = withUtm(PLANET_URL, {
   // 滚动到一定程度再出现，避免一进页面就挡内容
   const el = document.querySelector("[data-sticky-cta]") as HTMLElement | null;
   if (el) {
-    el.style.display = "none";
-    let shown = false;
     const onScroll = () => {
-      const y = window.scrollY;
-      if (y > 400 && !shown) { el.style.display = "flex"; shown = true; }
-      else if (y <= 400 && shown) { el.style.display = "none"; shown = false; }
+      el.hidden = window.scrollY <= 400;
     };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 </script>

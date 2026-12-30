@@ -1,0 +1,120 @@
+---
+import {
+	buildIdeUrl,
+	PLANET_URL,
+	TRIAL_EXAMPLE_ID,
+	withUtm,
+} from "@/consts/conversion";
+import { COURSES, type CourseItem } from "@/content/course/index";
+import Layout from "@/layouts/Layout.astro";
+
+export const prerender = true;
+
+export function getStaticPaths() {
+	return COURSES.map((course) => ({
+		params: { slug: course.slug },
+		props: { course },
+	}));
+}
+
+interface Props {
+	course: CourseItem;
+}
+
+const { course } = Astro.props;
+const title = `${course.title} · 系统课程`;
+const description = `${course.desc} 先免费试看/试学，再决定要不要系统学。`;
+const joinUrl = withUtm(PLANET_URL, {
+	source: "site",
+	medium: "course_detail",
+	campaign: "join",
+	content: course.slug,
+});
+const trialUrl = withUtm("/trial/", {
+	source: "site",
+	medium: "course_detail",
+	campaign: "try",
+	content: course.slug,
+});
+const ideTryUrl = withUtm(buildIdeUrl(TRIAL_EXAMPLE_ID), {
+	source: "site",
+	medium: "course_detail",
+	campaign: "try",
+	content: course.slug,
+});
+const isFreeTrial = course.slug === "web3d";
+---
+
+<Layout title={title} description={description}>
+  <main class="course-detail">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a> <span>/</span> <a href="/course/">系统课程</a> <span>/</span> <span>{course.title}</span>
+    </nav>
+
+    <header class="hero">
+      <div class="tags">{course.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+      <h1>{course.title}</h1>
+      <p class="desc">{course.desc}</p>
+      <p class="price">{course.price}</p>
+      <div class="cta-row">
+        {course.previewUrl && (
+          <a class="btn primary" href={course.previewUrl} data-track="course_preview" target={course.previewUrl.startsWith("http") ? "_blank" : undefined} rel="noopener">
+            {isFreeTrial ? "▶ 免费试学" : "📖 免费试看"}
+          </a>
+        )}
+        {isFreeTrial ? (
+          <a class="btn ghost" href={ideTryUrl} data-track="ide_try" target="_blank" rel="noopener">打开在线 IDE →</a>
+        ) : (
+          <a class="btn ghost" href={joinUrl} data-track="planet_join" target="_blank" rel="noopener">进知识星球 · 系统学 →</a>
+        )}
+      </div>
+      {!isFreeTrial && <p class="hint">还没准备好？<a href={trialUrl} data-no-swup>先免费试学 Web3D →</a></p>}
+    </header>
+
+    <section>
+      <h2>学完能交付什么</h2>
+      <p>{course.outcome ?? course.desc}</p>
+    </section>
+
+    <section>
+      <h2>怎么学</h2>
+      <ol class="steps">
+        <li><strong>先看免费内容</strong>：{course.previewUrl ? "点上方「免费试看」跟着做一遍，确认自己能上手。" : "点上方「免费试学」在线打开 IDE，改一行看变化。"}</li>
+        <li><strong>再系统跟做</strong>：进知识星球拿完整作品线、源码级拆解与学习路径。</li>
+        <li><strong>遇到问题有人答</strong>：报错随时提问，作业有人批改，和同学一起做完。</li>
+      </ol>
+    </section>
+
+    <section class="final">
+      <h2>{isFreeTrial ? "零门槛，现在就跑出第一个效果" : "想系统学完整作品？"}</h2>
+      <p>{isFreeTrial ? "不用装环境，点开浏览器就能写代码、看画面。" : "加入知识星球，一次获得全部课程、持续更新与答疑。"}</p>
+      <div class="cta-row">
+        <a class="btn primary" href={isFreeTrial ? ideTryUrl : joinUrl} data-track={isFreeTrial ? "ide_try" : "planet_join"} target="_blank" rel="noopener">
+          {isFreeTrial ? "▶ 免费试学" : "进知识星球 →"}
+        </a>
+        <a class="btn ghost" href="/course/">← 返回全部课程</a>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .course-detail { max-width: 860px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  .breadcrumb { font-size: .85rem; opacity: .7; margin-bottom: 1.4rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+  .breadcrumb a { color: inherit; text-decoration: none; }
+  .hero { text-align: center; padding: 1rem 0 2rem; }
+  .tags { display: flex; gap: .4rem; justify-content: center; flex-wrap: wrap; margin-bottom: .8rem; }
+  .tag { font-size: .75rem; background: var(--theme-bg, rgba(108,92,231,.1)); color: var(--theme-color, #6c5ce7); padding: .2rem .6rem; border-radius: 4px; }
+  h1 { font-size: 1.9rem; margin-bottom: .6rem; }
+  .desc { opacity: .85; max-width: 620px; margin: 0 auto .6rem; }
+  .price { font-weight: 700; color: var(--theme-color, #6c5ce7); margin-bottom: 1.2rem; }
+  .cta-row { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+  .btn { padding: .65rem 1.3rem; border-radius: 999px; text-decoration: none; font-weight: 600; display: inline-block; }
+  .btn.primary { background: var(--theme-color, #6c5ce7); color: #fff; }
+  .btn.ghost { border: 1px solid var(--line, rgba(128,128,128,.3)); color: inherit; }
+  .hint { margin-top: .8rem; font-size: .85rem; opacity: .75; }
+  section { margin-bottom: 1.8rem; }
+  h2 { font-size: 1.25rem; margin-bottom: .6rem; }
+  .steps { line-height: 2; padding-left: 1.4rem; }
+  .final { text-align: center; padding: 1.8rem 1rem; border: 1px solid var(--line, rgba(128,128,128,.25)); border-radius: 12px; }
+</style>

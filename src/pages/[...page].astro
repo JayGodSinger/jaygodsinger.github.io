@@ -29,22 +29,15 @@ const heading =
 ---
 
 <MainGridLayout heading={heading}>
-  {
-    page.currentPage === 1 ? (
-      <HomeFunnel />
-    ) : (
-      <>
-        <PostPage page={page} />
-        {page.total > page.size && (
-          <Pagination
-            class="mx-auto onload-animation"
-            page={page}
-            style={`animation-delay: calc(var(--content-delay) + ${len * 50}ms)`}
-          />
-        )}
-      </>
-    )
-  }
+  {page.currentPage === 1 && <HomeFunnel />}
+  <PostPage page={page} />
+  {page.total > page.size && (
+    <Pagination
+      class="mx-auto onload-animation"
+      page={page}
+      style={`animation-delay: calc(var(--content-delay) + ${len * 50}ms)`}
+    />
+  )}
 </MainGridLayout>
 
 <script>

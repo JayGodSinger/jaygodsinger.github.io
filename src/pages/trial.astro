@@ -1,19 +1,45 @@
 ---
 import {
 	buildIdeUrl,
-	IDE_DEMO_URL,
+	IDE_REPO_URL,
 	PLANET_URL,
+	SITE_ORIGIN,
 	TRIAL_EXAMPLE_ID,
 	withUtm,
 } from "@/consts/conversion";
+
+const title = "零基础也能做出来 · 免费试学 Web 3D 编程";
+const description =
+	"不用装环境，点一下就在浏览器跑出第一个 3D / 网页作品。试学免费，配套在线 IDE 边写边看。";
+const canonicalUrl = `${SITE_ORIGIN}/trial/`;
+const ogImage = `${SITE_ORIGIN}/og-trial.png`;
+const ideTryUrl = withUtm(buildIdeUrl(TRIAL_EXAMPLE_ID), {
+	source: "site",
+	medium: "trial_page",
+	campaign: "try",
+});
 ---
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>零基础也能做出来 · 免费试学 Web 3D 编程</title>
-<meta name="description" content="不用装环境，点一下就在浏览器跑出第一个 3D / 网页作品。试学免费，配套在线 IDE 边写边看。" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Jay神 · 云歌手" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="免费试学 Web 3D 编程 · 在线 IDE 边写边看" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
 <style is:global>
   :root{
     --bg:#0b0f17; --bg2:#111826; --card:#161f30; --line:#24304440;
@@ -153,7 +179,7 @@ import {
   <h1>不会写代码，<br/><span class="g">也能做出能跑的 3D / 网页</span></h1>
   <p class="sub">先用浏览器免费试学：改一行代码，立刻看到画面变化。觉得能做下去，再系统学完整作品。</p>
   <div class="cta">
-    <a class="btn btn-primary" href={buildIdeUrl(TRIAL_EXAMPLE_ID)} target="_blank" rel="noopener">▶ 点此在线体验 · 免安装</a>
+    <a class="btn btn-primary" href={ideTryUrl} target="_blank" rel="noopener noreferrer">▶ 点此在线体验 · 免安装</a>
     <a class="btn btn-ghost" href="#can">先看看能做出什么 ↓</a>
   </div>
   <div class="cta-note">打开即用 · 无需 Node / 无需配置 · 支持 <kbd>电脑</kbd> <kbd>平板</kbd> <kbd>手机</kbd></div>
@@ -162,7 +188,7 @@ import {
   <div class="demo">
     <div class="demo-bar">
       <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-      <span class="url">ide-web3d · 在线试学 · xmas-tree</span>
+      <span class="url">ide-web3d · 在线试学 · {TRIAL_EXAMPLE_ID}</span>
     </div>
     <div class="demo-body">
       <div class="cube"></div>
@@ -199,7 +225,7 @@ import {
       <p class="lead">全程在浏览器里完成，不用装任何软件。</p>
     </div>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>点开试玩</h3><p>点上方按钮，在线 IDE 直接打开一个能运行的案例，免安装。</p></div>
+      <div class="step"><div class="n">1</div><h3>点开试学</h3><p>点上方按钮，在线 IDE 直接打开一个能运行的案例，免安装。</p></div>
       <div class="step"><div class="n">2</div><h3>改一行看变化</h3><p>改个数字、换个颜色，点运行，右侧画面立刻更新——这就是编程的爽感。</p></div>
       <div class="step"><div class="n">3</div><h3>跟着做出作品</h3><p>试学够用后，进知识星球跟着做完整作品，有答疑、有作业批改。</p></div>
     </div>
@@ -272,7 +298,7 @@ import {
       <details><summary>我完全零基础，能学会吗？</summary><p>试学就是为零基础设计的：先让你改一行代码就看到画面变化，先尝到甜头。之后跟着星球的学习路径一步步做完整作品。</p></details>
       <details><summary>试学免费吗？要多久？</summary><p>试学完全免费。十来分钟就能跑出第一个效果，你可以先体验再决定要不要深入。</p></details>
       <details><summary>免费的和星球里的有什么区别？</summary><p>免费部分让你「跑起来、体验到乐趣」；星球给的是「能发布的完整作品」做法、源码逐行拆解、报错答疑和作业批改。</p></details>
-      <details><summary>手机 / 平板能用吗？</summary><p>能。IDE 做了响应式适配，电脑、平板、手机都能打开试玩，电脑体验最佳。</p></details>
+      <details><summary>手机 / 平板能用吗？</summary><p>能。IDE 做了响应式适配，电脑、平板、手机都能打开试学，电脑体验最佳。</p></details>
     </div>
   </div>
 </section>
@@ -289,8 +315,8 @@ import {
       <span class="perk"><b>3D</b> 实时预览</span>
     </div>
     <div class="cta">
-      <a class="btn btn-primary" href={IDE_DEMO_URL} target="_blank" rel="noopener">▶ 免费在线体验</a>
-      <a class="btn btn-ghost" href={withUtm(PLANET_URL, { source: "site", medium: "trial_page", campaign: "join" })} target="_blank" rel="noopener">进知识星球 · 系统学 →</a>
+      <a class="btn btn-primary" href={ideTryUrl} target="_blank" rel="noopener noreferrer">▶ 免费在线体验</a>
+      <a class="btn btn-ghost" href={withUtm(PLANET_URL, { source: "site", medium: "trial_page", campaign: "join" })} target="_blank" rel="noopener noreferrer">进知识星球 · 系统学 →</a>
     </div>
   </div>
 </section>
@@ -298,10 +324,10 @@ import {
 <footer>
   <div class="wrap">
     <div class="links">
-      <a href="https://jaygodsinger.github.io/" target="_blank" rel="noopener">主页</a>
-      <a href="https://github.com/k18edu/ide-web3d" target="_blank" rel="noopener">在线 IDE · GitHub</a>
+      <a href="https://jaygodsinger.github.io/" target="_blank" rel="noopener noreferrer">主页</a>
+      <a href={IDE_REPO_URL} target="_blank" rel="noopener noreferrer">在线 IDE · GitHub</a>
       <a href="#trial">免费试学</a>
-      <a href={withUtm(PLANET_URL, { source: "site", medium: "footer", campaign: "join" })} target="_blank" rel="noopener">知识星球</a>
+      <a href={withUtm(PLANET_URL, { source: "site", medium: "footer", campaign: "join" })} target="_blank" rel="noopener noreferrer">知识星球</a>
     </div>
     <div>© 2026 Web3D 试学 · 用 ide-web3d 构建 · AGPL-3.0</div>
   </div>
@@ -309,8 +335,8 @@ import {
 
 <!-- 移动端吸底 CTA -->
 <div class="sticky">
-  <a class="btn btn-primary" href={IDE_DEMO_URL} target="_blank" rel="noopener">▶ 免费体验</a>
-  <a class="btn btn-ghost" href={withUtm(PLANET_URL, { source: "site", medium: "sticky_cta", campaign: "join" })} target="_blank" rel="noopener">进星球 →</a>
+  <a class="btn btn-primary" href={ideTryUrl} target="_blank" rel="noopener noreferrer">▶ 免费体验</a>
+  <a class="btn btn-ghost" href={withUtm(PLANET_URL, { source: "site", medium: "sticky_cta", campaign: "join" })} target="_blank" rel="noopener noreferrer">进星球 →</a>
 </div>
 
 </body>

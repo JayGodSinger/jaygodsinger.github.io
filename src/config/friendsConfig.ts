@@ -1,3 +1,4 @@
+import { IDE_REPO_URL, SHOWCASE_URL } from "../consts/conversion";
 import type { FriendLink, FriendsPageConfig } from "../types/friendsConfig";
 
 // 可以在src/content/spec/friends.md中编写友链页面下方的自定义内容
@@ -23,14 +24,22 @@ export const friendsPageConfig: FriendsPageConfig = {
 // 友链配置
 export const friendsConfig: FriendLink[] = [
 	{
-		title: "夏夜流萤",
-		imgurl:
-			"https://weavatar.com/avatar/d252655d40d6874417a720bad0a6c5f77f8f6a1fd2f882f8f338402dc37e4190?s=640",
-		desc: "飞萤之火自无梦的长夜亮起，绽放在终竟的明天。",
-		siteurl: "https://jaygodsinger.github.io",
-		tags: ["Blog"],
+		title: "Web3D 编程平台",
+		imgurl: "/assets/images/logo.png",
+		desc: "所有课程的在线编程 IDE，附带可运行源码。",
+		siteurl: IDE_REPO_URL,
+		tags: ["IDE", "课程源码"],
 		weight: 10, // 权重，数字越大排序越靠前
 		enabled: true, // 是否启用
+	},
+	{
+		title: "Web3D 商业案例",
+		imgurl: "/assets/images/logo.png",
+		desc: "商业级互动项目展示，课程宣传与实战案例。",
+		siteurl: SHOWCASE_URL,
+		tags: ["Showcase", "商业案例"],
+		weight: 9,
+		enabled: true,
 	},
 	{
 		title: "Firefly Docs",

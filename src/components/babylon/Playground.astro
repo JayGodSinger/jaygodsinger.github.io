@@ -86,7 +86,11 @@ const runnerUrl = `${import.meta.env.BASE_URL}web3d/runner.html`;
     solution: string;
   }
 
-  const MONACO_CDN = "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs";
+  // 国内优先走 zstatic 镜像，失败再回退 jsdelivr
+  const MONACO_CDNS = [
+    "https://s4.zstatic.net/npm/monaco-editor@0.52.2/min/vs",
+    "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs",
+  ];
   // 常用 Babylon API 声明，让 Monaco 提供 BABYLON.* 自动补全与参数提示
   const BABYLON_EXTRA_LIB = `
 declare namespace BABYLON {
@@ -197,21 +201,33 @@ declare namespace BABYLON {
           require?: { config: (opts: unknown) => void; (deps: string[], cb: () => void, err: (e: unknown) => void): void };
           monaco?: MonacoLike;
         };
-        const script = document.createElement("script");
-        script.src = `${MONACO_CDN}/loader.js`;
-        script.onload = () => {
-          if (!win.require) {
-            reject(new Error("Monaco loader missing"));
+        let cdnIndex = 0;
+        const tryNextCdn = () => {
+          if (cdnIndex >= MONACO_CDNS.length) {
+            reject(new Error("Monaco CDN load failed"));
             return;
           }
-          win.require.config({ paths: { vs: MONACO_CDN } });
-          win.require(["vs/editor/editor.main"], () => {
-            if (win.monaco) resolve(win.monaco);
-            else reject(new Error("Monaco not initialized"));
-          }, reject);
+          const cdn = MONACO_CDNS[cdnIndex++];
+          const script = document.createElement("script");
+          script.src = `${cdn}/loader.js`;
+          script.onload = () => {
+            if (!win.require) {
+              tryNextCdn();
+              return;
+            }
+            win.require.config({ paths: { vs: cdn } });
+            win.require(["vs/editor/editor.main"], () => {
+              if (win.monaco) resolve(win.monaco);
+              else tryNextCdn();
+            }, () => tryNextCdn());
+          };
+          script.onerror = () => {
+            script.remove();
+            tryNextCdn();
+          };
+          document.head.appendChild(script);
         };
-        script.onerror = () => reject(new Error("Monaco CDN load failed"));
-        document.head.appendChild(script);
+        tryNextCdn();
       });
     }
     return monacoPromise;

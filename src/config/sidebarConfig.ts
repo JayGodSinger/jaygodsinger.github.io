@@ -1,3 +1,4 @@
+import { PLANET_URL } from "../consts/conversion";
 import type { SidebarLayoutConfig } from "../types/sidebarConfig";
 
 /**
@@ -189,8 +190,8 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 				ad: {
 					image: {
 						src: "/assets/images/ad/zsxq-wechat.png",
-						alt: "广告横幅",
-						link: "https://haoka.lot-ml.com/plugreg.html?agentid=1423316",
+						alt: "知识星球二维码 · 扫码系统学",
+						link: PLANET_URL,
 						external: true,
 					},
 					// 是否允许关闭广告

@@ -335,5 +335,5 @@ X
 ---
 
 >
-> 🧭 **继续探索**：[入门教程](/posts/start-here/) · [免费课程总览](/courses/)
+> 🧭 **继续探索**：[入门教程](/posts/start-here/) · [免费课程总览](/course/)
 

@@ -14,7 +14,7 @@ const trialUrl = withUtm("/trial/", {
 	medium: "404",
 	campaign: "recover",
 });
-const coursesUrl = withUtm("/courses/", {
+const courseUrl = withUtm("/course/", {
 	source: "site",
 	medium: "404",
 	campaign: "recover",
@@ -46,9 +46,9 @@ const coursesUrl = withUtm("/courses/", {
             
             <!-- 转化入口 -->
             <div class="flex gap-[0.6rem] justify-center flex-wrap mt-4 mb-8">
-                <a class="px-[1.1rem] py-[0.55rem] rounded-full font-semibold border border-current bg-[var(--theme-color,#6c5ce7)] text-white border-transparent" href={trialUrl}>{i18n(I18nKey.notFoundTrial)}</a>
-                <a class="px-[1.1rem] py-[0.55rem] rounded-full font-semibold border border-current" href={ideUrl}>{i18n(I18nKey.notFoundIde)}</a>
-                <a class="px-[1.1rem] py-[0.55rem] rounded-full font-semibold border border-current" href={coursesUrl}>{i18n(I18nKey.notFoundCourses)}</a>
+                <a class="px-[1.1rem] py-[0.55rem] rounded-full font-semibold border border-current bg-[var(--theme-color,#6c5ce7)] text-white border-transparent" href={trialUrl} data-no-swup>{i18n(I18nKey.notFoundTrial)}</a>
+                <a class="px-[1.1rem] py-[0.55rem] rounded-full font-semibold border border-current" href={ideUrl} target="_blank" rel="noopener noreferrer">{i18n(I18nKey.notFoundIde)}</a>
+                <a class="px-[1.1rem] py-[0.55rem] rounded-full font-semibold border border-current" href={courseUrl}>{i18n(I18nKey.notFoundCourses)}</a>
             </div>
             
             <!-- 返回首页按钮 -->

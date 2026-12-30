@@ -1,195 +1,69 @@
 ---
-import { Icon } from "astro-icon/components";
-import CourseCard from "@/components/pages/course/CourseCard.astro";
-import { siteConfig } from "@/config";
-import I18nKey from "@/i18n/i18nKey";
-import { i18n } from "@/i18n/translation";
-import MainGridLayout from "@/layouts/MainGridLayout.astro";
-import "@/styles/pages/common.css";
-import { getSortedCourses } from "@/utils/content-utils";
-import {
-	getProjectStatusMeta,
-	PROJECT_STATUS_KEYS,
-} from "@/utils/projects-utils";
-import { getFileDirFromPath, removeFileExtension } from "@/utils/url-utils";
-import "@/styles/pages/card-grid.css";
+import CourseCard from "@/components/widget/CourseCard.astro";
+import { PLANET_URL, withUtm } from "@/consts/conversion";
+import { COURSES } from "@/content/course/index";
+import Layout from "@/layouts/Layout.astro";
 
-// 检查页面是否启用
-if (!siteConfig.pages.course) {
-	return Astro.redirect("/404/");
-}
+export const prerender = true;
 
-const title = i18n(I18nKey.course);
-const description = i18n(I18nKey.courseDescription);
-
-const courses = await getSortedCourses();
-const courseMeta = courses.map((c) => ({
-	id: removeFileExtension(c.id),
-	title: c.data.title || c.id,
-	description: c.data.description,
-	image: c.data.image,
-	basePath: getFileDirFromPath(c.filePath || ""),
-	tags: c.data.tags,
-	published: c.data.published,
-	link: c.data.link,
-	status: c.data.status,
-}));
-
-// 筛选：显示全部已知状态（带图标）
-const statusFilters = PROJECT_STATUS_KEYS.map((key) => {
-	const meta = getProjectStatusMeta(key);
-	return { key, label: meta.label, icon: meta.icon };
-});
+const title = "系统课程 · 从试学到报班";
+const description =
+	"AI 音乐 / AI 短剧 / AI 编程 / AI 绘图 / Web3D —— 先免费试学，再决定要不要系统学。全过程公开，花了多少、卡在哪、怎么解决。";
 ---
 
-<MainGridLayout title={title} description={description}>
-	<section class="page-shell">
-		<!-- 标题面板 -->
-		<header class="card-base page-header">
-			<div class="page-heading">
-				<div class="page-icon" aria-hidden="true">
-					<Icon name="material-symbols:menu-book" />
-				</div>
-				<div>
-					<h2>{title}</h2>
-					{description && <p>{description}</p>}
-				</div>
-			</div>
-			<div class="page-count" aria-label={title}>
-				<Icon name="material-symbols:menu-book" />
-				<strong>{courseMeta.length}</strong>
-				<span>{title}</span>
-			</div>
-		<!-- 搜索 + 状态筛选（标题面板内，整行；搜索与筛选分两行） -->
-		<course-filter style="grid-column: 1 / -1">
-			<div class="relative mb-3">
-				<Icon
-					name="material-symbols:search"
-					class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 dark:text-neutral-500 text-lg pointer-events-none"
-				/>
-				<input
-					type="text"
-					data-search
-					placeholder={i18n(I18nKey.courseSearch)}
-					class="w-full pl-10 pr-4 py-2 rounded-xl border border-(--line-divider) bg-transparent text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 dark:placeholder-neutral-500 focus:border-(--primary) focus:ring-1 focus:ring-(--primary) outline-none transition-all duration-200 text-sm"
-				/>
-			</div>
-			<div class="flex flex-wrap items-center gap-2">
-				<button
-					data-status="all"
-					class="category-pill px-3 py-1.5 rounded-full text-sm font-medium transition-colors duration-200"
-					data-active
-				>
-					{i18n(I18nKey.all)}
-				</button>
-				{statusFilters.map((s) => (
-					<button
-						data-status={s.key}
-						class="category-pill px-3 py-1.5 rounded-full text-sm font-medium transition-colors duration-200 inline-flex items-center gap-1.5"
-					>
-						{s.icon && <Icon name={s.icon} class="text-base" />}
-						{s.label}
-					</button>
-				))}
-			</div>
-		</course-filter>
-		</header>
+<Layout title={title} description={description}>
+  <main class="course-page">
+    <header class="hero">
+      <h1>系统课程 · 从试学到报班</h1>
+      <p class="sub">
+        不卖焦虑，只教能落地的做法。<strong>先免费试学</strong>，觉得有用再系统学。
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href={withUtm("/trial/", { source: "site", medium: "courses_page", campaign: "try" })} data-track="ide_try" data-no-swup>🎁 免费试学</a>
+        <a class="btn ghost" href={withUtm(PLANET_URL, { source: "site", medium: "courses_page", campaign: "join" })} data-track="planet_join" rel="noopener" target="_blank">进知识星球 →</a>
+      </div>
+    </header>
 
-		<!-- 内容面板：课程卡片网格 -->
-		{courseMeta.length > 0 ? (
-			<div class="card-grid" style="--card-grid-min-width: 320px">
-				{courseMeta.map((c) => (
-					<CourseCard
-						id={c.id}
-						title={c.title}
-						description={c.description}
-						image={c.image}
-						basePath={c.basePath}
-						tags={c.tags}
-						published={c.published}
-						link={c.link}
-						status={c.status}
-					/>
-				))}
-			</div>
-		) : (
-			<div class="card-base flex flex-col items-center justify-center py-16 text-neutral-400 dark:text-neutral-500">
-				<Icon name="material-symbols:menu-book" class="text-6xl mb-4 opacity-50" />
-				<p class="text-lg">{i18n(I18nKey.courseEmpty)}</p>
-			</div>
-		)}
+    <section class="grid">
+      {COURSES.map((c) => (
+        <CourseCard
+          title={c.title}
+          description={c.desc}
+          price={c.price}
+          tags={c.tags}
+          href={c.url}
+        />
+      ))}
+    </section>
 
-		<!-- 筛选无结果空态 -->
-		<div class="courses-empty hidden flex-col items-center justify-center py-12 text-neutral-400 dark:text-neutral-500">
-			<Icon name="material-symbols:search-off-rounded" class="text-4xl mb-3" />
-			<div class="text-sm">{i18n(I18nKey.searchNoResults)}</div>
-		</div>
-	</section>
+    <section class="faq">
+      <h2>报名前先看</h2>
+      <details>
+        <summary>适合零基础吗？</summary>
+        <p>适合。每门课都有「不装环境、不背语法」的入门路径，跟着做就能出第一个作品。</p>
+      </details>
+      <details>
+        <summary>怎么报名 / 价格？</summary>
+        <p>加入知识星球即可获得全部课程与持续更新，价格与服务清单见星球页。</p>
+      </details>
+      <details>
+        <summary>可以退款吗？</summary>
+        <p>详见星球页退款政策；试学完全免费，先试再决定。</p>
+      </details>
+    </section>
+  </main>
+</Layout>
 
-	<script slot="head" is:inline>
-		if (!customElements.get("course-filter")) {
-			class CourseFilter extends HTMLElement {
-				selectedStatus = "all";
-				connectedCallback() {
-					this.addEventListener("click", this.handleClick);
-					this.addEventListener("input", this.handleInput);
-				}
-				disconnectedCallback() {
-					this.removeEventListener("click", this.handleClick);
-					this.removeEventListener("input", this.handleInput);
-				}
-				handleClick(e) {
-					const button = e.target.closest("button");
-					if (!button) return;
-					this.selectedStatus = button.dataset.status;
-					this.querySelectorAll("button").forEach((b) =>
-						b.removeAttribute("data-active"),
-					);
-					button.setAttribute("data-active", "");
-					this.applyFilters();
-				}
-				handleInput() {
-					this.applyFilters();
-				}
-				applyFilters() {
-					const container = this.closest(".page-shell");
-					if (!container) return;
-					const input = this.querySelector("[data-search]");
-					const query = (input?.value || "").toLowerCase().trim();
-					const cards = container.querySelectorAll(".course-card");
-					let hasVisible = false;
-					cards.forEach((card) => {
-						const statusMatch =
-							this.selectedStatus === "all" ||
-							card.dataset.status === this.selectedStatus;
-						const tags = (card.dataset.tags || "").toLowerCase();
-						const title = (
-							card.querySelector(".post-card-title")?.textContent || ""
-						).toLowerCase();
-						const desc = (
-							card.querySelector(".description")?.textContent || ""
-						).toLowerCase();
-						const searchMatch =
-							!query ||
-							title.includes(query) ||
-							desc.includes(query) ||
-							tags.includes(query);
-						if (statusMatch && searchMatch) {
-							card.style.display = "";
-							hasVisible = true;
-						} else {
-							card.style.display = "none";
-						}
-					});
-					const empty = container.querySelector(".courses-empty");
-					if (empty) {
-						empty.classList.toggle("hidden", hasVisible);
-						empty.classList.toggle("flex", !hasVisible);
-					}
-				}
-			}
-			customElements.define("course-filter", CourseFilter);
-		}
-	</script>
-
-</MainGridLayout>
+<style>
+  .course-page { max-width: 960px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  .hero { text-align: center; margin-bottom: 2rem; }
+  .hero h1 { font-size: 1.8rem; margin-bottom: .5rem; }
+  .sub { opacity: .85; margin-bottom: 1.2rem; }
+  .cta-row { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+  .btn { padding: .6rem 1.2rem; border-radius: 999px; text-decoration: none; font-weight: 600; }
+  .btn.primary { background: var(--theme-color, #6c5ce7); color: #fff; }
+  .btn.ghost { border: 1px solid currentColor; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .faq details { margin-bottom: .6rem; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+</style>

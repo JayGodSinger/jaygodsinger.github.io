@@ -45,19 +45,11 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 
 	// 本地音乐配置（当 mode 为 'local' 时使用）
 	// 1. 支持传入歌词文件的路径
-	// lrc: "/assets/music/lrc/使一颗心免于哀伤-哼唱.lrc",
+	// lrc: "/assets/music/lrc/xxx.lrc",
 	// 2. 或者直接填入歌词字符串内容
 	// lrc: "[00:00.00]歌词内容...",
 	local: {
-		// meting 模式拉取网易云歌单失败时的兜底列表，可自行替换为你主推的单曲
-		playlist: [
-			{
-				name: "花木兰-她卸甲我登场",
-				artist: "Jay神",
-				url: "/assets/music/your-song.mp3",
-				cover: "/assets/music/your-cover.webp",
-				lrc: "",
-			},
-		],
+		// 切换为 mode: 'local' 时填入真实存在的 mp3/cover 路径，避免占位文件 404
+		playlist: [],
 	},
 };

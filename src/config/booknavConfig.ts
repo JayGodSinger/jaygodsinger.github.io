@@ -1,3 +1,4 @@
+import { IDE_REPO_URL, SHOWCASE_URL } from "../consts/conversion";
 import type { BooknavGroup, BooknavPageConfig } from "../types/booknavConfig";
 
 // 书签导航页面配置
@@ -189,10 +190,16 @@ export const booknavConfig: BooknavGroup[] = [
 				weight: 10,
 			},
 			{
-				title: "夏夜流萤",
-				url: "https://jaygodsinger.github.io",
-				desc: "飞萤之火自无梦的长夜亮起",
+				title: "Web3D 编程平台",
+				url: IDE_REPO_URL,
+				desc: "在线 IDE 与全套课程源码",
 				weight: 9,
+			},
+			{
+				title: "Web3D 商业案例",
+				url: SHOWCASE_URL,
+				desc: "商业级互动项目展示",
+				weight: 8,
 			},
 		],
 	},

@@ -21,8 +21,8 @@ const pages = resolvePageToggles({
 	dynamic: true,
 	// 项目展示页开关
 	projects: true, // 展示 AI 音乐 MV、3D 教学平台等作品
-	// 课程页开关（只收录 src/content/course 下已提交到 git 的文件）
-	course: true,
+	// 旧版课程集合页开关（已停用，系统课程统一走 /course/）
+	course: false,
 	// 相册页面开关
 	gallery: true, // 存放 AI 影视短剧、数字人截图等
 	// 书签导航页面开关

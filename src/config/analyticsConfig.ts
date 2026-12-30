@@ -3,9 +3,11 @@
  * ------------------------------------------------------------------
  * 之前 GA / Umami / 51la 全空 → 社媒引流 ROI、试学→星球点击率全是盲区。
  * 这里给出可直接填的 Umami 配置（免费、自托管或 umami.cloud 均可），
- * 并开启 trackOutboundLinks，自动统计「点 IDE 试玩 / 点进星球」等出站点击。
+ * 并开启 trackOutboundLinks，自动统计「点 IDE 试学 / 点进星球」等出站点击。
  *
- * 用法：把 umamiId / umamiHost 换成你自己的；不想用 GA、51la 就留空。
+ * 国内用户优先填 la51Analytics.Id（51la 国内直连，无需境外脚本）；
+ * 若使用自托管 Umami，把 websiteId / scriptUrl 换成自己的域名即可。
+ * 所有试学/星球 CTA 已带 data-track 属性，便于按来源做事件统计。
  * 若 Firefly 已有同名字段，按你的 schema 合并即可，不要重复声明。
  */
 

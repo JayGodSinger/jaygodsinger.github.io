@@ -20,7 +20,7 @@ const joinUrl = withUtm(PLANET_URL, {
       <h1>加入知识星球 · 系统学 AI 创作</h1>
       <p class="sub">先免费试学，觉得有用再加入。加入即获全套课程 + 持续更新 + 答疑。</p>
       <a class="btn primary" href={joinUrl} rel="noopener" target="_blank">立即加入 →</a>
-      <p class="hint">还没准备好？<a href="/trial/">先免费试学 →</a></p>
+      <p class="hint">还没准备好？<a href={withUtm("/trial/", { source: "site", medium: "planet_page", campaign: "try" })} data-no-swup>先免费试学 →</a></p>
     </header>
 
     <section>
@@ -62,7 +62,7 @@ const joinUrl = withUtm(PLANET_URL, {
 
     <div class="sticky-cta">
       <a class="btn primary" href={joinUrl} rel="noopener" target="_blank">立即加入</a>
-      <a class="btn ghost" href="/trial/">免费试学</a>
+      <a class="btn ghost" href={withUtm("/trial/", { source: "site", medium: "planet_page", campaign: "try" })} data-no-swup>免费试学</a>
     </div>
   </main>
 </Layout>
@@ -81,10 +81,16 @@ const joinUrl = withUtm(PLANET_URL, {
   section { margin-bottom: 1.8rem; }
   details { margin-bottom: .6rem; }
   summary { cursor: pointer; font-weight: 600; }
-  .sticky-cta {
-    position: fixed; left: 0; right: 0; bottom: 0;
-    display: flex; gap: .6rem; justify-content: center;
-    padding: .7rem; background: var(--card-bg, rgba(0,0,0,.6));
-    backdrop-filter: blur(6px); z-index: 50;
+  @media (max-width: 640px) {
+    .sticky-cta {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      display: flex; gap: .6rem; justify-content: center;
+      padding: .7rem .7rem calc(.7rem + env(safe-area-inset-bottom));
+      background: var(--card-bg, rgba(0,0,0,.6));
+      backdrop-filter: blur(6px); z-index: 50;
+    }
+  }
+  @media (min-width: 641px) {
+    .sticky-cta { display: none; }
   }
 </style>

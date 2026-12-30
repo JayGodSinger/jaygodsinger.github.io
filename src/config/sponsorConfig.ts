@@ -12,8 +12,8 @@ export const sponsorConfig: SponsorConfig = {
 	usage:
 		"你的支持会用于 AI 工具订阅、算力与音乐发布费用，以及入门教程和实验日志的持续更新。",
 
-	// 是否显示捐赠者列表
-	showSponsorsList: true,
+	// 无真实捐赠数据时不展示列表，避免示例数据损害可信度
+	showSponsorsList: false,
 
 	// 是否显示评论区，需要先在commentConfig.ts启用评论系统
 	showComment: true,
@@ -21,13 +21,13 @@ export const sponsorConfig: SponsorConfig = {
 	// 是否在文章详情页底部显示捐赠按钮
 	showButtonInPost: true,
 
-	// 捐赠方式列表
+	// 捐赠方式列表（仅保留本站真实收款码）
 	methods: [
 		{
 			name: "支付宝",
 			icon: "fa7-brands:alipay",
-			// 收款码图片路径（需要放在 public 目录下）
-			qrCode: "/assets/images/sponsor/alipay.png",
+			// 收款码图片路径（对应 public/assets/images/sponsor/alipay.jpg）
+			qrCode: "/assets/images/sponsor/alipay.jpg",
 			link: "",
 			description: "使用 支付宝 扫码捐赠",
 			enabled: true,
@@ -35,7 +35,7 @@ export const sponsorConfig: SponsorConfig = {
 		{
 			name: "微信",
 			icon: "fa7-brands:weixin",
-			qrCode: "/assets/images/sponsor/wechat.png",
+			qrCode: "/assets/images/sponsor/wechat.jpg",
 			link: "",
 			description: "使用 微信 扫码捐赠",
 			enabled: true,
@@ -68,7 +68,6 @@ export const sponsorConfig: SponsorConfig = {
 			amount: "¥99999",
 			date: "2025-10-01",
 		},
-
 		// 示例：匿名捐赠者
 		{
 			name: "匿名用户",

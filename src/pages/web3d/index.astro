@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import { IDE_BASE_URL } from "@/consts/conversion";
 import catalog from "@/data/web3d/catalog.json";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import { url } from "@/utils/url-utils";
@@ -26,7 +27,6 @@ const groups = [
 	courses: courses.filter((course) => course.engine === group.engine),
 }));
 
-const IDE_BASE = "https://k18edu.github.io/ide-web3d/";
 const title = "Web3D 互动课堂";
 const description =
 	"按 Three.js、Babylon.js、Shader、WebGPU 四个领域编排的 Web3D 课程目录。";
@@ -68,7 +68,7 @@ const description =
           </div>
         </div>
         <a
-          href={IDE_BASE}
+          href={IDE_BASE_URL}
           target="_blank"
           rel="noopener noreferrer"
           data-no-swup
@@ -119,7 +119,7 @@ const description =
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {group.courses.map((course) => (
                   <a
-                    href={`${IDE_BASE}${course.example[0]}`}
+                    href={`${IDE_BASE_URL}${course.example[0]}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-no-swup

@@ -22,6 +22,15 @@ import { initThemeListener, initWallpaperMode } from "@/utils/setting-utils";
 import { setupSwupTransitions } from "@/utils/swup-transitions";
 import { initTouchCodeCopyReveal } from "@/utils/touch-copy-utils";
 
+/** /trial/ 与 /trial2/ 是独立落地页，不含 Swup 容器，禁止 Swup 接管以免切页失败 */
+function markStandaloneTrialLinks(): void {
+	document
+		.querySelectorAll<HTMLAnchorElement>('a[href^="/trial"]')
+		.forEach((link) => {
+			link.setAttribute("data-no-swup", "");
+		});
+}
+
 /** 布局初始化编排（从 Layout.astro 迁出） */
 export function initLayout(): void {
 	// 防止 Swup 切页重跑模块化脚本时重复注册监听器/钩子（一次性注册；
@@ -51,6 +60,8 @@ export function initLayout(): void {
 		"scheme-switch",
 	]);
 
+	markStandaloneTrialLinks();
+	document.addEventListener("swup:contentReplaced", markStandaloneTrialLinks);
 	setupSwupTransitions();
 	initFullscreenWallpaper();
 	registerContentOverflowListeners();
