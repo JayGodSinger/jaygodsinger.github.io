@@ -109,7 +109,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 			{
 				name: "文化课",
 				url: "/posts/edu/",
-				icon: "mingcute:book-open-line",
+				icon: "mingcute:book-open-text-line",
 			},
 			{
 				name: "语文",
@@ -124,7 +124,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 			{
 				name: "科学",
 				url: "/posts/edu/science/",
-				icon: "mingcute:atom-line",
+				icon: "mingcute:science-line",
 			},
 			{
 				name: "商业与经济",
