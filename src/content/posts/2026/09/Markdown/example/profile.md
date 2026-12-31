@@ -1,7 +1,7 @@
 ---
 title: '文青的梦'
 published: 2022-07-31
-description: ""
+description: "Markdown 个人简介示例页：展示标题、列表、引用与代码等基础语法效果。"
 image: "/assets/images/avatar.avif"
 tags: []
 category: Markdown

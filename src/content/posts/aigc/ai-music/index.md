@@ -37,8 +37,12 @@ lang: "zh-CN"
 - [音乐专题](/posts/edu/k18/专题/音乐/)：12 课音乐入门（声音、节奏、旋律、和声、乐器、听辨、音乐史与动手实践）
 - [Web3D 互动课堂](/web3d/)：浏览器里即写即看的互动编程课堂
 
+## 系统课程（需报班学习）
+
+[AI 音乐实战课](/course/ai-music/) 覆盖从一句灵感、Suno 提示词、作词到发行成品的完整作品线，含源码级拆解、作业批改与答疑；可以先免费试看 [第一首歌](/posts/2026/12/ai-music-first-song/)，再决定是否报班，详见 [系统课程总览](/course/)。
+
 ## 相关栏目
 
-- [AI 影视短剧](/posts/aigc/ai-video/why/) · [AI 设计](/posts/aigc/ai-design/)
+- [AI 影视短剧](/posts/aigc/ai-video/) · [AI 设计](/posts/aigc/ai-design/) · [AIGC 教学入口](/posts/aigc/)
 
 返回：[网站首页](/)

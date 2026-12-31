@@ -26,3 +26,8 @@ category: "设计"
 
 - [站酷 - 设计师平台](https://www.zcool.com.cn/)
 - [Behance](https://www.behance.net/)
+
+## 学习路径
+
+- **免费基础文章**：[AI 生成图片](/posts/aigc/ai-design/)、[2D 设计](/posts/design/2d/)、[3D 设计](/posts/design/3d/) 与 [免费工具箱](/posts/toolkit/ai-art/)。
+- **系统课程（需报班）**：[AI 绘图与美术风格](/course/ai-design/) 提供可复用的风格提示词与角色设定图完整作品线，详见 [系统课程总览](/course/)。

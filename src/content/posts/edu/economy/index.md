@@ -1,7 +1,7 @@
 ---
 title: "经济"
 published: 2026-12-22
-description: "关于 经济 的经济学习资料整理。"
+description: "面向职场的经济学习资料索引：经济学原理、股票入门、房地产与行业趋势，附公开数据来源。"
 tags:
   - 经济
 category: "经济"

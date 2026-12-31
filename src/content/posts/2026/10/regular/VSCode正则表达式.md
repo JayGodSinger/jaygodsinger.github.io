@@ -1,7 +1,7 @@
 ---
 title: '🦕VSCode正则表达式'
 published: 2026-12-04
-description: ""
+description: "VS Code 正则查找替换实战：常用模式、捕获组与批量改写技巧。"
 image: "/assets/images/avatar.avif"
 tags: []
 category: 效率工具

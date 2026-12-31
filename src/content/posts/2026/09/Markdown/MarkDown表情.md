@@ -1,7 +1,7 @@
 ---
 title: 'MarkDown表情'
 published: 2026-12-04
-description: ""
+description: "Markdown 表情与符号用法整理：兼容 GitHub 与常见静态博客的写法。"
 image: "/assets/images/avatar.avif"
 tags: []
 category: Markdown

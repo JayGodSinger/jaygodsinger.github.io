@@ -6,7 +6,7 @@ tags:
   - Markdown
   - 写作
   - 工具
-category: "工具"
+category: "Markdown"
 ---
 
 # Markdown

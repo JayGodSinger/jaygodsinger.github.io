@@ -1,7 +1,7 @@
 ---
 title: 'emoji'
 published: 2025-03-14
-description: ""
+description: "Markdown Emoji 速查：常用表情符号与短代码对照，写文档与注释更生动。"
 image: "/assets/images/avatar.avif"
 tags: []
 category: Markdown

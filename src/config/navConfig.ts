@@ -314,7 +314,7 @@ export const navConfig: NavGroup[] = [
 	{
 		id: "office",
 		name: "AI 办公工具",
-		icon: "material-symbols:work-outline-rounded",
+		icon: "material-symbols:work-outline",
 		desc: "文档、表格、会议与效率提升",
 		moreUrl: "https://aitoolbox.cn/favorites/team-work",
 		weight: 93,
@@ -964,7 +964,7 @@ export const navConfig: NavGroup[] = [
 	{
 		id: "social",
 		name: "AI 社交/营销",
-		icon: "material-symbols:share-rounded",
+		icon: "material-symbols:share",
 		desc: "社媒内容、增长分析与自动化运营",
 		moreUrl: "https://aitoolbox.cn/favorites/social-media",
 		weight: 84,

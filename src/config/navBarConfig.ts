@@ -1,3 +1,4 @@
+import { PLANET_URL, withUtm } from "../consts/conversion";
 import {
 	type NavBarConfig,
 	type NavBarLink,
@@ -20,11 +21,16 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 	// AI 编程（学习进阶：先学编程；下拉含 Web3D 互动课堂）
 	links.push({
 		name: "AI编程",
-		url: "/archive/?category=AI%E7%BC%96%E7%A8%8B",
+		url: "/posts/coding/",
 		icon: "mingcute:code-line",
 		children: [
 			{
-				name: "AI编程文章",
+				name: "AI编程栏目",
+				url: "/posts/coding/",
+				icon: "mingcute:book-open-text-line",
+			},
+			{
+				name: "AI编程专题",
 				url: "/archive/?category=AI%E7%BC%96%E7%A8%8B",
 				icon: "mingcute:book-2-ai-line",
 			},
@@ -87,11 +93,16 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 	// AI 短剧工坊
 	links.push({
 		name: "AI短剧",
-		url: "/archive/?category=AI%E7%9F%AD%E5%89%A7",
+		url: "/posts/aigc/ai-video/",
 		icon: "mingcute:video-ai-line",
 		children: [
 			{
-				name: "AI短剧文章",
+				name: "AI短剧栏目",
+				url: "/posts/aigc/ai-video/",
+				icon: "mingcute:book-open-text-line",
+			},
+			{
+				name: "AI短剧专题",
 				url: "/archive/?category=AI%E7%9F%AD%E5%89%A7",
 				icon: "mingcute:book-2-ai-line",
 			},
@@ -203,63 +214,52 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 			},
 		],
 	});
-	// 入门教程（合集入口）
-	// links.push({
-	// 	name: "入门教程",
-	// 	url: "/archive/",
-	// 	icon: "mingcute:book-2-ai-line",
-	// 	children: [
-	// 		{
-	// 			name: "免费工具箱", // 免费工具箱（收集相关工具的文章）
-	// 			url: "/posts/toolkit/",
-	// 			icon: "mingcute:construction-line",
-	// 			children: [
-	// 				{
-	// 					name: "AI 音乐",
-	// 					url: "/posts/toolkit/ai-music/",
-	// 					icon: "mingcute:music-2-ai-line",
-	// 				},
-	// 				{
-	// 					name: "AI 短剧",
-	// 					url: "/posts/toolkit/ai-video/",
-	// 					icon: "mingcute:video-ai-line",
-	// 				},
-	// 				{
-	// 					name: "AI 绘图",
-	// 					url: "/posts/toolkit/ai-art/",
-	// 					icon: "mingcute:palette-line",
-	// 				},
-	// 				{
-	// 					name: "AI 编程",
-	// 					url: "/posts/toolkit/ai-coding/",
-	// 					icon: "mingcute:code-line",
-	// 				},
-	// 				{
-	// 					name: "AI 建站",
-	// 					url: "/posts/toolkit/ai-website/",
-	// 					icon: "mingcute:globe-line",
-	// 				},
-	// 				{
-	// 					name: "AI 3D",
-	// 					url: "/posts/toolkit/ai-3d/",
-	// 					icon: "mingcute:cube-3d-line",
-	// 				},
-	// 				{
-	// 					name: "AI 游戏",
-	// 					url: "/posts/toolkit/ai-game/",
-	// 					icon: "mingcute:game-1-line",
-	// 				},
-	// 			],
-	// 		},
-
-	// 		// 从零开始路线
-	// 		{
-	// 			name: "从零开始",
-	// 			url: "/posts/start-here/",
-	// 			icon: "mingcute:book-2-line",
-	// 		},
-	// 	],
-	// });
+	// 学习路径：免费基础文章 → 免费试学 → 系统课程报班
+	links.push({
+		name: "学习路径",
+		url: "/posts/start-here/",
+		icon: "mingcute:route-line",
+		children: [
+			{
+				name: "从这里开始",
+				url: "/posts/start-here/",
+				icon: "mingcute:book-2-line",
+			},
+			{
+				name: "AIGC 教学入口",
+				url: "/posts/aigc/",
+				icon: "mingcute:sparkles-line",
+			},
+			{
+				name: "免费工具箱",
+				url: "/posts/toolkit/",
+				icon: "mingcute:tool-line",
+			},
+			{
+				// 独立试学落地页，不含 Swup 容器
+				name: "免费试学",
+				url: "/trial/",
+				icon: "mingcute:play-line",
+				external: true,
+			},
+			{
+				name: "系统课程总览",
+				url: "/course/",
+				icon: "mingcute:book-open-text-line",
+			},
+			{
+				// 唯一真实付费入口（报班学习）
+				name: "知识星球 · 报班",
+				url: withUtm(PLANET_URL, {
+					source: "site",
+					medium: "navbar",
+					campaign: "join",
+				}),
+				icon: "mingcute:star-line",
+				external: true,
+			},
+		],
+	});
 
 	// 我的及其子菜单
 	links.push({
@@ -275,7 +275,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 			// 项目
 			LinkPresets.Projects,
 
-			// 课程（src/content/course 中已提交的文件）
+			// 系统课程（src/data/courses.ts 中的课程总览）
 			LinkPresets.Course,
 
 			// 相册

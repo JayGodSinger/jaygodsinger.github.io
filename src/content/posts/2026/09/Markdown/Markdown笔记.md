@@ -1,7 +1,7 @@
 ---
 title: 'Markdown 笔记'
 published: 2025-03-14
-description: ""
+description: "Markdown 基础学习笔记：标题、列表、链接、图片与代码块常用写法整理。"
 image: "/assets/images/avatar.avif"
 tags: []
 category: Markdown

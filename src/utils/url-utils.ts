@@ -36,7 +36,11 @@ function joinUrl(...parts: string[]): string {
 export function getPostUrlBySlug(slug: string): string {
 	// 移除文件扩展名（如 .md, .mdx 等）
 	const slugWithoutExt = removeFileExtension(slug);
-	return url(`/posts/${slugWithoutExt}/`);
+	// index.md 映射到目录 URL（如 elementary/index.md → /posts/edu/booklist/elementary/）
+	const normalized = slugWithoutExt.endsWith("/index")
+		? slugWithoutExt.slice(0, -"/index".length)
+		: slugWithoutExt;
+	return url(`/posts/${normalized}/`);
 }
 
 export function getTagUrl(tag: string): string {

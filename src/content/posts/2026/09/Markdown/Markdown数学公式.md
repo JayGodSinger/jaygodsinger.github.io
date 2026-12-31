@@ -1,7 +1,7 @@
 ---
 title: 'Markdown数学公式'
 published: 2026-12-04
-description: ""
+description: "Markdown 数学公式写法：行内公式、独立公式与常用 LaTeX 符号示例。"
 image: "/assets/images/avatar.avif"
 tags: []
 category: Markdown

@@ -6,7 +6,7 @@ tags:
   - AI绘画
   - MidJourney
   - 提示词
-category: "AI设计"
+category: "设计"
 ---
 
 # AI 生成图片

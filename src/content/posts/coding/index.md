@@ -63,3 +63,9 @@ comment: true
 | [Web3D 商业案例](https://aieduverse.github.io/Web3D) | 商业级互动项目展示 |
 | [TutorialKit](https://github.com/stackblitz/tutorialkit) | 网页交互式编程教程框架 |
 | [开源雷达](https://github.shaouai.com/) | 开源项目与工具发现 |
+
+## 学习路径
+
+1. **免费基础文章**：先读 [为什么学软件编程](/posts/coding/why/)，再从 [Babylon.js 入门介绍](/posts/coding/web3d/babylonjs/01-入门介绍/) 与 [Web3D 互动课堂](/posts/coding/web3d/) 动手。
+2. **免费试学**：[3 分钟试学](/trial/)，浏览器里改一行代码就看到画面变化。
+3. **系统课程（需报班）**：[AI 编程（Vibe Coding）](/course/ai-coding/) 与 [Web3D 互动课堂](/course/web3d/) 提供完整作品线、源码级拆解、作业批改与答疑，详见 [系统课程总览](/course/)。

@@ -1,7 +1,7 @@
 ---
 title: '一级标题'
 published: 2025-03-14
-description: ""
+description: "Markdown 示例目录说明：语法速查、Emoji 与扩展写法入口。"
 image: "/assets/images/avatar.avif"
 tags: []
 category: Markdown

@@ -1,7 +1,7 @@
 ---
 title: 'Blog搭建笔记'
 published: 2026-12-11
-description: ""
+description: "从零搭建个人博客的实操笔记：选型、部署、SEO 与内容结构。"
 image: "/assets/images/avatar.avif"
 tags: []
 category: 知识博客从0到1

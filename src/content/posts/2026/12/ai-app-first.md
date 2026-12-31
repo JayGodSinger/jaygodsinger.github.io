@@ -4,7 +4,7 @@ published: 2026-12-09
 description: "Vibe Coding 入门：不装环境、不背语法，用 AI 对话做出一个真正能打开、能用的小工具。"
 image: "/assets/images/avatar.avif"
 tags: [新手必看, AI编程, VibeCoding]
-category: AI小应用
+category: "AI编程"
 draft: false
 pinned: true
 comment: true
