@@ -29,11 +29,11 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 				url: "/posts/coding/",
 				icon: "mingcute:book-open-text-line",
 			},
-			{
-				name: "AI编程专题",
-				url: "/archive/?category=AI%E7%BC%96%E7%A8%8B",
-				icon: "mingcute:book-2-ai-line",
-			},
+			// {
+			// 	name: "AI编程专题",
+			// 	url: "/archive/?category=AI%E7%BC%96%E7%A8%8B",
+			// 	icon: "mingcute:book-2-ai-line",
+			// },
 			{
 				// 为什么学软件编程（系列总览，对应 posts/coding/why/index.md）
 				name: "为什么学软件编程",
@@ -82,11 +82,11 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 				url: "/posts/aigc/ai-music/why/",
 				icon: "mingcute:question-line",
 			},
-			{
-				name: "AI音乐文章",
-				url: "/archive/?category=AI%E9%9F%B3%E4%B9%90",
-				icon: "mingcute:book-2-ai-line",
-			},
+			// {
+			// 	name: "AI音乐文章",
+			// 	url: "/archive/?category=AI%E9%9F%B3%E4%B9%90",
+			// 	icon: "mingcute:book-2-ai-line",
+			// },
 		],
 	});
 
@@ -101,11 +101,11 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 				url: "/posts/aigc/ai-video/",
 				icon: "mingcute:book-open-text-line",
 			},
-			{
-				name: "AI短剧专题",
-				url: "/archive/?category=AI%E7%9F%AD%E5%89%A7",
-				icon: "mingcute:book-2-ai-line",
-			},
+			// {
+			// 	name: "AI短剧专题",
+			// 	url: "/archive/?category=AI%E7%9F%AD%E5%89%A7",
+			// 	icon: "mingcute:book-2-ai-line",
+			// },
 			{
 				// 为什么要学 AI 影视短剧（系列总览，对应 posts/aigc/ai-video/why/index.md）
 				name: "为什么要学 AI 影视短剧",
