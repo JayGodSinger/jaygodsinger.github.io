@@ -90,25 +90,25 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		],
 	});
 
-	// AI 短剧工坊
+	// AI 影视工坊
 	links.push({
-		name: "AI短剧",
+		name: "AI影视",
 		url: "/posts/aigc/ai-video/",
 		icon: "mingcute:video-ai-line",
 		children: [
 			{
-				name: "AI短剧栏目",
+				name: "AI影视栏目",
 				url: "/posts/aigc/ai-video/",
 				icon: "mingcute:book-open-text-line",
 			},
 			// {
-			// 	name: "AI短剧专题",
+			// 	name: "AI影视专题",
 			// 	url: "/archive/?category=AI%E7%9F%AD%E5%89%A7",
 			// 	icon: "mingcute:book-2-ai-line",
 			// },
 			{
 				// 为什么要学 AI 影视短剧（系列总览，对应 posts/aigc/ai-video/why/index.md）
-				name: "为什么要学 AI 影视短剧",
+				name: "为什么要学影视",
 				url: "/posts/aigc/ai-video/why/",
 				icon: "mingcute:question-line",
 			},
